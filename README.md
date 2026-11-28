@@ -1,2 +1,44 @@
-# Giving-Bridge
-GivingBridge is a web application that connects donors with anonymized families and children in need. Donors can browse needs, sponsor individual items, or fund an entire wish list. The application provides donation tracking, transparency reporting, and progress monitoring to ensure visibility into how funds are allocated.
+# Giving-Bridge — Central Testing Archive
+
+This is the **`Tests` branch** of [Giving-Bridge](https://github.com/cam-brown0/Giving-Bridge). It is the permanent record of test development and past defects across the team's component branches.
+
+**Initialized:** 2026-11-28 (America/Chicago).
+**Scope:** copies of test files and automation, dated test-result history, and all documented bugs/known gaps. Nothing here automatically synchronizes with the source branches.
+
+## Where to look
+
+| Document / folder | Purpose |
+|---|---|
+| [ISSUE_HISTORY.md](ISSUE_HISTORY.md) | Permanent issue/bug register: first date, discovery method, status, evidence, and later fixes/retests |
+| [TEST_RUN_HISTORY.md](TEST_RUN_HISTORY.md) | Append-only test execution history with result counts and verification status |
+| [SNAPSHOT_MANIFEST.md](SNAPSHOT_MANIFEST.md) | Exact source branch/path/blob SHA for every archived file |
+| [archive/backend-api/](archive/backend-api/) | Copy of the 10 original and 11 expanded pytest cases, fixtures, pytest configuration, CI workflow, and local open issues |
+| [archive/frontend/KNOWN_ISSUES.md](archive/frontend/KNOWN_ISSUES.md) | Snapshot of current frontend source-review findings |
+| [archive/database/KNOWN_ISSUES.md](archive/database/KNOWN_ISSUES.md) | Snapshot of current database DDL issues |
+
+## Live branches
+
+- [Backend](https://github.com/cam-brown0/Giving-Bridge/tree/Backend/tests): original pytest suite plus `tests/KNOWN_ISSUES.md`.
+- [test/api-auth](https://github.com/cam-brown0/Giving-Bridge/tree/test/api-auth/tests): executable expanded pytest suite and GitHub Actions configuration.
+- [Frontend](https://github.com/cam-brown0/Giving-Bridge/tree/Frontend/tests): known issues and future frontend testing home; no automated frontend suite yet.
+- [Database](https://github.com/cam-brown0/Giving-Bridge/tree/Database): SQL and branch-specific `KNOWN_ISSUES.md`.
+
+The `Docs` and `scripts` branches have no test suite or identified test failures currently. The `main` branch is not modified by this documentation setup.
+
+## Rules for maintaining history
+
+1. Each new bug gets a stable ID, first-discovered date, discovery method, expected vs actual, affected branch, status, and reproduction/evidence link.
+2. Document new or unresolved issues next to the relevant code in the component branch's `KNOWN_ISSUES.md`.
+3. Copy the relevant test and issue file to `Tests/archive/`. Add new dated changes to `ISSUE_HISTORY.md` and `TEST_RUN_HISTORY.md`; **do not delete failed-test history after a fix**.
+4. Distinguish confirmed CI failures from previous isolated results and unexecuted source-review findings. Mark unfinished features `Not ready`, not `Failed`.
+5. After a fix, record the fix commit/PR, exact retest date, actual observed result, CI evidence, and status `Verified fixed`.
+6. Run destructive test fixtures only on disposable test databases. Do not run archived files as a substitute for the active source branch.
+
+## Current baseline
+
+- Original backend suite: 10 tests.
+- Expanded backend suite: +11 tests, 21 total.
+- Earlier isolated run was **reported** as 19 passed / 2 failed. Both failures concern whitespace-only names.
+- No verified GitHub Actions/MySQL run is recorded yet.
+
+When new frontend tests are implemented, archive their source and CI workflows here in the same way.
