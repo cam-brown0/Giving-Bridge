@@ -1,0 +1,57 @@
+name: Backend API tests
+
+on:
+  push:
+    branches:
+      - test/api-auth
+  pull_request:
+    branches:
+      - Backend
+      - main
+  workflow_dispatch:
+
+jobs:
+  pytest:
+    name: Authentication API tests (MySQL)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: root_ci_password
+          MYSQL_DATABASE: charity_test
+          MYSQL_USER: charity_test_user
+          MYSQL_PASSWORD: charity_test_password
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot_ci_password"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    env:
+      # The existing conftest.py rewrites the final URL component to /charity_test.
+      # This disposable database exists only inside this workflow's MySQL service.
+      DATABASE_URL: mysql+pymysql://charity_test_user:charity_test_password@127.0.0.1:3306/charity_test
+      JWT_SECRET: github-actions-temporary-test-secret-DO-NOT-USE-IN-PRODUCTION
+      ENVIRONMENT: test
+      PYTHONPATH: .
+
+    steps:
+      - name: Check out the branch being tested
+        uses: actions/checkout@v4
+
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+
+      - name: Install backend dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Run existing and expanded API tests
+        run: python -m pytest -v tests/test_auth.py tests/test_auth_extended.py
