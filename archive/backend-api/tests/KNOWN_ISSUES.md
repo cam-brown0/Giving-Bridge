@@ -3,14 +3,14 @@
 Last reviewed: 2026-11-28 (America/Chicago)
 Scope: `Backend` and `test/api-auth` branches. This file tracks **open or unresolved** findings near the API test code.
 
-**Evidence policy:** The earlier local SQLite reproduction was preliminary. The original 21-test suite was subsequently **verified on GitHub Actions with disposable MySQL 8.4**: **19 passed, 2 failed, 1 warning** ([run 46202957910](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46202957910), 2026-11-28 17:43 CST). Preserve this failure evidence after any fix. The new seven tests have not yet been verified by CI.
+**Evidence policy:** The earlier local SQLite reproduction was preliminary. The original 21-test suite was subsequently **verified on GitHub Actions with disposable MySQL 8.4**: **19 passed, 2 failed, 1 warning** ([run 46202957910](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46202957910), 2026-11-28 17:43 CST). Preserve this failure evidence after any fix. The seven new tests were verified on MySQL CI: **6 passed, 1 failed**. The full suite had **25 passed, 3 failed, 1 warning** in 8.74 seconds ([run 46204528627](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46204528627), 2026-11-28 18:03 CST).
 
 | ID | Test / area | Status | Severity (proposed) | First found | Method |
 |---|---|---|---|---|---|
-| BUG-AUTH-001 | `test_whitespace_only_first_name_is_rejected` | **Confirmed failing on MySQL CI** | Minor / S3 | 2026-11-28 | Expanded API test; reported expected 422, observed 201 in isolated reproduction |
-| BUG-AUTH-002 | `test_whitespace_only_last_name_is_rejected` | Open — CI confirmation pending | Minor / S3 | 2026-11-28 | Expanded API test; reported expected 422, observed 201 in isolated reproduction |
+| BUG-AUTH-001 | `test_whitespace_only_first_name_is_rejected` | **Confirmed failing on MySQL CI** | Minor / S3 | 2026-11-28 | Expanded API test; expected 422, observed 201 in MySQL CI |
+| BUG-AUTH-002 | `test_whitespace_only_last_name_is_rejected` | **Confirmed failing on MySQL CI** | Minor / S3 | 2026-11-28 | Expanded API test; reported expected 422, observed 201 in isolated reproduction |
 | SEC-AUTH-001 | Self-registration with `role="org_admin"` | Under investigation — BE-022 excluded from this batch | Undetermined | 2026-11-28 | Source review of `app/schemas/user.py` and `app/routers/auth.py` |
-| SEC-AUTH-002 | `test_be_026_token_without_expiration_is_rejected` | Added; CI pending | Security policy to confirm | 2026-11-28 | JWT decoder review and new test creation, no verified result yet |
+| SEC-AUTH-002 | `test_be_026_token_without_expiration_is_rejected` | **Confirmed test failure on MySQL CI; security policy review needed** | Security policy to confirm | 2026-11-28 | JWT decoder review; MySQL CI confirmed HTTP 200 vs expected 401 |
 
 ## BUG-AUTH-001 — whitespace-only first name
 
@@ -51,13 +51,21 @@ Scope: `Backend` and `test/api-auth` branches. This file tracks **open or unreso
 
 - **How found:** Code review of `app/services/security.py::decode_access_token`. It calls `jwt.decode` without requiring the `exp` field. The new test `tests/test_security.py::test_be_026_token_without_expiration_is_rejected` checks whether `GET /users/me` returns 401 for a correctly signed token missing the expiry claim.
 - **Expected security policy:** Every accepted access token has a finite expiration. A token missing `exp` should be rejected.
-- **Status:** New test written, CI result **not yet verified**. Confirm the expiration policy with the backend developer before making a production change.
-- **Next:** Read GitHub Actions results, record response, date and run URL. If observed HTTP 200 and policy confirmed, file a defect.
+- **Status:** Confirmed failing in MySQL CI: API returned 200 rather than 401. Security-hardening requirement still needs agreement with backend developer; do not mark it as a verified exploit.
+- **Next:** Confirm the security requirement with the backend owner, then enforce expiration-claim validation if approved, and rerun BE-026 with fix/CI evidence.
 
 ## New batch on test/api-auth (2026-11-28)
 
 - `test_security.py`: BE-023 password hashing, BE-024 unique salted hashes, BE-025 account isolation, BE-026 mandatory expiration claim, BE-027 no secret leakage.
 - `test_database.py`: BE-034 database health, BE-037 persisted user/role relationship.
-- **28 tests total** (21 existing + 7 new), pending verification of the new batch.
+- **28 tests total** (21 existing + 7 new), **25 passed / 3 failed / 1 warning**, verified on disposable MySQL 8.4 via [GitHub Actions run 46204528627](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46204528627).
 - BE-022 is **excluded by request**. The existing SEC-AUTH-001 investigation is preserved but not included in the new tests.
 - CI uses `python -m pytest -v -ra --junitxml=test-results/backend-api-results.xml tests/` and uploads a JUnit report even when tests fail.
+
+## Verified CI results for new batch (2026-11-28 18:03 CST)
+
+- **GitHub Actions:** [run 46204528627](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46204528627), commit `516a5fc17c344bde44ef2e5f9f123c04a4cbde36`, Python 3.13 / pytest 9.2.0 / disposable MySQL 8.4.
+- **28 collected, 25 passed, 3 failed, 1 warning (8.74 seconds).** JUnit XML uploaded as a GitHub Actions artifact.
+- **Newly added:** BE-023 passed (bcrypt password storage), BE-024 passed (unique salts), BE-025 passed (token/account isolation), BE-026 **failed** (HTTP 200 vs expected HTTP 401, missing JWT `exp`), BE-027 passed (no password in login response), BE-034 passed (healthy DB check), BE-037 passed (user-role persistence).
+- **Unresolved earlier failures:** BUG-AUTH-001 and BUG-AUTH-002 still failed (HTTP 201 vs expected HTTP 422).
+- **Status:** SEC-AUTH-002 is confirmed as a **failed security-hardening test**; discuss desired expiration policy before changing production code. All three failing tests remain in the suite.
