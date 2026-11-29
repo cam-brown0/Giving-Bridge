@@ -18,9 +18,10 @@
 
 | ID | Branch / feature | Issue / test | Current status | First observed | Discovered how | Proposed severity |
 |---|---|---|---|---|---|---|
-| BUG-AUTH-001 | Backend / test/api-auth | whitespace-only first name accepted | Open — needs MySQL CI verification | 2026-11-28 | Additional pytest check, earlier isolated failure, source inspection | Minor / S3 |
-| BUG-AUTH-002 | Backend / test/api-auth | whitespace-only last name accepted | Open — needs MySQL CI verification | 2026-11-28 | Additional pytest check, earlier isolated failure, source inspection | Minor / S3 |
+| BUG-AUTH-001 | Backend / test/api-auth | whitespace-only first name accepted | **Confirmed MySQL CI failure** (2026-11-28) | 2026-11-28 | Additional pytest check, earlier isolated failure, source inspection | Minor / S3 |
+| BUG-AUTH-002 | Backend / test/api-auth | whitespace-only last name accepted | **Confirmed MySQL CI failure** (2026-11-28) | 2026-11-28 | Additional pytest check, earlier isolated failure, source inspection | Minor / S3 |
 | SEC-AUTH-001 | Backend | `org_admin` allowed in public registration | Under investigation — expected role policy undefined | 2026-11-28 | Code review: `UserCreate.role` and `register()` | Undetermined |
+| SEC-AUTH-002 | Backend / test/api-auth | BE-026: correctly signed JWT missing `exp` | **Test added; latest CI pending** | 2026-11-28 | JWT decoder review, new negative test | Security policy to confirm |
 | FE-001 | Frontend | `/donation-box.png` referenced but absent | Open — browser verification pending | 2026-11-28 | Source and repository-file review | Cosmetic / low |
 | FE-002 | Frontend | Donation button has no action yet | Not ready — feature incomplete | 2026-11-28 | Source review of `Dashboard.jsx` | N/A |
 | FE-003 | Frontend | Dashboard shows explicitly labeled sample counts | Not ready — mock data | 2026-11-28 | Source review of `Dashboard.jsx` | N/A |
@@ -96,3 +97,26 @@ Copy this block under an existing issue for every status change; never delete th
 ## Test-run evidence
 
 See [TEST_RUN_HISTORY.md](TEST_RUN_HISTORY.md) for historical totals and whether each run is verified. See [archive/](archive/) for source-code snapshots and the captured workflow.
+
+## 2026-11-28 — Verified CI failures and new test batch
+
+### Verified MySQL retest of BUG-AUTH-001 and BUG-AUTH-002
+
+- **2026-11-28 17:43 CST — Verified:** GitHub Actions [run 46202957910](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46202957910), commit `45ab92bb430fa063df9b7a2553777e2eab52d448`, used Python 3.13, pytest 9.2.0 and disposable MySQL 8.4. **21 tests collected, 19 passed, 2 failed, 1 warning in 3.97s**. The failing assertions were specifically `assert 201 == 422` for both whitespace-only first name (BUG-AUTH-001) and whitespace-only last name (BUG-AUTH-002). Both remain **open/confirmed**, with no verified fix or successful retest.
+- The source review and preliminary SQLite reproductions remain as the original discovery history above. This event adds independent CI evidence; it does not overwrite earlier reports.
+
+### SEC-AUTH-002 — JWT expiration requirement (BE-026)
+
+- **2026-11-28 — Test created:** `test/api-auth/tests/test_security.py::test_be_026_token_without_expiration_is_rejected`. Construct a correctly signed JWT with a real account ID but no `exp` claim. Expected result under the **proposed security requirement** is HTTP 401. The current decoder does not explicitly require `exp`. **No verified new-batch CI result yet at the time of this entry; status: pending.** Confirm the requirement with backend owner before labeling it as an exploitable security defect.
+- **Evidence:** [test code](https://github.com/cam-brown0/Giving-Bridge/blob/test/api-auth/tests/test_security.py); future run to be added to `TEST_RUN_HISTORY.md`.
+
+### Newly written tests — all initially pending CI verification
+
+- BE-023 — Verify passwords stored as bcrypt hashes, not plaintext.
+- BE-024 — Verify two users with equal passwords receive different salted hashes.
+- BE-025 — Verify each JWT returns its own `/users/me` identity.
+- BE-026 — Verify non-expiring JWTs are rejected (SEC-AUTH-002; proposed requirement).
+- BE-027 — Verify login never returns the password or password hash.
+- BE-034 — Verify `/health` returns OK while the test database is healthy.
+- BE-037 — Verify registration persists the user and its donor role as consistent rows.
+- **BE-022 is explicitly excluded**, though the historical SEC-AUTH-001 investigation stays in this register.
