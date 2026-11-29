@@ -7,10 +7,10 @@ Scope: `Backend` and `test/api-auth` branches. This file tracks **open or unreso
 
 | ID | Test / area | Status | Severity (proposed) | First found | Method |
 |---|---|---|---|---|---|
-| BUG-AUTH-001 | `test_whitespace_only_first_name_is_rejected` | **Confirmed failing on MySQL CI** | Minor / S3 | 2026-11-28 | Expanded API test; reported expected 422, observed 201 in isolated reproduction |
-| BUG-AUTH-002 | `test_whitespace_only_last_name_is_rejected` | Open — CI confirmation pending | Minor / S3 | 2026-11-28 | Expanded API test; reported expected 422, observed 201 in isolated reproduction |
+| BUG-AUTH-001 | `test_whitespace_only_first_name_is_rejected` | **Confirmed failing on MySQL CI** | Minor / S3 | 2026-11-28 | Expanded API test; expected 422, observed 201 in MySQL CI |
+| BUG-AUTH-002 | `test_whitespace_only_last_name_is_rejected` | **Confirmed failing on MySQL CI** | Minor / S3 | 2026-11-28 | Expanded API test; reported expected 422, observed 201 in isolated reproduction |
 | SEC-AUTH-001 | Self-registration with `role="org_admin"` | Under investigation — BE-022 excluded from this batch | Undetermined | 2026-11-28 | Source review of `app/schemas/user.py` and `app/routers/auth.py` |
-| SEC-AUTH-002 | `test_be_026_token_without_expiration_is_rejected` | **Confirmed test failure on MySQL CI; security policy review needed** | Security policy to confirm | 2026-11-28 | JWT decoder review and new test creation, no verified result yet |
+| SEC-AUTH-002 | `test_be_026_token_without_expiration_is_rejected` | **Confirmed test failure on MySQL CI; security policy review needed** | Security policy to confirm | 2026-11-28 | JWT decoder review; MySQL CI confirmed HTTP 200 vs expected 401 |
 
 ## BUG-AUTH-001 — whitespace-only first name
 
@@ -52,7 +52,7 @@ Scope: `Backend` and `test/api-auth` branches. This file tracks **open or unreso
 - **How found:** Code review of `app/services/security.py::decode_access_token`. It calls `jwt.decode` without requiring the `exp` field. The new test `tests/test_security.py::test_be_026_token_without_expiration_is_rejected` checks whether `GET /users/me` returns 401 for a correctly signed token missing the expiry claim.
 - **Expected security policy:** Every accepted access token has a finite expiration. A token missing `exp` should be rejected.
 - **Status:** Confirmed failing in MySQL CI: API returned 200 rather than 401. Security-hardening requirement still needs agreement with backend developer; do not mark it as a verified exploit.
-- **Next:** Read GitHub Actions results, record response, date and run URL. If observed HTTP 200 and policy confirmed, file a defect.
+- **Next:** Confirm the security requirement with the backend owner, then enforce expiration-claim validation if approved, and rerun BE-026 with fix/CI evidence.
 
 ## New batch on test/api-auth (2026-11-28)
 
