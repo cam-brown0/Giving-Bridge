@@ -9,7 +9,7 @@ Use test-run IDs to link results back to `ISSUE_HISTORY.md`.
 | RUN-001 | 2026-11-28 (time not recorded) | Original `test_auth.py` (10 tests) | Earlier local isolated reproduction, SQLite | 10 passed; 3 warnings; 2.49 sec | **Previously reported, not independently verified from GitHub** | Earlier testing conversation, no persistent CI log |
 | RUN-002 | 2026-11-28 (time not recorded) | Original 10 + expanded 11 | Earlier local isolated reproduction, SQLite | 19 passed; 2 failed; 4.46 sec | **Previously reported, not independently verified from GitHub** | Earlier testing conversation; test source now archived |
 | RUN-003 | 2026-11-28 17:43 CST | Original 10 + expanded 11 pytest tests (21 total) | GitHub Actions Python 3.13 + disposable MySQL 8.4 (`charity_test`) | **19 passed, 2 failed, 1 warning; 3.97 s** | **Verified from GitHub Actions job log** | [Run 46202957910](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46202957910); commit `45ab92bb430fa063df9b7a2553777e2eab52d448` |
-| RUN-004 | 2026-11-28 — verification pending | Complete pytest suite including BE-023 through BE-027, BE-034, BE-037 (28 tests) | GitHub Actions + disposable MySQL 8.4 | **Pending: do not claim a pass or failure yet** | New run pending | [Actions for test/api-auth](https://github.com/cam-brown0/Giving-Bridge/actions) |
+| RUN-004 | 2026-11-28 18:03 CST | All 28 tests including 7 new BE cases | GitHub Actions Python 3.13 / pytest 9.2.0 / disposable MySQL 8.4 | **25 passed, 3 failed, 1 warning; 8.74s** | **Verified from GitHub Actions job log** | [Run 46204528627](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46204528627); commit `516a5fc17c344bde44ef2e5f9f123c04a4cbde36` |
 
 ## Details of RUN-002
 
@@ -44,8 +44,12 @@ Running the Backend suite with the current `tests/conftest.py` drops and recreat
 - **Failures:** `test_whitespace_only_first_name_is_rejected` and `test_whitespace_only_last_name_is_rejected`, both `assert 201 == 422`.
 - **Status:** Confirmed unresolved; links to BUG-AUTH-001 and BUG-AUTH-002 in ISSUE_HISTORY.md.
 
-## RUN-004 — Pending new 28-test suite
+## RUN-004 — Verified new 28-test suite
 
-- **Date introduced:** 2026-11-28 (CST). Seven additional, documented tests written to `test_security.py` and `test_database.py`.
-- **Execution:** GitHub Actions configured to discover all tests and preserve JUnit XML artifacts. Await a completed CI run at the latest branch commit before recording exact results.
-- **Note:** A passing result is NOT assumed. BE-026 may fail because the decoder does not currently require a JWT expiration claim.
+- **Date/time:** 2026-11-28 18:03 CST (GitHub run started 2026-11-29 00:03 UTC).
+- **Evidence:** [GitHub Actions run](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46204528627), job log and preserved JUnit XML artifact.
+- **Result:** 28 collected, 25 passed, 3 failed, 1 warning in 8.74 seconds.
+- **New passing tests:** BE-023, BE-024, BE-025, BE-027, BE-034, BE-037.
+- **New failing test:** BE-026, expected HTTP 401 for JWT missing `exp`, actual HTTP 200. Open as SEC-AUTH-002, with proposed security requirement still needing confirmation.
+- **Existing failures:** BUG-AUTH-001 and BUG-AUTH-002, both HTTP 201 rather than 422.
+- **BE-022:** excluded and not executed. No application code was fixed by this test batch.
