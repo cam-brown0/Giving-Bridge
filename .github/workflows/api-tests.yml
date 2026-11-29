@@ -53,5 +53,21 @@ jobs:
       - name: Install backend dependencies
         run: python -m pip install -r requirements.txt
 
-      - name: Run existing and expanded API tests
-        run: python -m pytest -v tests/test_auth.py tests/test_auth_extended.py
+      - name: Run all backend tests and write a machine-readable report
+        # Discovery finds existing and future test_*.py files under tests/.
+        # The --junitxml file contains per-test outcomes, including failures.
+        # Pytest returns nonzero when any test fails, which marks CI as failed.
+        run: |
+          mkdir -p test-results
+          python -m pytest -v -ra --junitxml=test-results/backend-api-results.xml tests/
+
+      - name: Preserve test results even when pytest fails
+        # Keep an artifact for every run so past failures remain inspectable
+        # in GitHub Actions, without writing to the production database.
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-api-pytest-results
+          path: test-results/backend-api-results.xml
+          if-no-files-found: warn
+          retention-days: 90
