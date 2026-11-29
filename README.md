@@ -39,7 +39,7 @@ The `Docs` and `scripts` branches have no test suite or identified test failures
 - Original backend suite: 10 tests.
 - Expanded backend suite: +11 earlier tests and +7 new security/database tests, **28 tests in total**.
 - **Verified MySQL CI baseline:** RUN-003 completed 2026-11-28 with 19 passed / 2 failed (both whitespace-only name validation).
-- **New batch:** RUN-004 (7 added tests) is pending a completed GitHub Actions result; do not treat them as passed.
+- **Verified 28-test run:** RUN-004 completed 2026-11-28 with **25 passed / 3 failed**. Six of the seven new tests passed; BE-026 failed because a JWT without an expiration claim was accepted. See ISSUE_HISTORY.md and TEST_RUN_HISTORY.md.
 - BE-022 (org_admin registration) is excluded from the new batch.
 
 When new frontend tests are implemented, archive their source and CI workflows here in the same way.
