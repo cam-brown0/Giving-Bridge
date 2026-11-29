@@ -12,7 +12,7 @@ This is the **`Tests` branch** of [Giving-Bridge](https://github.com/cam-brown0/
 | [ISSUE_HISTORY.md](ISSUE_HISTORY.md) | Permanent issue/bug register: first date, discovery method, status, evidence, and later fixes/retests |
 | [TEST_RUN_HISTORY.md](TEST_RUN_HISTORY.md) | Append-only test execution history with result counts and verification status |
 | [SNAPSHOT_MANIFEST.md](SNAPSHOT_MANIFEST.md) | Exact source branch/path/blob SHA for every archived file |
-| [archive/backend-api/](archive/backend-api/) | Copy of the 10 original and 11 expanded pytest cases, fixtures, pytest configuration, CI workflow, and local open issues |
+| [archive/backend-api/](archive/backend-api/) | Copy of 10 original, 11 expanded, and 7 security/database pytest cases, fixtures, pytest configuration, CI workflow, and local open issues |
 | [archive/frontend/KNOWN_ISSUES.md](archive/frontend/KNOWN_ISSUES.md) | Snapshot of current frontend source-review findings |
 | [archive/database/KNOWN_ISSUES.md](archive/database/KNOWN_ISSUES.md) | Snapshot of current database DDL issues |
 
@@ -37,8 +37,9 @@ The `Docs` and `scripts` branches have no test suite or identified test failures
 ## Current baseline
 
 - Original backend suite: 10 tests.
-- Expanded backend suite: +11 tests, 21 total.
-- Earlier isolated run was **reported** as 19 passed / 2 failed. Both failures concern whitespace-only names.
-- No verified GitHub Actions/MySQL run is recorded yet.
+- Expanded backend suite: +11 earlier tests and +7 new security/database tests, **28 tests in total**.
+- **Verified MySQL CI baseline:** RUN-003 completed 2026-11-28 with 19 passed / 2 failed (both whitespace-only name validation).
+- **New batch:** RUN-004 (7 added tests) is pending a completed GitHub Actions result; do not treat them as passed.
+- BE-022 (org_admin registration) is excluded from the new batch.
 
 When new frontend tests are implemented, archive their source and CI workflows here in the same way.
