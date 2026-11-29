@@ -15,7 +15,7 @@ These are **copied snapshots for reference/history**, not a live synchronized br
 | `archive/backend-api/tests/conftest.py` | `test/api-auth/tests/conftest.py` | `f9da460da9224a6043f850cadeb66beeeb8a4677` |
 | `archive/backend-api/pytest.ini` | `test/api-auth/pytest.ini` | `7ad9b239bbe8ef698d801b957d1c9243286b996e` |
 | `archive/backend-api/workflows/api-tests.yml` | `test/api-auth/.github/workflows/api-tests.yml` | `31dc0aea6263698fae4ebdab3470070d3cd5d52b` |
-| `archive/backend-api/tests/KNOWN_ISSUES.md` | `test/api-auth/tests/KNOWN_ISSUES.md` | `618bd178c481daff9cbedc57bbec943ab833ffcf` |
+| `archive/backend-api/tests/KNOWN_ISSUES.md` | `test/api-auth/tests/KNOWN_ISSUES.md` | `a816839e8d1dcb744bb893f7d6fe4145d05ccfdd` |
 | `archive/frontend/KNOWN_ISSUES.md` | `Frontend/tests/KNOWN_ISSUES.md` | `12b853c400d25f3032d786cc0565a2808f9e84a8` |
 | `archive/database/KNOWN_ISSUES.md` | `Database/KNOWN_ISSUES.md` | `e540a5a18ed8eb6d0cb792afb33d65f41696027b` |
 
