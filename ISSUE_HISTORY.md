@@ -21,7 +21,7 @@
 | BUG-AUTH-001 | Backend / test/api-auth | whitespace-only first name accepted | **Confirmed MySQL CI failure** (2026-11-28) | 2026-11-28 | Additional pytest check, earlier isolated failure, source inspection | Minor / S3 |
 | BUG-AUTH-002 | Backend / test/api-auth | whitespace-only last name accepted | **Confirmed MySQL CI failure** (2026-11-28) | 2026-11-28 | Additional pytest check, earlier isolated failure, source inspection | Minor / S3 |
 | SEC-AUTH-001 | Backend | `org_admin` allowed in public registration | Under investigation — expected role policy undefined | 2026-11-28 | Code review: `UserCreate.role` and `register()` | Undetermined |
-| SEC-AUTH-002 | Backend / test/api-auth | BE-026: correctly signed JWT missing `exp` | **Test added; latest CI pending** | 2026-11-28 | JWT decoder review, new negative test | Security policy to confirm |
+| SEC-AUTH-002 | Backend / test/api-auth | BE-026: correctly signed JWT missing `exp` | **Confirmed failed test on MySQL CI; policy review pending** | 2026-11-28 | JWT decoder review, new negative test | Security policy to confirm |
 | FE-001 | Frontend | `/donation-box.png` referenced but absent | Open — browser verification pending | 2026-11-28 | Source and repository-file review | Cosmetic / low |
 | FE-002 | Frontend | Donation button has no action yet | Not ready — feature incomplete | 2026-11-28 | Source review of `Dashboard.jsx` | N/A |
 | FE-003 | Frontend | Dashboard shows explicitly labeled sample counts | Not ready — mock data | 2026-11-28 | Source review of `Dashboard.jsx` | N/A |
@@ -120,3 +120,11 @@ See [TEST_RUN_HISTORY.md](TEST_RUN_HISTORY.md) for historical totals and whether
 - BE-034 — Verify `/health` returns OK while the test database is healthy.
 - BE-037 — Verify registration persists the user and its donor role as consistent rows.
 - **BE-022 is explicitly excluded**, though the historical SEC-AUTH-001 investigation stays in this register.
+
+### RUN-004: verification of seven new tests (2026-11-28 18:03 CST)
+
+- **GitHub Actions:** [run 46204528627](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46204528627), commit `516a5fc17c344bde44ef2e5f9f123c04a4cbde36`, disposable MySQL 8.4, Python 3.13, pytest 9.2.0. **28 collected, 25 passed, 3 failed, 1 warning in 8.74s.** JUnit XML saved as an Actions artifact.
+- **Passed (new):** BE-023, BE-024, BE-025, BE-027, BE-034, BE-037. No defect discovered by these six cases in this CI run.
+- **Failed (new):** **BE-026** expected 401 for a correctly signed JWT with no `exp` but received 200 (`assert 200 == 401`). This **confirms failure of the proposed non-expiring-token rejection test**. The team must approve the security requirement before categorizing the behavior as a production defect. **SEC-AUTH-002 remains open for policy review and correction/retest as appropriate.**
+- **Still failed:** BUG-AUTH-001 and BUG-AUTH-002 each returned 201 instead of the expected 422. No fix verified.
+- **Not run:** BE-022 was deliberately omitted. SEC-AUTH-001 remains a historical investigation only.
