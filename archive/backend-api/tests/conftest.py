@@ -33,3 +33,21 @@ def client():
     with TestClient(fastapi_app) as c:
         yield c
     fastapi_app.dependency_overrides.clear()
+
+@pytest.fixture
+def db_session():
+    """
+    Provide a direct SQLAlchemy session for tests that must inspect saved data.
+
+    This session uses the SAME disposable charity_test database as the client
+    fixture above. Tests can verify that successful API requests really saved
+    the correct records (for example, hashed passwords and donor roles).
+
+    The autouse fresh_tables fixture resets the tables before each test.
+    Closing the session after the test prevents connection leaks.
+    """
+    session = TestingSession()
+    try:
+        yield session
+    finally:
+        session.close()
