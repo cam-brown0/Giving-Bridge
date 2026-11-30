@@ -1,6 +1,6 @@
-# Giving-Bridge — Central Testing Archive
+# BetterWill — Central Testing Archive
 
-This is the **`Tests` branch** of [Giving-Bridge](https://github.com/cam-brown0/Giving-Bridge). It is the permanent record of test development and past defects across the team's component branches.
+This is the **`Tests` branch** for **BetterWill** (technical GitHub repository: [cam-brown0/Giving-Bridge](https://github.com/cam-brown0/Giving-Bridge)). It is the permanent record of test development and past defects across the team's component branches.
 
 **Initialized:** 2026-11-28 (America/Chicago).
 **Scope:** copies of test files and automation, dated test-result history, and all documented bugs/known gaps. Nothing here automatically synchronizes with the source branches.
@@ -9,6 +9,7 @@ This is the **`Tests` branch** of [Giving-Bridge](https://github.com/cam-brown0/
 
 | Document / folder | Purpose |
 |---|---|
+| **[TEST_REPORTS.md](TEST_REPORTS.md)** | **Living master report: all test case specifications, latest results, failures, and actions** |
 | [ISSUE_HISTORY.md](ISSUE_HISTORY.md) | Permanent issue/bug register: first date, discovery method, status, evidence, and later fixes/retests |
 | [TEST_RUN_HISTORY.md](TEST_RUN_HISTORY.md) | Append-only test execution history with result counts and verification status |
 | [SNAPSHOT_MANIFEST.md](SNAPSHOT_MANIFEST.md) | Exact source branch/path/blob SHA for every archived file |
@@ -39,7 +40,7 @@ The `Docs` and `scripts` branches have no test suite or identified test failures
 - Original backend suite: 10 tests.
 - Expanded backend suite: +11 earlier tests and +7 new security/database tests, **28 tests in total**.
 - **Verified MySQL CI baseline:** RUN-003 completed 2026-11-28 with 19 passed / 2 failed (both whitespace-only name validation).
-- **Verified 28-test run:** RUN-004 completed 2026-11-28 with **25 passed / 3 failed**. Six of the seven new tests passed; BE-026 failed because a JWT without an expiration claim was accepted. See ISSUE_HISTORY.md and TEST_RUN_HISTORY.md.
+- **Verified 28-test runs:** RUN-004 and subsequent RUN-005 both completed 2026-11-28 with **25 passed / 3 failed**. Six of the seven newest tests passed. BE-026 failed because a JWT without an expiration claim was accepted. The latest results and all 28 cases appear in **[TEST_REPORTS.md](TEST_REPORTS.md)**; full history remains in ISSUE_HISTORY.md and TEST_RUN_HISTORY.md.
 - BE-022 (org_admin registration) is excluded from the new batch.
 
 When new frontend tests are implemented, archive their source and CI workflows here in the same way.
