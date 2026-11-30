@@ -5,8 +5,8 @@
 **Version:** 1.0 — living document  
 **Last reviewed:** 2026-11-30 (America/Chicago)  
 **Maintained on:** GitHub `Tests` branch  
-**Current test branch:** `test/api-auth`  
-**Status:** Active — automated backend regression testing; frontend testing not yet executed
+**Current test branches:** `test/api-auth` (backend) and `test/frontend-ui` (frontend)  
+**Status:** Active — automated backend regression testing and frontend login/component testing
 
 > **Live issue dashboard:** [ACTIVE_ISSUES.md](ACTIVE_ISSUES.md) lists only currently open findings by branch; this test report preserves historical test results.
 
@@ -18,7 +18,7 @@ BetterWill is a charity wishlist and donation application. This document records
 
 The attached example uses the structure of a **Test Plan**. This document retains its formal headings where useful, but adapts them to a **Test Report**: individual test specifications, execution results, incident reports, and a procedure for future revisions are included.
 
-**Scope:** testing work only; not a project-development status report. An unimplemented feature is marked **Not Tested**, not automatically **Failed**. No frontend automated suite has been executed or included in the current counts.
+**Scope:** testing work only; not a project-development status report. An unimplemented feature is marked **Not Tested**, not automatically **Failed**. The frontend login/unit suite is now independently executed; its **16 passed / 0 failed** results are reported separately from backend's **25 passed / 3 failed**. These are not one combined end-to-end run.
 
 ## Terminology
 
@@ -39,14 +39,14 @@ The attached example uses the structure of a **Test Plan**. This document retain
 
 ## Items Tested
 
-Current implementation and CI evidence cover: user registration; input validation; unique email handling; user login; password hashing and salting; bearer-token creation and verification; expired, invalid and wrongly signed tokens; current-user isolation; role persistence; and healthy database connectivity.
+Backend CI evidence covers: user registration; input validation; unique email handling; login; password hashing and salting; bearer-token handling; current-user isolation; role persistence; and healthy DB connectivity. The new frontend suite covers login form controls, native validation, simulated successful/failed requests, retry/loading/navigation, and token storage using Vitest/React Testing Library.
 
 **Latest verified execution:** [GitHub Actions run 46204672156](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46204672156) on **2026-11-28 at approximately 18:05 CST** (2026-11-29 00:05 UTC), commit `fbc8bf9e4e8d3fb2c8137ec012edc1844b54a5c6`. The run collected **28 tests: 25 PASS, 3 FAIL, 1 warning**, in **8.69 seconds**. Results are from the completed job log; failures are not inferred.
 
 ## Items Not Tested / Deferred
 
 - **BE-022 — role `org_admin` self-registration:** intentionally excluded from the next testing batch by decision; the separate `SEC-AUTH-001` concern remains under investigation until role-approval requirements are defined.
-- **Frontend UI:** login, registration, dashboard, navigation, responsive design, accessibility and end-to-end browser behavior have not yet been covered by an executed automated frontend suite.
+- **Frontend beyond login:** registration and dashboard components, live backend integration, responsive layout, accessibility auditing, real-browser navigation, and end-to-end behavior are not yet covered by executed tests. Login unit/component tests ARE now covered.
 - **Donation and wishlist workflows:** creation, editing, funding, totals, permissions, checkout and payment-related behavior await implemented endpoints and agreed acceptance criteria.
 - **Further backend checks:** database-outage health checks, concurrent duplicate signups, migrations, rate limiting, and performance/load tests are not part of this 28-test execution.
 - **Database schema branch checks:** static issues tracked separately are not treated as verified runtime test failures here.
@@ -80,11 +80,11 @@ Current implementation and CI evidence cover: user registration; input validatio
 | RUN-004 | 2026-11-28 18:03 | GitHub Actions + disposable MySQL 8.4 | 28 | 25 | 3 | [Verified run](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46204528627); 1 warning |
 | RUN-005 | 2026-11-28 18:05 | GitHub Actions + disposable MySQL 8.4 | 28 | 25 | 3 | [Latest verified run](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46204672156); 1 warning; 8.69 s |
 
-The results below represent **RUN-005**, not a combination of counts from different executions.
+The **backend** results below represent **RUN-005**. The separate frontend results in the following section are from the verified frontend CI run dated 2026-11-30; do not combine the separate job outcomes into a single run.
 
 ## Test Case Specifications and Current Results
 
-All 28 cases have a unique ID for reports. The first 21 legacy tests received reporting IDs **BE-001 through BE-021** here; they were not renamed in code. The newer security and database tests retain the BE numbers in their pytest function names. **BE-022 was not created or executed.** Source links below point to live test code; a copy is retained in [archive/backend-api](archive/backend-api/).
+All 28 backend cases have a unique ID for reports. The first 21 legacy tests received reporting IDs **BE-001 through BE-021** here; they were not renamed in code. The newer security and database tests retain the BE numbers in their pytest function names. **BE-022 was not created or executed.** Source links below point to live test code; a copy is retained in [archive/backend-api](archive/backend-api/).
 
 ### Authentication — original suite
 
@@ -142,6 +142,37 @@ All 28 cases have a unique ID for reports. The first 21 legacy tests received re
 | **BE-034**<br>`test_be_034_health_check_confirms_database_connection` | Request `/health` while test database is accessible. | 200; JSON `{"status":"ok"}`. | 200; status ok | **PASS** |
 | **BE-037**<br>`test_be_037_registration_persists_correct_user_and_role` | Register donor; inspect Users and Roles records. | 201; correct user fields and exactly one linked `donor` role. | 201; DB relationship verified | **PASS** |
 
+## Frontend Login — Component and Token-Storage Tests
+
+**Added:** 2026-11-30 on the separate `test/frontend-ui` branch created from `Frontend`.  
+**Verified execution:** [GitHub Actions run 46497779403](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46497779403), Node.js 22, **Vitest 5.1.2 + React Testing Library + jsdom**, dependencies from committed lockfile (`npm ci`).  
+**Result:** **16 PASS, 0 FAIL**, in two test files; this is a **frontend-only** run and does not change the backend's recorded 25/3 outcome.
+
+**Test source:** [`src/tests/Login.test.jsx`](https://github.com/cam-brown0/Giving-Bridge/blob/test/frontend-ui/src/tests/Login.test.jsx) and [`src/tests/auth.test.js`](https://github.com/cam-brown0/Giving-Bridge/blob/test/frontend-ui/src/tests/auth.test.js).
+
+| ID | Procedure / area | Expected behavior | Observed in CI | Status |
+|---|---|---|---|---|
+| **FE-L01** | Login form displays required fields, Remember me and Sign Up | Controls present and accessible | All test assertions matched | **PASS** |
+| **FE-L02** | Password show/hide toggle | Input toggles password ⇄ text ⇄ password | All test assertions matched | **PASS** |
+| **FE-L03** | Email left empty | Browser prevents submission and API call | All test assertions matched | **PASS** |
+| **FE-L04** | Password left empty | Browser prevents submission and API call | All test assertions matched | **PASS** |
+| **FE-L05** | Invalid email syntax | Browser prevents submission and API call | All test assertions matched | **PASS** |
+| **FE-L06** | Successful mocked login | POST /auth/login, save token, route to dashboard | All test assertions matched | **PASS** |
+| **FE-L07** | Remember me selected on successful login | Token saved with remember=true | All test assertions matched | **PASS** |
+| **FE-L08** | Incorrect credentials | Visible error, no saved token or dashboard navigation | All test assertions matched | **PASS** |
+| **FE-L09** | Simulated network unavailability | Friendly backend-unreachable error and no saved token | All test assertions matched | **PASS** |
+| **FE-L10** | Login request pending | Submit disabled, no repeated API request | All test assertions matched | **PASS** |
+| **FE-L11** | Retry after invalid credentials | Second successful request saves token and navigates | All test assertions matched | **PASS** |
+| **FE-L12** | Sign Up link | Navigates to /register | All test assertions matched | **PASS** |
+| **FE-A01** | Session-only login token | Stored in sessionStorage, retrievable | All test assertions matched | **PASS** |
+| **FE-A02** | Remembered login token | Stored in localStorage, retrievable | All test assertions matched | **PASS** |
+| **FE-A03** | Switching between remembered/session logins | Old token removed, new token selected | All test assertions matched | **PASS** |
+| **FE-A04** | Clear login token | Both token storage locations cleared | All test assertions matched | **PASS** |
+
+**Scope limitation:** API requests are mocked in the login component tests, and navigation is checked using MemoryRouter. Token-storage utilities are exercised directly. This batch does **not** prove real-browser visual rendering, network/backend integration, live authentication security, or the missing login image behavior (FE-001). FE-001 remains a separate open source finding until browser-verified. No application-specific login defect was discovered by these 16 tests.
+
+**Earlier CI setup attempts:** [Run 46497100723](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46497100723) could not collect tests with Vitest 4.0 + Vite 8. Intermediate [run 46497249242](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46497249242) and [run 46497445386](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46497445386) had npm dependency-resolution errors before tests executed. These are *resolved test infrastructure incidents*, not application failures. Refer to `TEST_RUN_HISTORY.md` for the historical record.
+
 ## Incident and Defect Reports
 
 ### BUG-AUTH-001 — Registration accepts whitespace-only first name
@@ -192,7 +223,8 @@ All 28 cases have a unique ID for reports. The first 21 legacy tests received re
 | Historical bugs and status changes | Active | [ISSUE_HISTORY.md](ISSUE_HISTORY.md), append-only defect lifecycle |
 | Branch-local known issues | Active | `Backend/tests/KNOWN_ISSUES.md`, `test/api-auth/tests/KNOWN_ISSUES.md`, etc. |
 | Archived copies of test code | Active | [archive/backend-api](archive/backend-api/) |
-| Frontend tests and reports | Not yet executed | Add only when actual tests have been written and run |
+| Frontend login tests | Implemented and verified: 16 PASS | `test/frontend-ui/src/tests/` and GitHub Actions run 46497779403 |
+| Other frontend tests | Not yet executed | Registration, dashboard, and browser end-to-end coverage planned |
 
 ## Testing Tasks and Maintenance Procedure
 
@@ -227,5 +259,6 @@ All 28 cases have a unique ID for reports. The first 21 legacy tests received re
 | Version | Date | Update |
 |---|---|---|
 | 1.0 | 2026-11-30 | Established BetterWill living test report; cataloged all 28 backend tests, verified RUN-003 through RUN-005, and documented three failed test cases and their evidence |
+| 1.1 | 2026-11-30 | Added 16 verified frontend login/token-storage test cases; kept frontend and backend CI outcomes separate and preserved setup incident history |
 
 **Maintenance rule:** This Markdown document is the editable **source of truth** on the `Tests` branch. Older outcomes remain preserved in `TEST_RUN_HISTORY.md` and `ISSUE_HISTORY.md`; do not replace historical failures with only the newest status.
