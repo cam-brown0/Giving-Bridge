@@ -5,12 +5,14 @@ Scope: `Backend` and `test/api-auth` branches. This file tracks **open or unreso
 
 **Branch organization (2026-11-30):** The `Backend` development branch now contains **only this file** in `tests/`. Original `test_auth.py`, `conftest.py`, and `pytest.ini` were preserved on [`test/api-auth`](https://github.com/cam-brown0/Giving-Bridge/tree/test/api-auth) and in [`Tests/archive/`](https://github.com/cam-brown0/Giving-Bridge/tree/Tests/archive). Python bytecode caches were removed and a root `.gitignore` now excludes them. Run API tests from `test/api-auth`, **not** this development branch. The test run history and permanent defect records remain on `Tests`.
 
+**Post-cleanup regression (RUN-008):** [GitHub Actions run 46500625916](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46500625916) on 2026-11-30 at 13:56 CST used the **separate** `test/api-auth` branch after cache cleanup. All 28 tests still ran: **25 passed, 3 failed, 1 warning**. Existing BUG-AUTH-001, BUG-AUTH-002 and SEC-AUTH-002 remain unresolved; the cleanup did not introduce new failures.
+
 **Evidence policy:** The earlier local SQLite reproduction was preliminary. The original 21-test suite was subsequently **verified on GitHub Actions with disposable MySQL 8.4**: **19 passed, 2 failed, 1 warning** ([run 46202957910](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46202957910), 2026-11-28 17:43 CST). Preserve this failure evidence after any fix. The seven new tests were verified on MySQL CI: **6 passed, 1 failed**. The full suite had **25 passed, 3 failed, 1 warning** in 8.74 seconds ([run 46204528627](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46204528627), 2026-11-28 18:03 CST).
 
 | ID | Test / area | Status | Severity (proposed) | First found | Method |
 |---|---|---|---|---|---|
 | BUG-AUTH-001 | `test_whitespace_only_first_name_is_rejected` | **Confirmed failing on MySQL CI** | Minor / S3 | 2026-11-28 | Expanded API test; expected 422, observed 201 in MySQL CI |
-| BUG-AUTH-002 | `test_whitespace_only_last_name_is_rejected` | **Confirmed failing on MySQL CI** | Minor / S3 | 2026-11-28 | Expanded API test; reported expected 422, observed 201 in isolated reproduction |
+| BUG-AUTH-002 | `test_whitespace_only_last_name_is_rejected` | **Confirmed failing on MySQL CI** | Minor / S3 | 2026-11-28 | Expanded API test; expected 422, observed 201 in MySQL CI |
 | SEC-AUTH-001 | Self-registration with `role="org_admin"` | Under investigation — BE-022 excluded from this batch | Undetermined | 2026-11-28 | Source review of `app/schemas/user.py` and `app/routers/auth.py` |
 | SEC-AUTH-002 | `test_be_026_token_without_expiration_is_rejected` | **Confirmed test failure on MySQL CI; security policy review needed** | Security policy to confirm | 2026-11-28 | JWT decoder review; MySQL CI confirmed HTTP 200 vs expected 401 |
 
