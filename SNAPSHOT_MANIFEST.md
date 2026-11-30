@@ -1,6 +1,7 @@
 # Testing Snapshot Manifest
 
-**Snapshot date:** 2026-11-28 (America/Chicago)
+**Initial snapshot:** 2026-11-28 (America/Chicago)  
+**Last archive refresh:** 2026-11-30 (America/Chicago)
 **Central branch:** `Tests`
 **Source project:** `cam-brown0/Giving-Bridge`
 
@@ -16,8 +17,8 @@ These are **copied snapshots for reference/history**, not a live synchronized br
 | `archive/backend-api/pytest.ini` | `test/api-auth/pytest.ini` | `7ad9b239bbe8ef698d801b957d1c9243286b996e` |
 | `archive/backend-api/workflows/api-tests.yml` | `test/api-auth/.github/workflows/api-tests.yml` | `31dc0aea6263698fae4ebdab3470070d3cd5d52b` |
 | `archive/backend-api/tests/KNOWN_ISSUES.md` | `test/api-auth/tests/KNOWN_ISSUES.md` | `a816839e8d1dcb744bb893f7d6fe4145d05ccfdd` |
-| `archive/frontend/KNOWN_ISSUES.md` | `Frontend/tests/KNOWN_ISSUES.md` | `12b853c400d25f3032d786cc0565a2808f9e84a8` |
-| `archive/database/KNOWN_ISSUES.md` | `Database/KNOWN_ISSUES.md` | `e540a5a18ed8eb6d0cb792afb33d65f41696027b` |
+| `archive/frontend/KNOWN_ISSUES.md` | `Frontend/tests/KNOWN_ISSUES.md` | `9c384a418b7cad8e06fbf6ff1e0edd34020e703c` |
+| `archive/database/KNOWN_ISSUES.md` | `Database/KNOWN_ISSUES.md` | `94da6c8837c860d85afaf60c34a6390954e20d1c` |
 
 ## Frontend login suite — verified 2026-11-30
 
@@ -34,6 +35,20 @@ The following source files were copied byte-for-byte after the first verified 16
 | `archive/frontend/package.json` | `test/frontend-ui/package.json` | `1ea7ed4b3e1feabe7954510fdbcfdb6dff383356` |
 | `archive/frontend/package-lock.json` | `test/frontend-ui/package-lock.json` | `5f6cc2717ddcad7a903f18d9b189413c83a303c2` |
 | `archive/frontend/workflows/frontend-tests.yml` | `test/frontend-ui/.github/workflows/frontend-tests.yml` | `905fa6e600189095095aac1f8a8d703954b776f4` |
+
+## Development-branch cleanup snapshots — 2026-11-30
+
+These preserve source content **before removal from development branches** and the current branch-level issue documents after the cleanup.
+
+| Archived path on `Tests` | Original source / time | Exact Git blob SHA |
+|---|---|---|
+| `archive/backend-original/tests/conftest.py` | `Backend/tests/conftest.py` **before cleanup** (active `test/api-auth` uses an enhanced fixture) | `fcb4c175149f8dbb968e2566e1e0c2fddb3a03e0` |
+| `archive/known-issues/Backend.md` | `Backend/tests/KNOWN_ISSUES.md` on 2026-11-30 | `79bc5af669d460aa30728fa457d4f22c037884e9` |
+| `archive/known-issues/main.md` | `main/KNOWN_ISSUES.md` on 2026-11-30 | `dfcdbac167551aeee25737e4115b49ac4a95134a` |
+
+**Already preserved as matching copies in the main archive:** original `Backend/tests/test_auth.py` (`67d51263a9e544cec9bc1756566c60a45ac996e5`) and original `Backend/pytest.ini` (`7ad9b239bbe8ef698d801b957d1c9243286b996e`). The current active enhanced `conftest.py` and all 28 backend cases remain on `test/api-auth`.
+
+**Cleanup history:** [BRANCH_TESTING_STRUCTURE.md](BRANCH_TESTING_STRUCTURE.md) includes the precise commits and file movements. Python `.pyc` cache files were intentionally discarded; they are not source code and are recreated automatically.
 
 ## Future snapshots
 
