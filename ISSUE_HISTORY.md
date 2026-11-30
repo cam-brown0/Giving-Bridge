@@ -159,3 +159,13 @@ See [TEST_RUN_HISTORY.md](TEST_RUN_HISTORY.md) for historical totals and whether
 
 **Historical evidence:** [TEST_RUN_HISTORY.md](TEST_RUN_HISTORY.md) tracks these bootstrap runs without confusing setup errors with failed test cases. [TEST_REPORTS.md](TEST_REPORTS.md) lists all FE test case IDs and results.
 
+
+## 2026-11-30 — Backend development branch cleanup and test preservation
+
+- **Cleanup, not an application fix:** `Backend` branch [commit 444f99f0](https://github.com/cam-brown0/Giving-Bridge/commit/444f99f0db96cdc8d8112b9fe17d7fc1897a5d93) removed compiled Python caches, `tests/test_auth.py`, `tests/conftest.py`, `pytest.ini`, and pytest-only dependencies from the development branch. `tests/KNOWN_ISSUES.md` remains. Application Python source was not modified.
+- **Test source preservation verified before removal:** The original `test_auth.py` and `pytest.ini` match files on `test/api-auth` and their central archive. The original `conftest.py` (before its enhanced test-branch version) is archived at `Tests/archive/backend-original/tests/conftest.py`. No historical failure/test source was deleted from the testing archive.
+- **Testing branch cleanup:** `test/api-auth` [commit bb18f25d](https://github.com/cam-brown0/Giving-Bridge/commit/bb18f25d073595a8362b483d4a3fd3a086ab0a82) removed 18 inherited `.pyc` files while preserving all 28 runnable tests and CI.
+- **Post-cleanup retest (RUN-008):** [GitHub Actions run 46500625916](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46500625916), 2026-11-30 13:56 CST: **25 PASS, 3 FAIL, 1 warning** in 9.47s. No new assertion failures appeared.
+- **Existing issues still OPEN:** BUG-AUTH-001 and BUG-AUTH-002 still return HTTP 201 vs expected 422. SEC-AUTH-002 still returns 200 for a non-expiring JWT vs the proposed expected 401; acceptance of that security rule awaits team decision.
+- **Main branch issue documentation:** Created `main/KNOWN_ISSUES.md` to document MAIN-001 and MAIN-002 on their affected source branch; no tests were added to main.
+- **Organization policy:** [BRANCH_TESTING_STRUCTURE.md](BRANCH_TESTING_STRUCTURE.md) records the branch layout and preservation process.
