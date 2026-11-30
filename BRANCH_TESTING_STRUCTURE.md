@@ -37,6 +37,8 @@ Do not mistake a `test/*` **branch** for a directory inside its feature branch. 
 
 **Testing branch cleanup commit:** [`bb18f25d`](https://github.com/cam-brown0/Giving-Bridge/commit/bb18f25d073595a8362b483d4a3fd3a086ab0a82) removed the same 18 inherited compiled-cache files from `test/api-auth` and added a `.gitignore` there, without removing any runnable tests or CI configuration.
 
+**Verified post-cleanup backend test run:** [GitHub Actions 46500625916](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46500625916) executed all **28 tests** on `test/api-auth` (Python 3.13, disposable MySQL 8.4). **25 passed, 3 failed, 1 warning** in 9.47s. The failures were exactly the previously documented BE-020, BE-021 and BE-026; no new failures occurred because of the cleanup. This confirmed run is recorded as RUN-008 in the central history.
+
 ## Local issue files on development branches
 
 - [Backend known issues](https://github.com/cam-brown0/Giving-Bridge/blob/Backend/tests/KNOWN_ISSUES.md)
