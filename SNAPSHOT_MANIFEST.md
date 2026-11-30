@@ -19,6 +19,22 @@ These are **copied snapshots for reference/history**, not a live synchronized br
 | `archive/frontend/KNOWN_ISSUES.md` | `Frontend/tests/KNOWN_ISSUES.md` | `12b853c400d25f3032d786cc0565a2808f9e84a8` |
 | `archive/database/KNOWN_ISSUES.md` | `Database/KNOWN_ISSUES.md` | `e540a5a18ed8eb6d0cb792afb33d65f41696027b` |
 
+## Frontend login suite — verified 2026-11-30
+
+The following source files were copied byte-for-byte after the first verified 16-test pass and CI setup corrections. The `Frontend` implementation branch is unchanged. Confirmed [run 46497779403](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46497779403): 16 passed, 0 failed.
+
+| Archived path on Tests | Original branch and path | Git blob SHA |
+|---|---|---|
+| `archive/frontend/src/tests/Login.test.jsx` | `test/frontend-ui/src/tests/Login.test.jsx` | `3ddd73716e4d3b6ea7fc5a2878220d59acce373d` |
+| `archive/frontend/src/tests/auth.test.js` | `test/frontend-ui/src/tests/auth.test.js` | `658989315a95f4482f5b48227beedc6942ca6c73` |
+| `archive/frontend/src/tests/setup.js` | `test/frontend-ui/src/tests/setup.js` | `e9915f557bc6c491c86e5e00ac91f0a0367b0060` |
+| `archive/frontend/tests/FRONTEND_TEST_GUIDE.md` | `test/frontend-ui/tests/FRONTEND_TEST_GUIDE.md` | `0844376dd6956bd7ff79b1015e3bc822a3607207` |
+| `archive/frontend/tests/KNOWN_ISSUES.md` | `test/frontend-ui/tests/KNOWN_ISSUES.md` | `45632b40d7b03ba80b634606281c7b0661e05e3b` |
+| `archive/frontend/vite.config.js` | `test/frontend-ui/vite.config.js` | `93fed6caa653d41a7cfc825a52f30968963f0c87` |
+| `archive/frontend/package.json` | `test/frontend-ui/package.json` | `1ea7ed4b3e1feabe7954510fdbcfdb6dff383356` |
+| `archive/frontend/package-lock.json` | `test/frontend-ui/package-lock.json` | `5f6cc2717ddcad7a903f18d9b189413c83a303c2` |
+| `archive/frontend/workflows/frontend-tests.yml` | `test/frontend-ui/.github/workflows/frontend-tests.yml` | `905fa6e600189095095aac1f8a8d703954b776f4` |
+
 ## Future snapshots
 
 When tests or bug reports change:
