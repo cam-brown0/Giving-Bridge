@@ -1,10 +1,10 @@
 # BetterWill — Testing Document and Specification: Test Plan
 
-> Working testing-only plan, Version 0.2 (November 30, 2026). This GitHub-editable text version follows the current BetterWill Word draft; tables are rendered as Markdown. The original Word document remains available in the conversation.
+> Working testing-only plan, Version 0.3 (November 30, 2026). This GitHub-editable text version was adapted from the BetterWill Word draft, Version 0.2; tables are rendered as Markdown. The original Word document remains available in the conversation.
 
 **Project:** BetterWill — Charity Wishlist Application
 **Test scope:** automated backend tests, planned frontend/integration testing, regression testing, defect reporting, and test evidence.
-**Status:** Draft — schedule, frontend framework, and final approval remain under review.
+**Status:** Draft — Vitest/React Testing Library selected and login tests verified; browser coverage, remaining testing schedule, and final approval still under review.
 
 
 ## Introduction
@@ -35,7 +35,7 @@ This is a testing-only plan. It covers the test activities the QA contributor wi
 ## Items Tested
 
 
-The current executable suite is maintained on the test/api-auth branch. It consists of 28 automated backend tests. The latest documented full-suite GitHub Actions run collected 28 tests: 25 passed, 3 failed, and 1 warning. This is a test result, not a claim that the complete application is ready.
+The backend suite on `test/api-auth` consists of 28 automated tests; the verified latest run recorded **25 passed / 3 failed**. A separate frontend login/component suite on `test/frontend-ui` now contains **16 tests, all passed** in [GitHub Actions run 46497779403](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46497779403), using Vitest 5.1.2, React Testing Library and `npm ci`. These two results are separate test executions and do not imply the complete application is ready.
 
 | Feature / test group | Representative test IDs or examples | Current state |
 | --- | --- | --- |
@@ -80,7 +80,7 @@ BE-022: public self-registration with the org_admin role was deliberately exclud
 
 Wishlist creation, edits, deletion, partial donations, payment simulations, financial ledgers, and administrative reporting endpoints that have not yet been implemented and integrated.
 
-Full frontend automated component tests and end-to-end browser tests. Framework choice and CI configuration are pending.
+Registration/dashboard component testing, complete frontend coverage, and real-browser end-to-end tests remain pending. The first 16 login/token tests are implemented and CI-verified with Vitest/React Testing Library; only later browser framework and coverage are still undecided.
 
 Live payments, real financial accounts, production user records, and external production integrations. The project plan calls for simulated transactions only.
 
@@ -96,7 +96,7 @@ Database integration — Test selected API operations against disposable MySQL t
 
 Continuous integration — GitHub Actions installs Python dependencies, provisions MySQL, discovers tests under tests/, and uploads a JUnit XML results artifact even when a test fails. A failing assertion produces a failed CI check.
 
-Future frontend testing — Proposed: Vitest plus React Testing Library for components and mocked API responses; Playwright for key end-to-end browser workflows. These tools have not yet been selected or installed for this project.
+Current frontend testing — Selected Vitest 5.1.2 with React Testing Library for login components, using mocked API responses and jsdom. First 16 tests passed in GitHub Actions. Expand to registration and dashboard while development continues; Playwright remains an unselected option for end-to-end browser scenarios.
 
 Regression testing — Rerun existing tests when backend behavior changes; expand the suite as features become testable. New changes must not silently break previously working functionality.
 
@@ -155,7 +155,7 @@ The work is divided by feature readiness rather than fixed dates. This avoids as
 | 2. Backend baseline | Run original and extended auth suite in GitHub Actions; identify reproducible defects. | Completed; failing cases recorded |
 | 3. Security / DB expansion | Add BE-023–027, BE-034, BE-037; run full 28-test suite and preserve JUnit results. | Completed; 25 pass / 3 fail |
 | 4. Defect correction and retest | Coordinate fixes with developers; rerun exact failed tests and full regression suite. | Pending |
-| 5. Frontend component tests | Select framework, add React component/unit tests, build frontend CI. | Not started |
+| 5. Frontend component tests | Vitest/React Testing Library implemented; 16 login/token tests passing in frontend GitHub Actions. Extend tests to registration and dashboard later. | Login milestone complete; more coverage pending |
 | 6. End-to-end / integration | Validate cross-component donation and wishlist workflows after integration. | Not ready |
 | 7. Final QA report | Summarize coverage, unresolved risks, defect history, and release recommendation. | Pending |
 
@@ -171,7 +171,7 @@ The QA/testing contributor is responsible for designing and maintaining test cas
 
 Confirm the timing and priority of planned frontend, integration, and regression testing as additional features become available.
 
-Select and approve a frontend test framework, the intended browser coverage, and when frontend automation begins.
+Vitest and React Testing Library are selected for frontend components and login automation has begun; confirm future real-browser coverage (Playwright or alternative), and prioritize registration/dashboard follow-on tests.
 
 Confirm the rules for org_admin registration and whether missing JWT expiration is a release-blocking security requirement.
 
@@ -187,6 +187,8 @@ Central test history: Tests branch — ISSUE_HISTORY.md, TEST_RUN_HISTORY.md, an
 
 Verified backend test evidence: GitHub Actions run 46204528627 (28 tests)
 
+Verified frontend login test evidence: GitHub Actions run 46497779403 (16 tests passed)
+
 Format basis: supplied five-page “Testing Document and Specification: Test Plan” sample (Pharmacy Team B, Version 3.0).
 
 
@@ -199,3 +201,7 @@ Format basis: supplied five-page “Testing Document and Specification: Test Pla
 - For executed test outcomes, use [TEST_REPORTS.md](TEST_REPORTS.md).
 - For current unresolved findings, use [ACTIVE_ISSUES.md](ACTIVE_ISSUES.md).
 - For permanent evidence, use [ISSUE_HISTORY.md](ISSUE_HISTORY.md) and [TEST_RUN_HISTORY.md](TEST_RUN_HISTORY.md).
+
+## Revision note — Version 0.3 (2026-11-30)
+
+Frontend login testing was implemented on the separate `test/frontend-ui` branch. Twelve login component tests and four token-storage tests passed in [run 46497779403](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46497779403). These tests do not require a live backend and do not replace planned registration, dashboard, browser, accessibility or end-to-end testing. Historical CI bootstrap errors and their resolution are preserved in the testing records.
