@@ -1,19 +1,50 @@
 import { Globe, House } from "lucide-react";
 
+import { Link, NavLink } from "react-router-dom";
+
 export default function Header() {
   return (
-    <header className="flex items-center justify-between px-10 py-6">
-      <div className="flex items-center gap-2 text-sm">
-        <House size={18} />
-        <span>Home</span>
-      </div>
+    <header className="max-w-7xl mx-auto px-8 py-8 flex justify-between items-center">
+      <Link to="/">
+        <h1 className="text-3xl font-bold cursor-pointer">
+          Better<span className="text-green-500">will</span>
+        </h1>
+      </Link>
 
-      <div className="flex items-center gap-2">
-        <Globe size={18} />
+      <nav className="hidden md:flex gap-10 text-sm">
+        <a href="#">Discover wishlists</a>
+        <a href="#">How it works</a>
+        <a href="#">Our impact</a>
+      </nav>
 
-        <button className="border border-indigo-500 text-indigo-500 rounded-full px-3 py-2 text-sm">
-          Language
-        </button>
+      <div className="flex gap-3">
+        <NavLink
+          to="/login"
+          className={({ isActive }) =>
+            `px-5 py-2 transition-colors duration-200 ${
+              isActive
+                ? "text-green-500 font-semibold"
+                : "text-black hover:text-green-500"
+            }`
+          }
+        >
+          Log In
+        </NavLink>
+
+        <Link to="/register">
+          <button className="
+                                  bg-black
+                                  text-white
+                                  px-5
+                                  py-2
+                                  rounded-full
+                                  hover:bg-green-500
+                                  transition-colors
+                                  duration-200
+                                ">
+            Join Betterwill
+          </button>
+        </Link>
       </div>
     </header>
   );
