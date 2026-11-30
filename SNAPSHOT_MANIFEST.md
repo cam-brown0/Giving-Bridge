@@ -28,7 +28,7 @@ The following source files were copied byte-for-byte after the first verified 16
 | `archive/frontend/src/tests/Login.test.jsx` | `test/frontend-ui/src/tests/Login.test.jsx` | `3ddd73716e4d3b6ea7fc5a2878220d59acce373d` |
 | `archive/frontend/src/tests/auth.test.js` | `test/frontend-ui/src/tests/auth.test.js` | `658989315a95f4482f5b48227beedc6942ca6c73` |
 | `archive/frontend/src/tests/setup.js` | `test/frontend-ui/src/tests/setup.js` | `e9915f557bc6c491c86e5e00ac91f0a0367b0060` |
-| `archive/frontend/tests/FRONTEND_TEST_GUIDE.md` | `test/frontend-ui/tests/FRONTEND_TEST_GUIDE.md` | `0844376dd6956bd7ff79b1015e3bc822a3607207` |
+| `archive/frontend/tests/FRONTEND_TEST_GUIDE.md` | `test/frontend-ui/tests/FRONTEND_TEST_GUIDE.md` | `e28fce7c45137bb73e2537da0291d6ee2912a941` |
 | `archive/frontend/tests/KNOWN_ISSUES.md` | `test/frontend-ui/tests/KNOWN_ISSUES.md` | `45632b40d7b03ba80b634606281c7b0661e05e3b` |
 | `archive/frontend/vite.config.js` | `test/frontend-ui/vite.config.js` | `93fed6caa653d41a7cfc825a52f30968963f0c87` |
 | `archive/frontend/package.json` | `test/frontend-ui/package.json` | `1ea7ed4b3e1feabe7954510fdbcfdb6dff383356` |
