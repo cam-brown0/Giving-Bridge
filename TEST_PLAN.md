@@ -1,0 +1,201 @@
+# BetterWill — Testing Document and Specification: Test Plan
+
+> Working testing-only plan, Version 0.2 (November 30, 2026). This GitHub-editable text version follows the current BetterWill Word draft; tables are rendered as Markdown. The original Word document remains available in the conversation.
+
+**Project:** BetterWill — Charity Wishlist Application
+**Test scope:** automated backend tests, planned frontend/integration testing, regression testing, defect reporting, and test evidence.
+**Status:** Draft — schedule, frontend framework, and final approval remain under review.
+
+
+## Introduction
+
+
+This document outlines software testing for BetterWill, a web application intended to connect donors with charitable organizations and support item-based wish lists, contributions, and donation tracking. The purpose of this Test Plan is to describe the testing responsibilities, methods, test evidence, defect reporting, and regression process used to verify implemented features against the agreed project requirements.
+
+Unlike the sample plan, which emphasizes manual system testing, this project currently uses automated API and database-backed testing. The first phase uses pytest and FastAPI TestClient, executed by GitHub Actions against a disposable MySQL database. Later phases are expected to include React interface testing, integration testing, and browser-based end-to-end testing.
+
+This is a testing-only plan. It covers the test activities the QA contributor will conduct or coordinate across existing backend, frontend, database, and integrated functionality as those features become available. It does not assign implementation, feature development, or overall project management responsibilities to the testing role. No real payment information will be used; financial test scenarios will use simulated data.
+
+
+## Terminology
+
+
+| Term | Definition |
+| --- | --- |
+| System | The BetterWill web application, API, database, and supporting components. |
+| Donor | A registered user who can browse needs and contribute toward an item or goal once donation features exist. |
+| Organization administrator | An account intended to manage an organization and its wish list. Registration approval rules are awaiting confirmation. |
+| API | Backend HTTP endpoints used by the frontend, including /auth/register, /auth/login, /users/me, and /health. |
+| Test case | A repeatable procedure with an input, expected behavior, and pass/fail assertion. |
+| Regression test | A previously written test rerun after code changes to check that existing behavior still works. |
+| CI / GitHub Actions | Automation that prepares the environment, executes tests, and records results on GitHub. |
+| Defect | A reproducible difference between actual behavior and an agreed expected result. |
+
+
+## Items Tested
+
+
+The current executable suite is maintained on the test/api-auth branch. It consists of 28 automated backend tests. The latest documented full-suite GitHub Actions run collected 28 tests: 25 passed, 3 failed, and 1 warning. This is a test result, not a claim that the complete application is ready.
+
+| Feature / test group | Representative test IDs or examples | Current state |
+| --- | --- | --- |
+| Account registration | Existing auth tests; email, required fields, password limits, case normalization | Automated |
+| Login and JWT validation | Valid/invalid login; expired/forged tokens; access to /users/me | Automated |
+| Password security | BE-023 hashed storage; BE-024 different salted hashes | Automated |
+| Account isolation / output security | BE-025 own-user profile; BE-027 no password/hash in response | Automated |
+| Database-backed API checks | BE-034 /health; BE-037 persisted user and donor role | Automated |
+| JWT expiration policy | BE-026 rejects token missing exp claim | Automated; currently failing |
+| Name validation | Reject whitespace-only first and last names | Automated; currently failing |
+
+
+### Planned testing once features are available
+
+
+Frontend Login, Register, FormInput, and Dashboard components: input handling, error messages, routing, token storage, and logout.
+
+Wishlist and donation workflows: item management, partial funding limits, authorization, and transaction integrity.
+
+Cross-component integration: React forms to FastAPI endpoints and database persistence, followed by browser-based user journeys.
+
+Accessibility and usability checks, using automated checks where possible and manual review for keyboard navigation.
+
+
+### Current observed failures
+
+
+| Issue | Expected / observed | Status |
+| --- | --- | --- |
+| BUG-AUTH-001 / 002 | Names consisting only of spaces: expected HTTP 422, observed HTTP 201 | Confirmed; unresolved |
+| SEC-AUTH-002 / BE-026 | Correctly signed JWT without exp: expected HTTP 401, observed HTTP 200 | Failed test; confirm security policy |
+
+Evidence: GitHub Actions run 46204528627, November 28, 2026 (25 passed; 3 failed). The exact run and issue history are preserved on the Tests branch.
+
+
+## Items Not Tested
+
+
+These areas are outside the present executable test scope. They are not automatically considered defects simply because their implementation or testing is incomplete.
+
+BE-022: public self-registration with the org_admin role was deliberately excluded from the next backend test batch; the intended approval policy still needs team confirmation.
+
+Wishlist creation, edits, deletion, partial donations, payment simulations, financial ledgers, and administrative reporting endpoints that have not yet been implemented and integrated.
+
+Full frontend automated component tests and end-to-end browser tests. Framework choice and CI configuration are pending.
+
+Live payments, real financial accounts, production user records, and external production integrations. The project plan calls for simulated transactions only.
+
+Formal performance/load testing and comprehensive cross-browser/accessibility audits; these can be scheduled after core functionality stabilizes.
+
+
+## Approach
+
+
+Automated API testing — Use pytest with FastAPI TestClient to send controlled HTTP requests, asserting status codes, JSON responses, and protection of sensitive fields. Include positive, negative, boundary-value, and security scenarios.
+
+Database integration — Test selected API operations against disposable MySQL test tables using SQLAlchemy queries. The current fixture drops and recreates test tables before each test, so it must never point at shared or production data.
+
+Continuous integration — GitHub Actions installs Python dependencies, provisions MySQL, discovers tests under tests/, and uploads a JUnit XML results artifact even when a test fails. A failing assertion produces a failed CI check.
+
+Future frontend testing — Proposed: Vitest plus React Testing Library for components and mocked API responses; Playwright for key end-to-end browser workflows. These tools have not yet been selected or installed for this project.
+
+Regression testing — Rerun existing tests when backend behavior changes; expand the suite as features become testable. New changes must not silently break previously working functionality.
+
+Defect handling — Record issues next to active test code in KNOWN_ISSUES.md. Preserve all failed and subsequent successful results in the central Tests branch ISSUE_HISTORY.md and TEST_RUN_HISTORY.md; include run links and commit IDs.
+
+
+## Item Pass/Fail Criteria
+
+
+Each automated test passes when its observed response or database state matches all assertions in the corresponding test specification. If any required assertion differs, the test fails and the difference is investigated. A failed test is not automatically a confirmed product defect until test assumptions and requirements have been reviewed.
+
+| Result classification | Criteria |
+| --- | --- |
+| Pass | All expected assertions pass in the designated test environment. |
+| Fail | At least one assertion differs from the expected, approved behavior; evidence is retained. |
+| Not Ready | An endpoint, UI feature, or required integration is not implemented; no pass/fail result is claimed. |
+| Blocked | Test cannot run because of an environment, dependency, or configuration issue; cause is documented. |
+| Pending decision | Expected behavior or acceptance rule is not yet approved by the team (e.g., role approval or required JWT expiration claim). |
+| Verified fixed | A defect has a linked fix and a later passing retest with recorded CI evidence. |
+
+
+### Proposed release / acceptance conditions (team approval needed)
+
+
+No unresolved critical or high-severity confirmed defects for implemented core workflows at release.
+
+All required implemented features have linked tests or documented manual verification; relevant regression checks pass.
+
+Every open lower-severity defect has an owner, severity, workaround if relevant, and an agreed disposition.
+
+No test is considered passed solely because it was skipped or could not be executed.
+
+
+## Test Deliverables
+
+
+The following outputs document not only the planned method but also the reproducible evidence of testing completed:
+
+| Deliverable | Contents / location |
+| --- | --- |
+| Test Plan | This document: purpose, scope, approach, acceptance criteria, and tasks. |
+| Test Specifications | Commented pytest test functions and, later, frontend test cases; expected outcomes traced by test ID. |
+| Test Reports | GitHub Actions job logs, JUnit XML artifacts, and recorded pass/fail totals. |
+| Defect / incident reports | Branch-local KNOWN_ISSUES.md and permanent Tests/ISSUE_HISTORY.md. |
+| Historical record | Tests/TEST_RUN_HISTORY.md and Tests/archive/ snapshots of test files and workflows. |
+
+
+## Testing Tasks
+
+
+The work is divided by feature readiness rather than fixed dates. This avoids assigning completion dates to functionality that remains under development.
+
+| Stage / task | Activities | Status |
+| --- | --- | --- |
+| 1. Requirements review | Compare test cases with project requirements and confirm unresolved policies. | In progress |
+| 2. Backend baseline | Run original and extended auth suite in GitHub Actions; identify reproducible defects. | Completed; failing cases recorded |
+| 3. Security / DB expansion | Add BE-023–027, BE-034, BE-037; run full 28-test suite and preserve JUnit results. | Completed; 25 pass / 3 fail |
+| 4. Defect correction and retest | Coordinate fixes with developers; rerun exact failed tests and full regression suite. | Pending |
+| 5. Frontend component tests | Select framework, add React component/unit tests, build frontend CI. | Not started |
+| 6. End-to-end / integration | Validate cross-component donation and wishlist workflows after integration. | Not ready |
+| 7. Final QA report | Summarize coverage, unresolved risks, defect history, and release recommendation. | Pending |
+
+
+### Roles and reporting
+
+
+The QA/testing contributor is responsible for designing and maintaining test cases, running automated and manual tests as applicable, collecting evidence, and maintaining historical defect records. Backend, frontend, and database developers retain responsibility for implementing fixes in their respective code. The QA contributor verifies those fixes through regression testing. Severity and final acceptance decisions should be reviewed with the project team; approvers have not yet been confirmed.
+
+
+### Outstanding decisions for team review
+
+
+Confirm the timing and priority of planned frontend, integration, and regression testing as additional features become available.
+
+Select and approve a frontend test framework, the intended browser coverage, and when frontend automation begins.
+
+Confirm the rules for org_admin registration and whether missing JWT expiration is a release-blocking security requirement.
+
+Provide any required test completion date, reporting cadence, reviewer/approver, and severity thresholds not yet specified.
+
+
+### References and records
+
+
+Project code repository: BetterWill on GitHub (source repository)
+
+Central test history: Tests branch — ISSUE_HISTORY.md, TEST_RUN_HISTORY.md, and archive/.
+
+Verified backend test evidence: GitHub Actions run 46204528627 (28 tests)
+
+Format basis: supplied five-page “Testing Document and Specification: Test Plan” sample (Pharmacy Team B, Version 3.0).
+
+
+---
+
+## Source and maintenance
+
+- Source: BetterWill_Test_Plan_Draft_v0.2.docx (November 30, 2026).
+- Update this plan when testing scope, methods, deliverables, or acceptance criteria change.
+- For executed test outcomes, use [TEST_REPORTS.md](TEST_REPORTS.md).
+- For current unresolved findings, use [ACTIVE_ISSUES.md](ACTIVE_ISSUES.md).
+- For permanent evidence, use [ISSUE_HISTORY.md](ISSUE_HISTORY.md) and [TEST_RUN_HISTORY.md](TEST_RUN_HISTORY.md).
