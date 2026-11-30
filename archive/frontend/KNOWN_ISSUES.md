@@ -1,8 +1,10 @@
 # Frontend Testing — Known Issues and Open Checks
 
-Last reviewed: 2026-11-28 (America/Chicago)
+Last reviewed: 2026-11-30 (America/Chicago)
 Branch: `Frontend`
-Location: `tests/KNOWN_ISSUES.md` (placeholder for the frontend automated test suite, which has not yet been added).
+**Branch organization (2026-11-30):** The `Frontend` development branch stores only this file under `tests/`. The executable frontend tests live on [`test/frontend-ui`](https://github.com/cam-brown0/Giving-Bridge/tree/test/frontend-ui/src/tests); the completed first batch had **16 passing login/token-storage tests** in [GitHub Actions run 46497779403](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46497779403). The source branch remains open to application development. Source-only FE-001 still needs real-browser confirmation; do not call it a failed component test.
+
+Location: `tests/KNOWN_ISSUES.md` (development branch only; actual tests are on `test/frontend-ui`).
 
 **Status key:** `Open — source verified` = visible in repository source but not yet reproduced in a running browser; `Not ready` = feature is unfinished, not a failed test; `Investigating` = needs defined expected behavior. None of these items has a verified GitHub Actions browser-test failure.
 
@@ -11,7 +13,7 @@ Location: `tests/KNOWN_ISSUES.md` (placeholder for the frontend automated test s
 | FE-001 | Login illustration path | Open — source verified, UI retest pending | 2026-11-28 | Source review of `src/pages/Login.jsx` and repository `public/` tree |
 | FE-002 | Donate button | Not ready — implementation incomplete | 2026-11-28 | Source review of `src/pages/Dashboard.jsx` |
 | FE-003 | Donation statistics | Not ready — mock data explicitly labeled | 2026-11-28 | Source review of `src/pages/Dashboard.jsx` |
-| FE-004 | Frontend automated tests | Coverage gap — tests not yet created | 2026-11-28 | Review of `Frontend` file tree and `package.json` |
+| FE-004 | Frontend automated tests | Coverage gap on development branch only; 16 login/token tests on test branch | 2026-11-28 | Review of `Frontend` file tree and `package.json` |
 
 ## FE-001 — login illustration is missing
 
@@ -35,9 +37,9 @@ Location: `tests/KNOWN_ISSUES.md` (placeholder for the frontend automated test s
 
 ## FE-004 — frontend automated coverage not yet established
 
-- **Source evidence:** No frontend test suite/test scripts appear in this branch's current tree or `package.json`.
+- **Source evidence:** No frontend test suite/test scripts appear in this development branch's current tree or `package.json`; the separate testing branch now has 16 passing tests.
 - **Status:** Coverage gap, not a failing test.
-- **Next:** Create a dedicated frontend testing branch from `Frontend`; add Vitest/React Testing Library tests (or Playwright tests) and GitHub Actions when selected.
+- **Next:** The dedicated `test/frontend-ui` branch is now created and running Vitest/React Testing Library CI. Expand coverage to registration and dashboard; consider real-browser testing later.
 
 ## Test workflow
 
