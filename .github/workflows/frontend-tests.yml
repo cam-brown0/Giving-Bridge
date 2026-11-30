@@ -31,7 +31,12 @@ jobs:
       - name: Install frontend and pinned testing dependencies
         # The first test-only commit refreshes the lockfile in CI; after
         # committing that generated lockfile, switch to npm ci for repeatability.
-        run: npm install --no-audit --no-fund
+        run: |
+          # Bootstrap: discard the old lockfile only inside this temporary
+          # CI checkout. The frontend branch predates the testing dependencies.
+          # A fresh lockfile will be captured and committed to the test branch.
+          rm -f package-lock.json
+          npm install --no-audit --no-fund
 
       - name: Capture generated lockfile for commit to test branch
         # Temporary bootstrap step. This emits small JSON-escaped chunks of
