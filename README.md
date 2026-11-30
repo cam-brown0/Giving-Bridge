@@ -9,6 +9,7 @@ This is the **`Tests` branch** for **BetterWill** (technical GitHub repository: 
 
 | Document / folder | Purpose |
 |---|---|
+| **[BRANCH_TESTING_STRUCTURE.md](BRANCH_TESTING_STRUCTURE.md)** | **Which branches hold test code vs only known issues, exact cleanup commits, and preservation rules** |
 | **[TEST_PLAN.md](TEST_PLAN.md)** | **BetterWill Testing Document and Specification: Test Plan (v0.3), editable project plan** |
 | **[TEST_REPORTS.md](TEST_REPORTS.md)** | **Living master report: all test case specifications, latest results, failures, and actions** |
 | **[ACTIVE_ISSUES.md](ACTIVE_ISSUES.md)** | **Current unresolved issues only, organized by affected branch; remove issues here when verified fixed** |
@@ -16,6 +17,8 @@ This is the **`Tests` branch** for **BetterWill** (technical GitHub repository: 
 | [TEST_RUN_HISTORY.md](TEST_RUN_HISTORY.md) | Append-only test execution history with result counts and verification status |
 | [Original test-plan sample](references/Testing_Document_and_Specification_Sample.md) | Readable reference based on the uploaded five-page Word example |
 | [SNAPSHOT_MANIFEST.md](SNAPSHOT_MANIFEST.md) | Exact source branch/path/blob SHA for every archived file |
+| [archive/backend-original/](archive/backend-original/) | Preserved original Backend `conftest.py` and a map of relocated test sources |
+| [archive/known-issues/](archive/known-issues/) | Snapshots of Backend and main development-branch known-issue files |
 | [archive/backend-api/](archive/backend-api/) | Copy of 10 original, 11 expanded, and 7 security/database pytest cases, fixtures, pytest configuration, CI workflow, and local open issues |
 | [archive/frontend/src/tests/](archive/frontend/src/tests/) | Verified copies of 12 login UI and 4 token-storage frontend tests |
 | [archive/frontend/tests/FRONTEND_TEST_GUIDE.md](archive/frontend/tests/FRONTEND_TEST_GUIDE.md) | Frontend login test IDs and how to run tests |
@@ -24,13 +27,21 @@ This is the **`Tests` branch** for **BetterWill** (technical GitHub repository: 
 
 ## Live branches
 
-- [Backend](https://github.com/cam-brown0/Giving-Bridge/tree/Backend/tests): original pytest suite plus `tests/KNOWN_ISSUES.md`.
+- [Backend](https://github.com/cam-brown0/Giving-Bridge/tree/Backend/tests): **only `tests/KNOWN_ISSUES.md`** remains as testing-related material. Executable tests and pytest configuration were moved/preserved on `test/api-auth`; tracked `.pyc` caches were removed.
 - [test/api-auth](https://github.com/cam-brown0/Giving-Bridge/tree/test/api-auth/tests): executable expanded pytest suite and GitHub Actions configuration.
 - [Frontend](https://github.com/cam-brown0/Giving-Bridge/tree/Frontend/tests): live developer branch (unchanged by tests), including source-review issues.
 - [test/frontend-ui](https://github.com/cam-brown0/Giving-Bridge/tree/test/frontend-ui): independent frontend login testing branch with Vitest/React Testing Library, 16 passing tests and GitHub Actions.
 - [Database](https://github.com/cam-brown0/Giving-Bridge/tree/Database): SQL and branch-specific `KNOWN_ISSUES.md`.
 
-The `Docs` and `scripts` branches have no test suite or identified test failures currently. The `main` branch is not modified by this documentation setup.
+- [main](https://github.com/cam-brown0/Giving-Bridge/blob/main/KNOWN_ISSUES.md): **`KNOWN_ISSUES.md` only**, recording open main-specific source findings, with no test code.
+
+The `Docs` and `scripts` branches currently have no test suites or identified testing code. The development branches are organized consistently, while `test/api-auth` and `test/frontend-ui` retain working tests.
+
+## Repository cleanup (2026-11-30)
+
+- [Backend cleanup](https://github.com/cam-brown0/Giving-Bridge/commit/444f99f0db96cdc8d8112b9fe17d7fc1897a5d93): removed 18 committed Python cache files and 3 pytest source/config files **after verifying test copies**, added `.gitignore`, and moved pytest-only dependencies out of the development-branch requirements.
+- [Backend test-branch cleanup](https://github.com/cam-brown0/Giving-Bridge/commit/bb18f25d073595a8362b483d4a3fd3a086ab0a82): removed the 18 inherited cache files from `test/api-auth` but **kept all 28 executable backend tests and the workflow**.
+- Original `conftest.py` remains preserved in [archive/backend-original/tests/conftest.py](archive/backend-original/tests/conftest.py); matching copies of original `test_auth.py` and `pytest.ini` remain in the active test branch and archive. Full file map: [BRANCH_TESTING_STRUCTURE.md](BRANCH_TESTING_STRUCTURE.md).
 
 ## Rules for maintaining history
 
