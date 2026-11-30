@@ -1,0 +1,229 @@
+# Testing Document and Specification: Test Reports
+
+**Application:** BetterWill  
+**Document:** Test Reports and Test Case Specifications  
+**Version:** 1.0 — living document  
+**Last reviewed:** 2026-11-30 (America/Chicago)  
+**Maintained on:** GitHub `Tests` branch  
+**Current test branch:** `test/api-auth`  
+**Status:** Active — automated backend regression testing; frontend testing not yet executed
+
+> **Purpose:** This is the ongoing master report of test cases, actual outcomes, outstanding defects and retests. Update it after every meaningful test run. Keep the separate [Test Run History](TEST_RUN_HISTORY.md) and [Issue History](ISSUE_HISTORY.md) append-only so older failures remain visible after fixes.
+
+## Introduction
+
+BetterWill is a charity wishlist and donation application. This document records the software testing performed against the implemented features and the corresponding test evidence. It is intended for the project's tester and developers, with test results organized by feature and traceable to executable code, GitHub Actions runs and defect records.
+
+The attached example uses the structure of a **Test Plan**. This document retains its formal headings where useful, but adapts them to a **Test Report**: individual test specifications, execution results, incident reports, and a procedure for future revisions are included.
+
+**Scope:** testing work only; not a project-development status report. An unimplemented feature is marked **Not Tested**, not automatically **Failed**. No frontend automated suite has been executed or included in the current counts.
+
+## Terminology
+
+| Term | Definition |
+|---|---|
+| Test case | A single defined check containing inputs or steps, expected outcome, observed outcome and status |
+| pytest | Python testing framework used for automated backend API tests |
+| FastAPI TestClient | In-process HTTP client for exercising the backend endpoints |
+| JWT / bearer token | Signed credential submitted to protected API endpoints |
+| CI / GitHub Actions | Remote automation that provisions services and executes tests against a recorded commit |
+| PASS | The test assertion matched the specified expected result |
+| FAIL | An executed test assertion did not match its expected result |
+| NOT RUN | Test exists, but no execution result is available for the reported run |
+| BLOCKED | A prerequisite prevents meaningful execution (e.g., an unfinished endpoint) |
+| Defect / incident | Unexpected behavior or unresolved requirement, tracked by a stable issue ID |
+| Regression testing | Re-running existing tests after changes to detect broken behavior |
+| Test database | A disposable MySQL database isolated from production and shared team data |
+
+## Items Tested
+
+Current implementation and CI evidence cover: user registration; input validation; unique email handling; user login; password hashing and salting; bearer-token creation and verification; expired, invalid and wrongly signed tokens; current-user isolation; role persistence; and healthy database connectivity.
+
+**Latest verified execution:** [GitHub Actions run 46204672156](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46204672156) on **2026-11-28 at approximately 18:05 CST** (2026-11-29 00:05 UTC), commit `fbc8bf9e4e8d3fb2c8137ec012edc1844b54a5c6`. The run collected **28 tests: 25 PASS, 3 FAIL, 1 warning**, in **8.69 seconds**. Results are from the completed job log; failures are not inferred.
+
+## Items Not Tested / Deferred
+
+- **BE-022 — role `org_admin` self-registration:** intentionally excluded from the next testing batch by decision; the separate `SEC-AUTH-001` concern remains under investigation until role-approval requirements are defined.
+- **Frontend UI:** login, registration, dashboard, navigation, responsive design, accessibility and end-to-end browser behavior have not yet been covered by an executed automated frontend suite.
+- **Donation and wishlist workflows:** creation, editing, funding, totals, permissions, checkout and payment-related behavior await implemented endpoints and agreed acceptance criteria.
+- **Further backend checks:** database-outage health checks, concurrent duplicate signups, migrations, rate limiting, and performance/load tests are not part of this 28-test execution.
+- **Database schema branch checks:** static issues tracked separately are not treated as verified runtime test failures here.
+
+## Approach
+
+**Type:** Automated functional, negative-input, boundary, API security and database verification tests, with future regression and frontend testing planned.
+
+**Execution:** GitHub Actions workflow [`.github/workflows/api-tests.yml`](https://github.com/cam-brown0/Giving-Bridge/blob/test/api-auth/.github/workflows/api-tests.yml) runs `python -m pytest -v -ra --junitxml=test-results/backend-api-results.xml tests/` from `test/api-auth`. It provisions Python 3.13 and an isolated MySQL 8.4 service, then uploads a JUnit XML report even if pytest fails. The saved artifact has a workflow retention window and should not replace this persistent report.
+
+**Isolation:** `tests/conftest.py` drops and recreates tables for each test in the disposable `charity_test` database. Never use this suite against a shared, staging or production database.
+
+**Relationship to requirements:** Each case describes expected API behavior grounded in current code or an explicit proposed security rule. Where a requirement has not been agreed (notably BE-026), the report distinguishes a *verified assertion failure* from an *approved production defect*.
+
+## Item Pass/Fail Criteria
+
+- **PASS:** test runs without exception and all specified assertions succeed.
+- **FAIL:** one or more assertions fail; save test ID, expected/actual output, CI URL and related defect ID.
+- **NOT RUN:** not included in the selected run; never count as passed.
+- **BLOCKED / DEFERRED:** prerequisites or requirements not ready; track separately, not as a software defect.
+- **Fixed / CLOSED:** record fix commit, developer/approver if known, date, successful retest and regression outcome before changing a finding to verified fixed.
+- **Suite status:** a single failing assertion makes the GitHub Actions test job fail; individual passing tests remain recorded as passed. Release approval criteria are **not yet defined**.
+
+## Test Execution Summary
+
+| Run | When (CST) | Environment | Tests | Passed | Failed | Notes / evidence |
+|---|---|---|---:|---:|---:|---|
+| RUN-001 | 2026-11-28 (time not logged) | Earlier local SQLite reproduction | 10 | 10 | 0 | Preliminary, no preserved CI log |
+| RUN-002 | 2026-11-28 (time not logged) | Earlier local SQLite reproduction | 21 | 19 | 2 | Preliminary, not MySQL verification |
+| RUN-003 | 2026-11-28 17:43 | GitHub Actions + disposable MySQL 8.4 | 21 | 19 | 2 | [Verified run](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46202957910) |
+| RUN-004 | 2026-11-28 18:03 | GitHub Actions + disposable MySQL 8.4 | 28 | 25 | 3 | [Verified run](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46204528627); 1 warning |
+| RUN-005 | 2026-11-28 18:05 | GitHub Actions + disposable MySQL 8.4 | 28 | 25 | 3 | [Latest verified run](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46204672156); 1 warning; 8.69 s |
+
+The results below represent **RUN-005**, not a combination of counts from different executions.
+
+## Test Case Specifications and Current Results
+
+All 28 cases have a unique ID for reports. The first 21 legacy tests received reporting IDs **BE-001 through BE-021** here; they were not renamed in code. The newer security and database tests retain the BE numbers in their pytest function names. **BE-022 was not created or executed.** Source links below point to live test code; a copy is retained in [archive/backend-api](archive/backend-api/).
+
+### Authentication — original suite
+
+**Test source:** [`tests/test_auth.py`](https://github.com/cam-brown0/Giving-Bridge/blob/test/api-auth/tests/test_auth.py)
+
+| Test ID / pytest function | Procedure / input | Expected result | Observed in RUN-005 | Status |
+|---|---|---|---|---|
+| **BE-001**<br>`test_register_succeeds_and_hides_password` | Submit valid registration body. | 201; response excludes password and password_hash. | 201; sensitive fields absent | **PASS** |
+| **BE-002**<br>`test_duplicate_email_rejected_case_insensitively` | Register email, retry using different capitalization. | 409 Conflict for duplicate email. | 409 | **PASS** |
+| **BE-003**<br>`test_cannot_register_as_admin` | Register with unsupported role `admin`. | 422 validation error. | 422 | **PASS** |
+| **BE-004**<br>`test_short_password_rejected` | Register with password `short`. | 422 validation error. | 422 | **PASS** |
+| **BE-005**<br>`test_login_returns_token` | Register user, then log in with correct password. | 200; nonempty access token. | 200; token returned | **PASS** |
+| **BE-006**<br>`test_wrong_password_rejected` | Log in with an incorrect password. | 401 Unauthorized. | 401 | **PASS** |
+| **BE-007**<br>`test_unknown_email_rejected` | Attempt login using email without an account. | 401 Unauthorized. | 401 | **PASS** |
+| **BE-008**<br>`test_me_requires_token` | Request `/users/me` with no authorization header. | 401 Unauthorized. | 401 | **PASS** |
+| **BE-009**<br>`test_me_with_valid_token` | Log in and request `/users/me` with bearer token. | 200; authenticated user's email returned. | 200; correct email | **PASS** |
+| **BE-010**<br>`test_me_with_garbage_token` | Request `/users/me` with malformed bearer token. | 401 Unauthorized. | 401 | **PASS** |
+
+### Authentication — extended validation and tokens
+
+**Test source:** [`tests/test_auth_extended.py`](https://github.com/cam-brown0/Giving-Bridge/blob/test/api-auth/tests/test_auth_extended.py)
+
+| Test ID / pytest function | Procedure / input | Expected result | Observed in RUN-005 | Status |
+|---|---|---|---|---|
+| **BE-011**<br>`test_invalid_email_is_rejected` | Register with `not-an-email`. | 422 validation error. | 422 | **PASS** |
+| **BE-012**<br>`test_missing_required_first_name_is_rejected` | Register without `first_name`. | 422 validation error. | 422 | **PASS** |
+| **BE-013**<br>`test_password_longer_than_maximum_is_rejected` | Register with 65-character password. | 422 validation error. | 422 | **PASS** |
+| **BE-014**<br>`test_registration_normalizes_email_and_uses_donor_role` | Register mixed-case email without specifying role. | 201; lowercase email and `donor` role. | 201; lowercase email, donor | **PASS** |
+| **BE-015**<br>`test_login_email_is_case_insensitive` | Log in with email capitalization different from registration. | 200 OK. | 200 | **PASS** |
+| **BE-016**<br>`test_login_returns_bearer_token_type` | Log in and check token response fields. | 200; `token_type` is `bearer`. | 200; bearer | **PASS** |
+| **BE-017**<br>`test_expired_token_is_rejected` | Use correctly signed JWT with `exp` in the past. | 401 Unauthorized. | 401 | **PASS** |
+| **BE-018**<br>`test_token_signed_with_wrong_secret_is_rejected` | Use unexpired JWT signed with incorrect secret. | 401 Unauthorized. | 401 | **PASS** |
+| **BE-019**<br>`test_token_for_nonexistent_user_is_rejected` | Use signed JWT referring to nonexistent user ID. | 401 Unauthorized. | 401 | **PASS** |
+| **BE-020**<br>`test_whitespace_only_first_name_is_rejected` | Register with first name containing only spaces. | 422; no user should be created. | 201 Created | **FAIL** |
+| **BE-021**<br>`test_whitespace_only_last_name_is_rejected` | Register with last name containing only spaces. | 422; no user should be created. | 201 Created | **FAIL** |
+
+### Security and authorization
+
+**Test source:** [`tests/test_security.py`](https://github.com/cam-brown0/Giving-Bridge/blob/test/api-auth/tests/test_security.py)
+
+| Test ID / pytest function | Procedure / input | Expected result | Observed in RUN-005 | Status |
+|---|---|---|---|---|
+| **BE-023**<br>`test_be_023_registered_password_is_hashed_not_plaintext` | Register user; inspect saved password and verification. | 201; salted bcrypt hash, not plaintext; password verification succeeds. | 201; hash and verification checks passed | **PASS** |
+| **BE-024**<br>`test_be_024_same_password_produces_different_salted_hashes` | Register two users using same password; compare DB hashes. | Both 201; hashes differ and each verifies. | Both 201; hashes differed and verified | **PASS** |
+| **BE-025**<br>`test_be_025_each_token_returns_only_its_own_users_profile` | Register two users; use each token against `/users/me`. | 200 for each; correct user ID, name and email per token. | 200 each; profiles isolated | **PASS** |
+| **BE-026**<br>`test_be_026_token_without_expiration_is_rejected` | Create correctly signed JWT with valid user ID but omit `exp`. | 401 under proposed mandatory-expiration policy. | 200 OK | **FAIL** |
+| **BE-027**<br>`test_be_027_login_does_not_expose_password_or_hash` | Log in; inspect nested JSON for plaintext password/hash. | 200; token supplied, password/hash absent everywhere. | 200; no password/hash exposed | **PASS** |
+
+### Database and service health
+
+**Test source:** [`tests/test_database.py`](https://github.com/cam-brown0/Giving-Bridge/blob/test/api-auth/tests/test_database.py)
+
+| Test ID / pytest function | Procedure / input | Expected result | Observed in RUN-005 | Status |
+|---|---|---|---|---|
+| **BE-034**<br>`test_be_034_health_check_confirms_database_connection` | Request `/health` while test database is accessible. | 200; JSON `{"status":"ok"}`. | 200; status ok | **PASS** |
+| **BE-037**<br>`test_be_037_registration_persists_correct_user_and_role` | Register donor; inspect Users and Roles records. | 201; correct user fields and exactly one linked `donor` role. | 201; DB relationship verified | **PASS** |
+
+## Incident and Defect Reports
+
+### BUG-AUTH-001 — Registration accepts whitespace-only first name
+
+- **First found:** 2026-11-28; expanded `test_auth_extended.py` negative-input case and code review. **Confirmed:** MySQL GitHub Actions RUN-003, RUN-004 and RUN-005.
+- **Reproduction:** POST `/auth/register` with otherwise valid details and `"first_name": "   "`.
+- **Expected:** HTTP 422 validation error, with no account created.
+- **Actual:** HTTP **201**, assertion `201 == 422` failed.
+- **Relevant code:** `UserCreate.first_name` validates raw length; registration strips whitespace only afterward.
+- **Severity / status:** Proposed minor (S3); **OPEN — confirmed, no verified fix**.
+- **Evidence:** [RUN-005](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46204672156); `BE-020`.
+- **Next action:** Validate the trimmed value before persistence, then rerun BE-020 and the full suite. Backend owner/fix date: **not assigned/recorded**.
+
+### BUG-AUTH-002 — Registration accepts whitespace-only last name
+
+- **First found:** 2026-11-28; expanded `test_auth_extended.py` negative-input case and code review. **Confirmed:** MySQL GitHub Actions RUN-003, RUN-004 and RUN-005.
+- **Reproduction:** POST `/auth/register` with otherwise valid details and `"last_name": "   "`.
+- **Expected:** HTTP 422; no account created.
+- **Actual:** HTTP **201**, assertion `201 == 422` failed.
+- **Relevant code:** same trim-after-validation pattern in `last_name`.
+- **Severity / status:** Proposed minor (S3); **OPEN — confirmed, no verified fix**.
+- **Evidence:** [RUN-005](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46204672156); `BE-021`.
+- **Next action:** Apply central trimmed-name validation and retest both name cases. Backend owner/fix date: **not assigned/recorded**.
+
+### SEC-AUTH-002 — JWT without an expiration claim is accepted
+
+- **First identified:** 2026-11-28 by inspection of JWT decoding logic and addition of BE-026. **Confirmed test failure:** MySQL GitHub Actions RUN-004 and RUN-005.
+- **Reproduction:** Register a test user, construct a correctly signed JWT with a valid `sub` but **no `exp`**, then GET `/users/me` with that token.
+- **Expected by proposed security policy:** HTTP **401** for a token lacking an expiration claim.
+- **Actual:** HTTP **200**, assertion `200 == 401` failed.
+- **Severity / status:** **OPEN — verified failed security-hardening test; security requirement approval pending.** This alone does not prove unauthorized signing or a real-world compromise.
+- **Evidence:** [RUN-005](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46204672156); `BE-026`.
+- **Next action:** Confirm that all accepted access tokens must contain `exp`; if adopted, enforce required JWT claims and rerun BE-026. Backend owner/fix date: **not assigned/recorded**.
+
+### Other findings tracked but not counted as failing tests
+
+`SEC-AUTH-001` (`org_admin` registration) is an **unexecuted investigation**, not BE-022. Frontend missing-asset or incomplete-feature findings and database schema review findings are recorded in [ISSUE_HISTORY.md](ISSUE_HISTORY.md); they are not counted in the backend pytest failure total.
+
+## Test Deliverables
+
+| Deliverable | Status | Location / purpose |
+|---|---|---|
+| Test Plan | Draft prepared separately | Scope, methodology, responsibilities, approvals; not the execution record |
+| **Master Test Reports (this file)** | **ACTIVE** | `Tests/TEST_REPORTS.md`; all test cases and latest outcome |
+| Automated API test suite | Implemented, 28 tests | `test/api-auth/tests/` |
+| CI workflow / machine-readable report | Implemented | `test/api-auth/.github/workflows/api-tests.yml`; JUnit XML in workflow artifacts |
+| Historical test runs | Active | [TEST_RUN_HISTORY.md](TEST_RUN_HISTORY.md), append-only results |
+| Historical bugs and status changes | Active | [ISSUE_HISTORY.md](ISSUE_HISTORY.md), append-only defect lifecycle |
+| Branch-local known issues | Active | `Backend/tests/KNOWN_ISSUES.md`, `test/api-auth/tests/KNOWN_ISSUES.md`, etc. |
+| Archived copies of test code | Active | [archive/backend-api](archive/backend-api/) |
+| Frontend tests and reports | Not yet executed | Add only when actual tests have been written and run |
+
+## Testing Tasks and Maintenance Procedure
+
+| Activity | How this document is maintained |
+|---|---|
+| Define a test | Assign next stable ID; describe feature, preconditions/inputs, action and expected output; link source test |
+| Execute the test | Record date/time zone, branch/commit, environment, run link, individual statuses and suite counts |
+| Record failures | Add an incident entry here and the branch-local `KNOWN_ISSUES.md`; append discovery evidence in `ISSUE_HISTORY.md` |
+| Report a fix | Preserve original failure; add fix commit, retest run/date and resulting status; do not delete earlier records |
+| Preserve runs | Append to `TEST_RUN_HISTORY.md` with authoritative GitHub Actions evidence and JUnit artifact where available |
+| Keep source snapshots | Copy changed tests/workflow into `Tests/archive/` and update `SNAPSHOT_MANIFEST.md` |
+| Add frontend / later features | Add separate test section and case IDs only once code and expected behavior exist; label unexecuted cases NOT RUN |
+| Publish revision | Update version/date and append an entry under Version History below |
+
+### Future test case entry template
+
+| Field | Value to record |
+|---|---|
+| Test ID | `BE-038` (example; reserve an unused number) |
+| Feature / test function | Endpoint/component and linked source code |
+| Requirement / acceptance criteria | Requirement ID or proposed behavior if not yet approved |
+| Preconditions | Test data, role, token, database condition |
+| Steps and input | Exact request or sequence |
+| Expected result | Status code, payload and persisted state |
+| Actual result | Observed response, not an inference |
+| Status | PASS / FAIL / NOT RUN / BLOCKED |
+| Evidence | CI URL, commit SHA, execution date and logs |
+| Defect ID / disposition | Existing or new issue ID, owner, severity, fix/retest record |
+
+## Version History
+
+| Version | Date | Update |
+|---|---|---|
+| 1.0 | 2026-11-30 | Established BetterWill living test report; cataloged all 28 backend tests, verified RUN-003 through RUN-005, and documented three failed test cases and their evidence |
+
+**Maintenance rule:** This Markdown document is the editable **source of truth** on the `Tests` branch. Older outcomes remain preserved in `TEST_RUN_HISTORY.md` and `ISSUE_HISTORY.md`; do not replace historical failures with only the newest status.
