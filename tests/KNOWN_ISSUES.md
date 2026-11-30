@@ -1,7 +1,9 @@
 # Known Issues — Backend API Tests
 
-Last reviewed: 2026-11-28 (America/Chicago)
+Last reviewed: 2026-11-30 (America/Chicago)
 Scope: `Backend` and `test/api-auth` branches. This file tracks **open or unresolved** findings near the API test code.
+
+**Branch organization (2026-11-30):** The `Backend` development branch now contains **only this file** in `tests/`. Original `test_auth.py`, `conftest.py`, and `pytest.ini` were preserved on [`test/api-auth`](https://github.com/cam-brown0/Giving-Bridge/tree/test/api-auth) and in [`Tests/archive/`](https://github.com/cam-brown0/Giving-Bridge/tree/Tests/archive). Python bytecode caches were removed and a root `.gitignore` now excludes them. Run API tests from `test/api-auth`, **not** this development branch. The test run history and permanent defect records remain on `Tests`.
 
 **Evidence policy:** The earlier local SQLite reproduction was preliminary. The original 21-test suite was subsequently **verified on GitHub Actions with disposable MySQL 8.4**: **19 passed, 2 failed, 1 warning** ([run 46202957910](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46202957910), 2026-11-28 17:43 CST). Preserve this failure evidence after any fix. The seven new tests were verified on MySQL CI: **6 passed, 1 failed**. The full suite had **25 passed, 3 failed, 1 warning** in 8.74 seconds ([run 46204528627](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46204528627), 2026-11-28 18:03 CST).
 
