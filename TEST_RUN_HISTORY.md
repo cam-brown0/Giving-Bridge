@@ -13,6 +13,7 @@ Use test-run IDs to link results back to `ISSUE_HISTORY.md`.
 | RUN-005 | 2026-11-28 18:05 CST | 28-case backend regression suite, after issue-doc updates | GitHub Actions Python 3.13 / pytest 9.2.0 / disposable MySQL 8.4 | **25 passed, 3 failed, 1 warning; 8.69s** | **Verified from GitHub Actions job log** | [Run 46204672156](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46204672156); commit `fbc8bf9e4e8d3fb2c8137ec012edc1844b54a5c6` |
 | RUN-006 | 2026-11-30 13:39 CST | Frontend login and token storage: 12 component + 4 utility tests | GitHub Actions Node.js 22 / Vitest 5.1.2 / React Testing Library / jsdom (bootstrap install) | **16 passed, 0 failed, 2 test files** | **Verified in GitHub Actions; bootstrap installation** | [Run 46497569599](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46497569599); commit `d0d686cf50806aaeee0d31f679d6b5664364b7fe` |
 | RUN-007 | 2026-11-30 13:40 CST | Frontend login and token-storage regression against committed dependency lockfile | GitHub Actions Node.js 22 / Vitest 5.1.2 / jsdom; **npm ci** | **16 passed, 0 failed, 2 test files** | **Verified CI success using reproducible npm lockfile** | [Run 46497779403](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46497779403); commit `5a7d524892ab2fc5aa9308c4a3fa33a43de4640a` |
+| RUN-008 | 2026-11-30 13:56 CST | **Post-cleanup** backend API regression (28 tests; inherited Python caches removed) | GitHub Actions Python 3.13 + disposable MySQL 8.4 | **25 passed, 3 failed, 1 warning; 9.47s** | **Verified from GitHub Actions job log** | [Run 46500625916](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46500625916); commit `bb18f25d073595a8362b483d4a3fd3a086ab0a82` |
 
 ## Details of RUN-002
 
@@ -96,3 +97,13 @@ The following workflow attempts are retained because the testing history must in
 - **Status:** Login testing milestone verified. Full browser, registration, dashboard, and live backend integration testing are still pending.
 - **Per-test details:** [TEST_REPORTS.md](TEST_REPORTS.md).
 
+
+## RUN-008 — Post-cleanup backend regression
+
+- **Date/time:** 2026-11-30 13:56 CST (2026-11-30 19:56 UTC).
+- **Branch/commit:** `test/api-auth` at `bb18f25d073595a8362b483d4a3fd3a086ab0a82`.
+- **Evidence:** [GitHub Actions run 46500625916](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46500625916) and [pytest job log](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46500625916/job/142137331010).
+- **Environment:** Python 3.13, pytest 9.2.0, isolated MySQL 8.4; JUnit XML preserved by workflow.
+- **Change verified:** Removed tracked `__pycache__` files and added ignore rules to the test branch. The development `Backend` branch separately now retains only `tests/KNOWN_ISSUES.md`; exact cleanup commits are in [BRANCH_TESTING_STRUCTURE.md](BRANCH_TESTING_STRUCTURE.md).
+- **Result:** **28 collected, 25 passed, 3 failed, 1 warning in 9.47 seconds**. The three failures are unchanged: BUG-AUTH-001 (whitespace-only first name: HTTP 201 vs 422), BUG-AUTH-002 (whitespace-only last name: HTTP 201 vs 422), SEC-AUTH-002 (JWT missing `exp`: HTTP 200 vs proposed 401).
+- **Interpretation:** No new failures introduced by the cleanup. The test job remains red due to the three previously recorded, unresolved assertions. Do not count test runner status as a new issue.
