@@ -137,3 +137,25 @@ See [TEST_RUN_HISTORY.md](TEST_RUN_HISTORY.md) for historical totals and whether
 - **BUG-AUTH-002 (BE-021):** still failed; observed HTTP 201 versus expected 422. **Status: OPEN/CONFIRMED.**
 - **SEC-AUTH-002 (BE-026):** still failed; observed HTTP 200 versus expected 401 for a JWT missing `exp`. **Status: FAILED SECURITY-HARDENING TEST / policy acceptance pending.**
 - **Next:** Keep original discovery entries; append the fix commit and successful retest before closing anything. Full specifications are in [TEST_REPORTS.md](TEST_REPORTS.md).
+
+## 2026-11-30 — Frontend login testing begins (test/frontend-ui)
+
+- **Branch created:** `test/frontend-ui` from `Frontend`. No production app component was altered to make the tests pass.
+- **New coverage:** 12 React login component cases (FE-L01–FE-L12) plus 4 token-storage cases (FE-A01–FE-A04). All 16 pass in [run 46497569599](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46497569599) and the locked-dependency [run 46497779403](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46497779403).
+- **FE-004 (coverage gap) updated:** login testing is now implemented and verified, while registration, dashboard and real-browser/integration test coverage remain incomplete. This is a **coverage milestone**, not a product defect.
+- **FE-001 remains open:** the login image file referenced by source is missing from the current frontend assets. This unit/component suite does not load assets from a real server; browser verification is still required. No new frontend product defect has been confirmed by the 16 tests.
+
+### TEST-INFRA-FE-001 — Vitest/Vite mismatch (RESOLVED)
+
+- **2026-11-30 ~13:36 CST — Detected:** [run 46497100723](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46497100723) produced `Unknown method: getBuiltins. Expected "fetchModule"` before tests could be collected; initial shell pipeline masked the exit code and made the workflow appear successful. **Observed 0 tests executed**, not an application pass or fail.
+- **2026-11-30 — Fixed:** Upgrade to Vitest 5.1.2 (supports Vite 8) and enable `set -o pipefail` so future assertion failures fail CI.
+- **2026-11-30 ~13:40 CST — Retested:** 16 passing tests on [run 46497779403](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46497779403). **Status: CLOSED — test infrastructure issue**.
+
+### TEST-INFRA-FE-002 — npm dependency-resolution failure (RESOLVED)
+
+- **2026-11-30 ~13:37–13:38 CST — Detected:** npm install failed with `Cannot read properties of null (reading 'edgesOut')` in [run 46497249242](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46497249242) and [run 46497445386](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46497445386). **No frontend tests were executed**, so this was not a login defect.
+- **2026-11-30 — Fixed:** Switch from Vitest 4.1.x to Vitest 5.1.2, generate and commit `package-lock.json` on the testing branch, use `npm ci` in CI.
+- **2026-11-30 ~13:40 CST — Retested:** [run 46497779403](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46497779403), 16 passed / 0 failed. **Status: CLOSED — test infrastructure issue**.
+
+**Historical evidence:** [TEST_RUN_HISTORY.md](TEST_RUN_HISTORY.md) tracks these bootstrap runs without confusing setup errors with failed test cases. [TEST_REPORTS.md](TEST_REPORTS.md) lists all FE test case IDs and results.
+
