@@ -53,6 +53,7 @@ jobs:
         # require any unfinished backend or a production database.
         run: |
           mkdir -p test-results
+          set -o pipefail
           npm test -- --reporter=verbose 2>&1 | tee test-results/frontend-vitest.log
 
       - name: Upload results even if a test fails
