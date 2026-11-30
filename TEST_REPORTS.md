@@ -41,7 +41,9 @@ The attached example uses the structure of a **Test Plan**. This document retain
 
 Backend CI evidence covers: user registration; input validation; unique email handling; login; password hashing and salting; bearer-token handling; current-user isolation; role persistence; and healthy DB connectivity. The new frontend suite covers login form controls, native validation, simulated successful/failed requests, retry/loading/navigation, and token storage using Vitest/React Testing Library.
 
-**Latest verified execution:** [GitHub Actions run 46204672156](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46204672156) on **2026-11-28 at approximately 18:05 CST** (2026-11-29 00:05 UTC), commit `fbc8bf9e4e8d3fb2c8137ec012edc1844b54a5c6`. The run collected **28 tests: 25 PASS, 3 FAIL, 1 warning**, in **8.69 seconds**. Results are from the completed job log; failures are not inferred.
+**Latest verified backend execution:** [GitHub Actions run 46500625916](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46500625916) on **2026-11-30 at 13:56 CST** (19:56 UTC), commit `bb18f25d073595a8362b483d4a3fd3a086ab0a82`. Following removal of generated Python caches from the test branch, all **28 tests still executed: 25 PASS, 3 FAIL, 1 warning** in **9.47 seconds**. This confirms no new regressions from the branch cleanup; the three previously identified failures remain.
+
+**Branch structure:** The `Backend` development branch now contains only `tests/KNOWN_ISSUES.md` as QA-related content; all runnable backend tests, fixtures, and pytest configuration remain on `test/api-auth`. Original files were preserved in the `Tests/archive/` before cleanup. See [BRANCH_TESTING_STRUCTURE.md](BRANCH_TESTING_STRUCTURE.md).
 
 ## Items Not Tested / Deferred
 
@@ -78,9 +80,10 @@ Backend CI evidence covers: user registration; input validation; unique email ha
 | RUN-002 | 2026-11-28 (time not logged) | Earlier local SQLite reproduction | 21 | 19 | 2 | Preliminary, not MySQL verification |
 | RUN-003 | 2026-11-28 17:43 | GitHub Actions + disposable MySQL 8.4 | 21 | 19 | 2 | [Verified run](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46202957910) |
 | RUN-004 | 2026-11-28 18:03 | GitHub Actions + disposable MySQL 8.4 | 28 | 25 | 3 | [Verified run](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46204528627); 1 warning |
-| RUN-005 | 2026-11-28 18:05 | GitHub Actions + disposable MySQL 8.4 | 28 | 25 | 3 | [Latest verified run](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46204672156); 1 warning; 8.69 s |
+| RUN-005 | 2026-11-28 18:05 | GitHub Actions + disposable MySQL 8.4 | 28 | 25 | 3 | [Prior verified run](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46204672156); 1 warning; 8.69 s |
+| RUN-008 | 2026-11-30 13:56 | GitHub Actions + disposable MySQL 8.4, after cache cleanup | 28 | 25 | 3 | [Latest verified backend run](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46500625916); 1 warning; 9.47 s |
 
-The **backend** results below represent **RUN-005**. The separate frontend results in the following section are from the verified frontend CI run dated 2026-11-30; do not combine the separate job outcomes into a single run.
+The **backend** results below represent **RUN-008**, which reproduced RUN-005's same per-case outcomes. The separate frontend results in the following section are from the verified frontend CI run dated 2026-11-30; do not combine the separate job outcomes into a single run.
 
 ## Test Case Specifications and Current Results
 
@@ -90,7 +93,7 @@ All 28 backend cases have a unique ID for reports. The first 21 legacy tests rec
 
 **Test source:** [`tests/test_auth.py`](https://github.com/cam-brown0/Giving-Bridge/blob/test/api-auth/tests/test_auth.py)
 
-| Test ID / pytest function | Procedure / input | Expected result | Observed in RUN-005 | Status |
+| Test ID / pytest function | Procedure / input | Expected result | Observed in RUN-008 | Status |
 |---|---|---|---|---|
 | **BE-001**<br>`test_register_succeeds_and_hides_password` | Submit valid registration body. | 201; response excludes password and password_hash. | 201; sensitive fields absent | **PASS** |
 | **BE-002**<br>`test_duplicate_email_rejected_case_insensitively` | Register email, retry using different capitalization. | 409 Conflict for duplicate email. | 409 | **PASS** |
@@ -107,7 +110,7 @@ All 28 backend cases have a unique ID for reports. The first 21 legacy tests rec
 
 **Test source:** [`tests/test_auth_extended.py`](https://github.com/cam-brown0/Giving-Bridge/blob/test/api-auth/tests/test_auth_extended.py)
 
-| Test ID / pytest function | Procedure / input | Expected result | Observed in RUN-005 | Status |
+| Test ID / pytest function | Procedure / input | Expected result | Observed in RUN-008 | Status |
 |---|---|---|---|---|
 | **BE-011**<br>`test_invalid_email_is_rejected` | Register with `not-an-email`. | 422 validation error. | 422 | **PASS** |
 | **BE-012**<br>`test_missing_required_first_name_is_rejected` | Register without `first_name`. | 422 validation error. | 422 | **PASS** |
@@ -125,7 +128,7 @@ All 28 backend cases have a unique ID for reports. The first 21 legacy tests rec
 
 **Test source:** [`tests/test_security.py`](https://github.com/cam-brown0/Giving-Bridge/blob/test/api-auth/tests/test_security.py)
 
-| Test ID / pytest function | Procedure / input | Expected result | Observed in RUN-005 | Status |
+| Test ID / pytest function | Procedure / input | Expected result | Observed in RUN-008 | Status |
 |---|---|---|---|---|
 | **BE-023**<br>`test_be_023_registered_password_is_hashed_not_plaintext` | Register user; inspect saved password and verification. | 201; salted bcrypt hash, not plaintext; password verification succeeds. | 201; hash and verification checks passed | **PASS** |
 | **BE-024**<br>`test_be_024_same_password_produces_different_salted_hashes` | Register two users using same password; compare DB hashes. | Both 201; hashes differ and each verifies. | Both 201; hashes differed and verified | **PASS** |
@@ -137,7 +140,7 @@ All 28 backend cases have a unique ID for reports. The first 21 legacy tests rec
 
 **Test source:** [`tests/test_database.py`](https://github.com/cam-brown0/Giving-Bridge/blob/test/api-auth/tests/test_database.py)
 
-| Test ID / pytest function | Procedure / input | Expected result | Observed in RUN-005 | Status |
+| Test ID / pytest function | Procedure / input | Expected result | Observed in RUN-008 | Status |
 |---|---|---|---|---|
 | **BE-034**<br>`test_be_034_health_check_confirms_database_connection` | Request `/health` while test database is accessible. | 200; JSON `{"status":"ok"}`. | 200; status ok | **PASS** |
 | **BE-037**<br>`test_be_037_registration_persists_correct_user_and_role` | Register donor; inspect Users and Roles records. | 201; correct user fields and exactly one linked `donor` role. | 201; DB relationship verified | **PASS** |
@@ -177,7 +180,7 @@ All 28 backend cases have a unique ID for reports. The first 21 legacy tests rec
 
 ### BUG-AUTH-001 — Registration accepts whitespace-only first name
 
-- **First found:** 2026-11-28; expanded `test_auth_extended.py` negative-input case and code review. **Confirmed:** MySQL GitHub Actions RUN-003, RUN-004 and RUN-005.
+- **First found:** 2026-11-28; expanded `test_auth_extended.py` negative-input case and code review. **Confirmed:** MySQL GitHub Actions RUN-003, RUN-004, RUN-005 and RUN-008.
 - **Reproduction:** POST `/auth/register` with otherwise valid details and `"first_name": "   "`.
 - **Expected:** HTTP 422 validation error, with no account created.
 - **Actual:** HTTP **201**, assertion `201 == 422` failed.
@@ -188,7 +191,7 @@ All 28 backend cases have a unique ID for reports. The first 21 legacy tests rec
 
 ### BUG-AUTH-002 — Registration accepts whitespace-only last name
 
-- **First found:** 2026-11-28; expanded `test_auth_extended.py` negative-input case and code review. **Confirmed:** MySQL GitHub Actions RUN-003, RUN-004 and RUN-005.
+- **First found:** 2026-11-28; expanded `test_auth_extended.py` negative-input case and code review. **Confirmed:** MySQL GitHub Actions RUN-003, RUN-004, RUN-005 and RUN-008.
 - **Reproduction:** POST `/auth/register` with otherwise valid details and `"last_name": "   "`.
 - **Expected:** HTTP 422; no account created.
 - **Actual:** HTTP **201**, assertion `201 == 422` failed.
@@ -199,7 +202,7 @@ All 28 backend cases have a unique ID for reports. The first 21 legacy tests rec
 
 ### SEC-AUTH-002 — JWT without an expiration claim is accepted
 
-- **First identified:** 2026-11-28 by inspection of JWT decoding logic and addition of BE-026. **Confirmed test failure:** MySQL GitHub Actions RUN-004 and RUN-005.
+- **First identified:** 2026-11-28 by inspection of JWT decoding logic and addition of BE-026. **Confirmed test failure:** MySQL GitHub Actions RUN-004, RUN-005 and RUN-008.
 - **Reproduction:** Register a test user, construct a correctly signed JWT with a valid `sub` but **no `exp`**, then GET `/users/me` with that token.
 - **Expected by proposed security policy:** HTTP **401** for a token lacking an expiration claim.
 - **Actual:** HTTP **200**, assertion `200 == 401` failed.
@@ -260,5 +263,6 @@ All 28 backend cases have a unique ID for reports. The first 21 legacy tests rec
 |---|---|---|
 | 1.0 | 2026-11-30 | Established BetterWill living test report; cataloged all 28 backend tests, verified RUN-003 through RUN-005, and documented three failed test cases and their evidence |
 | 1.1 | 2026-11-30 | Added 16 verified frontend login/token-storage test cases; kept frontend and backend CI outcomes separate and preserved setup incident history |
+| 1.2 | 2026-11-30 | Verified post-cleanup backend RUN-008 with same 25 PASS / 3 FAIL; documented relocation of tests from the Backend development branch |
 
 **Maintenance rule:** This Markdown document is the editable **source of truth** on the `Tests` branch. Older outcomes remain preserved in `TEST_RUN_HISTORY.md` and `ISSUE_HISTORY.md`; do not replace historical failures with only the newest status.
