@@ -2,7 +2,7 @@
 
 **Working branch:** `test/frontend-ui` (created from `Frontend`)  
 **Scope:** Login page component + token-storage utilities only.  
-**Status:** Test code written; mark PASS or FAIL only after GitHub Actions completes.  
+**Status:** **VERIFIED — all 16 frontend login/token tests PASS** in [GitHub Actions run 46497779403](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46497779403), 2026-11-30.  
 **No live backend is required:** API responses are simulated in component tests.
 
 ## Files and what they do
@@ -40,11 +40,11 @@
 The frontend test dependencies are explicitly declared in `package.json`. In a checkout with Node.js 22:
 
 ```bash
-npm install
+npm ci
 npm test
 ```
 
-GitHub Actions installs dependencies and runs the tests automatically when the branch is updated. The browser environment is **jsdom**, not Chrome/Firefox. These are unit/component tests, not a visual layout or full end-to-end test.
+GitHub Actions installs dependencies reproducibly with `npm ci` from the committed lockfile, then runs the tests automatically when the branch is updated. The browser environment is **jsdom**, not Chrome/Firefox. These are unit/component tests, not a visual layout or full end-to-end test.
 
 ## Recording issues and future changes
 
@@ -54,3 +54,9 @@ GitHub Actions installs dependencies and runs the tests automatically when the b
 - Append CI outcomes to `Tests/TEST_RUN_HISTORY.md`, defects to `Tests/ISSUE_HISTORY.md`, and update `Tests/TEST_REPORTS.md` and `Tests/ACTIVE_ISSUES.md`.
 - **Do not mark source-only findings as browser-verified defects.** FE-001 (missing login image) remains pending actual browser verification.
 - When frontend developers make changes, merge or rebase `Frontend` into `test/frontend-ui` carefully, rerun the suite and update documentation. Never overwrite their feature code to make a test pass.
+
+## First verified outcome
+
+- **2026-11-30:** 12 login form tests and 4 token storage tests, **16 PASS, 0 FAIL** on [run 46497779403](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46497779403).
+- **Important limitation:** No actual backend communication or real browser rendering occurs in these tests; the API is mocked and the UI runs in jsdom.
+- **Previous CI bootstrap failures** were dependency/tool setup problems and are preserved in this branch's `KNOWN_ISSUES.md` and the central `Tests/TEST_RUN_HISTORY.md`; no login application defect was confirmed.
