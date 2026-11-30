@@ -1,8 +1,10 @@
 # Database Branch — Known Issues
 
-Last reviewed: 2026-11-28 (America/Chicago)
+Last reviewed: 2026-11-30 (America/Chicago)
 Branch: `Database`
 Scope: `schema.sql` in this branch. These findings are from **static SQL inspection**; no MySQL execution or migration-test results are claimed.
+
+**Branch organization:** This is the only testing-related file on the `Database` development branch. SQL schema testing and future executable test suites belong on a dedicated `test/*` branch when created; permanent issue/test history belongs on [`Tests`](https://github.com/cam-brown0/Giving-Bridge/tree/Tests). These SQL findings are still source observations, not verified MySQL test failures.
 
 | ID | Location | Status | First found | How |
 |---|---|---|---|---|
