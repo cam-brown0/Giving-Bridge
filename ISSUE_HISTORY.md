@@ -1,4 +1,4 @@
-# Giving-Bridge — Permanent Issue and Bug History
+# BetterWill — Permanent Issue and Bug History
 
 **Central record on branch:** `Tests`
 **Created:** 2026-11-28 (America/Chicago)
@@ -128,3 +128,12 @@ See [TEST_RUN_HISTORY.md](TEST_RUN_HISTORY.md) for historical totals and whether
 - **Failed (new):** **BE-026** expected 401 for a correctly signed JWT with no `exp` but received 200 (`assert 200 == 401`). This **confirms failure of the proposed non-expiring-token rejection test**. The team must approve the security requirement before categorizing the behavior as a production defect. **SEC-AUTH-002 remains open for policy review and correction/retest as appropriate.**
 - **Still failed:** BUG-AUTH-001 and BUG-AUTH-002 each returned 201 instead of the expected 422. No fix verified.
 - **Not run:** BE-022 was deliberately omitted. SEC-AUTH-001 remains a historical investigation only.
+
+### RUN-005 — additional confirmed regression (2026-11-28 approximately 18:05 CST)
+
+- **Evidence:** [GitHub Actions run 46204672156](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46204672156), commit `fbc8bf9e4e8d3fb2c8137ec012edc1844b54a5c6`.
+- **Result:** 28 tests: **25 PASS, 3 FAIL, 1 warning** in 8.69 seconds.
+- **BUG-AUTH-001 (BE-020):** still failed; observed HTTP 201 versus expected 422. **Status: OPEN/CONFIRMED.**
+- **BUG-AUTH-002 (BE-021):** still failed; observed HTTP 201 versus expected 422. **Status: OPEN/CONFIRMED.**
+- **SEC-AUTH-002 (BE-026):** still failed; observed HTTP 200 versus expected 401 for a JWT missing `exp`. **Status: FAILED SECURITY-HARDENING TEST / policy acceptance pending.**
+- **Next:** Keep original discovery entries; append the fix commit and successful retest before closing anything. Full specifications are in [TEST_REPORTS.md](TEST_REPORTS.md).
