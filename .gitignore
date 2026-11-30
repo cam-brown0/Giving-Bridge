@@ -1,0 +1,22 @@
+# Python bytecode and automatic test outputs
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+test-results/
+*.log
+
+# Local dev files and secrets
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Editor and OS noise
+.DS_Store
+.idea/
+.vscode/
