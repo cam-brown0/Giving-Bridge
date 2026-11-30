@@ -43,7 +43,7 @@ These preserve source content **before removal from development branches** and t
 | Archived path on `Tests` | Original source / time | Exact Git blob SHA |
 |---|---|---|
 | `archive/backend-original/tests/conftest.py` | `Backend/tests/conftest.py` **before cleanup** (active `test/api-auth` uses an enhanced fixture) | `fcb4c175149f8dbb968e2566e1e0c2fddb3a03e0` |
-| `archive/known-issues/Backend.md` | `Backend/tests/KNOWN_ISSUES.md` on 2026-11-30 | `79bc5af669d460aa30728fa457d4f22c037884e9` |
+| `archive/known-issues/Backend.md` | `Backend/tests/KNOWN_ISSUES.md` on 2026-11-30, including RUN-008 | `a06cea3463fc6a1b3e25a8d60b518361908cab2d` |
 | `archive/known-issues/main.md` | `main/KNOWN_ISSUES.md` on 2026-11-30 | `dfcdbac167551aeee25737e4115b49ac4a95134a` |
 
 **Already preserved as matching copies in the main archive:** original `Backend/tests/test_auth.py` (`67d51263a9e544cec9bc1756566c60a45ac996e5`) and original `Backend/pytest.ini` (`7ad9b239bbe8ef698d801b957d1c9243286b996e`). The current active enhanced `conftest.py` and all 28 backend cases remain on `test/api-auth`.
