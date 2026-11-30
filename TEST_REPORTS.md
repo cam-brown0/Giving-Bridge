@@ -8,6 +8,8 @@
 **Current test branch:** `test/api-auth`  
 **Status:** Active — automated backend regression testing; frontend testing not yet executed
 
+> **Live issue dashboard:** [ACTIVE_ISSUES.md](ACTIVE_ISSUES.md) lists only currently open findings by branch; this test report preserves historical test results.
+
 > **Purpose:** This is the ongoing master report of test cases, actual outcomes, outstanding defects and retests. Update it after every meaningful test run. Keep the separate [Test Run History](TEST_RUN_HISTORY.md) and [Issue History](ISSUE_HISTORY.md) append-only so older failures remain visible after fixes.
 
 ## Introduction
