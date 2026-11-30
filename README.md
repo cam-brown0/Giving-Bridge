@@ -9,10 +9,12 @@ This is the **`Tests` branch** for **BetterWill** (technical GitHub repository: 
 
 | Document / folder | Purpose |
 |---|---|
+| **[TEST_PLAN.md](TEST_PLAN.md)** | **BetterWill Testing Document and Specification: Test Plan (v0.2), editable project plan** |
 | **[TEST_REPORTS.md](TEST_REPORTS.md)** | **Living master report: all test case specifications, latest results, failures, and actions** |
 | **[ACTIVE_ISSUES.md](ACTIVE_ISSUES.md)** | **Current unresolved issues only, organized by affected branch; remove issues here when verified fixed** |
 | [ISSUE_HISTORY.md](ISSUE_HISTORY.md) | Permanent issue/bug register: first date, discovery method, status, evidence, and later fixes/retests |
 | [TEST_RUN_HISTORY.md](TEST_RUN_HISTORY.md) | Append-only test execution history with result counts and verification status |
+| [Original test-plan sample](references/Testing_Document_and_Specification_Sample.md) | Readable reference based on the uploaded five-page Word example |
 | [SNAPSHOT_MANIFEST.md](SNAPSHOT_MANIFEST.md) | Exact source branch/path/blob SHA for every archived file |
 | [archive/backend-api/](archive/backend-api/) | Copy of 10 original, 11 expanded, and 7 security/database pytest cases, fixtures, pytest configuration, CI workflow, and local open issues |
 | [archive/frontend/KNOWN_ISSUES.md](archive/frontend/KNOWN_ISSUES.md) | Snapshot of current frontend source-review findings |
