@@ -59,7 +59,7 @@ The `Docs` and `scripts` branches currently have no test suites or identified te
 - Original backend suite: 10 tests.
 - Expanded backend suite: +11 earlier tests and +7 new security/database tests, **28 tests in total**.
 - **Verified MySQL CI baseline:** RUN-003 completed 2026-11-28 with 19 passed / 2 failed (both whitespace-only name validation).
-- **Verified 28-test runs:** RUN-004 and subsequent RUN-005 both completed 2026-11-28 with **25 passed / 3 failed**. Six of the seven newest tests passed. BE-026 failed because a JWT without an expiration claim was accepted. The latest results and all 28 cases appear in **[TEST_REPORTS.md](TEST_REPORTS.md)**; full history remains in ISSUE_HISTORY.md and TEST_RUN_HISTORY.md.
+- **Post-cleanup backend verification:** RUN-008 completed on 2026-11-30 after cleaning both Backend and test/api-auth caches: **28 collected / 25 passed / 3 failed**, matching the three previously known failures. [Verified CI](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46500625916). Nothing in application logic was changed. All 28 cases and the historical RUN-003 through RUN-008 results are recorded in [TEST_REPORTS.md](TEST_REPORTS.md), [TEST_RUN_HISTORY.md](TEST_RUN_HISTORY.md) and [ISSUE_HISTORY.md](ISSUE_HISTORY.md).
 - BE-022 (org_admin registration) is excluded from the new batch.
 
-When new frontend tests are implemented, archive their source and CI workflows here in the same way.
+When frontend or backend tests change, archive their source and CI workflows here and refresh the manifest, while leaving application-development branches test-free.
