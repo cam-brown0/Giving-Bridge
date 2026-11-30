@@ -42,7 +42,7 @@ The `test/api-auth` branch contains the executable tests reproducing the backend
 |---|---|---|---|---|---|
 | **FE-001** | Login page references `/donation-box.png`, but that image is absent from the branch's `public/` files | **OPEN — source finding, browser verification pending** | Review of `src/pages/Login.jsx` and frontend asset list | 2026-11-28 | Run frontend, confirm failed image request, correct path/add asset, then retest |
 
-No frontend browser/automated test failure has been claimed for this issue.
+No frontend browser/automated test failure has been claimed for this issue. The new [frontend login component suite](https://github.com/cam-brown0/Giving-Bridge/tree/test/frontend-ui/src/tests) has **16 passing mocked/component tests** in [CI run 46497779403](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46497779403), but jsdom does not verify whether this image loads in a real browser. **FE-001 remains OPEN pending browser verification.**
 
 ## Database — 2 open findings
 
