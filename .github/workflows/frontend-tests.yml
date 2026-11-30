@@ -1,0 +1,67 @@
+name: Frontend login unit tests
+
+on:
+  push:
+    branches:
+      - test/frontend-ui
+  pull_request:
+    branches:
+      - Frontend
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  login-tests:
+    name: React login and token tests (Vitest)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out the tested commit
+        uses: actions/checkout@v4
+
+      - name: Use Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install frontend and pinned testing dependencies
+        # The first test-only commit refreshes the lockfile in CI; after
+        # committing that generated lockfile, switch to npm ci for repeatability.
+        run: npm install --no-audit --no-fund
+
+      - name: Capture generated lockfile for commit to test branch
+        # Temporary bootstrap step. This emits small JSON-escaped chunks of
+        # package-lock.json so the lock can be committed via GitHub connector
+        # without modifying any teammate's local computer.
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const data = fs.readFileSync('package-lock.json', 'utf8');
+          console.log('LOCK_EXPORT_START');
+          for (let i = 0; i < data.length; i += 1800) {
+            console.log('LOCK_PART:' + i + ':' + JSON.stringify(data.slice(i, i + 1800)));
+          }
+          console.log('LOCK_EXPORT_END');
+          NODE
+
+      - name: Run all frontend tests and save execution log
+        # The test uses jsdom and mocks network responses; it does not
+        # require any unfinished backend or a production database.
+        run: |
+          mkdir -p test-results
+          npm test -- --reporter=verbose 2>&1 | tee test-results/frontend-vitest.log
+
+      - name: Upload results even if a test fails
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-login-test-results
+          path: |
+            test-results/frontend-vitest.log
+            package-lock.json
+          if-no-files-found: warn
+          retention-days: 90
