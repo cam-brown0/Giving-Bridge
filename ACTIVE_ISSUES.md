@@ -16,7 +16,7 @@
 | `main` | 2 | 0 | 2 source defects pending build/SQL verification |
 | **Total** | **9** | **3** | **6** |
 
-The `test/api-auth` branch contains the executable tests reproducing the backend findings; it is listed with `Backend` rather than counted a second time.
+The `test/api-auth` branch contains the executable tests reproducing the backend findings; it is listed with `Backend` rather than counted a second time. The Backend development branch now stores only `tests/KNOWN_ISSUES.md` as testing-related content. [Post-cleanup RUN-008](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46500625916) reproduced the same three open test failures; no new issue was created.
 
 ## Backend — 4 open findings
 
@@ -59,7 +59,8 @@ These are separate from the `Backend/db/schema.sql` version; do not assume both 
 ## main — 2 open findings
 
 **Affected code:** [`main` branch](https://github.com/cam-brown0/Giving-Bridge/tree/main)  
-**Source of record:** [Permanent issue history](ISSUE_HISTORY.md)
+**Local issue record:** [`main/KNOWN_ISSUES.md`](https://github.com/cam-brown0/Giving-Bridge/blob/main/KNOWN_ISSUES.md)  
+**Permanent history:** [`ISSUE_HISTORY.md`](ISSUE_HISTORY.md)
 
 | Issue ID | Description | Current status | Discovery | First found | Next action |
 |---|---|---|---|---|---|
