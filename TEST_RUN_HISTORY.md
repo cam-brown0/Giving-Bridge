@@ -16,6 +16,7 @@ Use test-run IDs to link results back to `ISSUE_HISTORY.md`.
 | RUN-008 | 2026-11-30 13:56 CST | **Post-cleanup** backend API regression (28 tests; inherited Python caches removed) | GitHub Actions Python 3.13 + disposable MySQL 8.4 | **25 passed, 3 failed, 1 warning; 9.47s** | **Verified from GitHub Actions job log** | [Run 46500625916](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46500625916); commit `bb18f25d073595a8362b483d4a3fd3a086ab0a82` |
 | RUN-009 | 2026-12-03 11:54 CST | Expanded 53-case frontend component/API suite, initial real execution | GitHub Actions Node.js 22 / Vitest 5.1.2 / jsdom / npm ci | **52 passed, 1 failed (FE-R07), 5 test files** | **Verified from GitHub Actions log; failure was jsdom's incomplete native minlength simulation** | [Run 47167732997](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47167732997); commit `6d2ca7a6aace356e9df2aedc8a5d38df4a6cc7fb` |
 | RUN-010 | 2026-12-03 11:55 CST | 53-case frontend component/API regression after correcting FE-R07's test scope | GitHub Actions Node.js 22 / Vitest 5.1.2 / jsdom / npm ci | **53 passed, 0 failed, 5 test files; 3.80s** | **Verified from GitHub Actions job log** | [Run 47167989984](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47167989984); commit `0815e6a7393cf2b230d33e57f40082b4d42fc44b` |
+| RUN-011 | 2026-12-03 11:56 CST | 53-case frontend suite rerun after guide and issue documentation edits (no product/test logic changes) | GitHub Actions Node.js 22 / Vitest 5.1.2 / jsdom / npm ci | **53 passed, 0 failed, 5 test files; 5.32s** | **Verified from GitHub Actions job log** | [Run 47168200132](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47168200132); commit `12f8ec81523a50c8863d2a8fe2e8308f57f2141b` |
 
 ## Details of RUN-002
 
@@ -129,3 +130,10 @@ The following workflow attempts are retained because the testing history must in
 - **Per area:** 12 login component tests (FE-L01–L12); 4 token-storage utility tests (FE-A01–A04); 15 registration tests (FE-R01–R15); 10 dashboard tests (FE-D01–D10); 12 API-client tests (FE-API01–API12).
 - **Code scope:** No edits to the `Frontend` application components. No backend/database service or real browser was exercised.
 - **Open coverage:** Real-browser form validation/asset checks, accessibility, responsive layout, live frontend/backend integration and unfinished wishlist/donation workflows. These gaps are not test failures.
+
+## RUN-011 — Latest frontend rerun after documentation
+
+- **Date/time:** 2026-12-03 ~11:56 CST; **branch:** `test/frontend-ui`; **commit:** `12f8ec81523a50c8863d2a8fe2e8308f57f2141b`.
+- **Evidence:** [GitHub Actions run 47168200132](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47168200132), [job 144474021222](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47168200132/job/144474021222).
+- **Result:** **53 PASS / 0 FAIL**, 5 files, 5.32s. The same 53 test cases passed after updating the guide and issue documentation.
+- **Scope:** no frontend implementation changes; same unit/component/API helper coverage and real-browser/integration limitations as RUN-010.
