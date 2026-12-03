@@ -14,7 +14,7 @@
 - `src/tests/auth.test.js`: 4 tests for actual browser token storage (FE-A01–FE-A04).
 - `src/tests/setup.js`: extra DOM assertion matchers.
 - `vite.config.js`: Vitest jsdom configuration.
-- `.github/workflows/frontend-tests.yml`: runs all 53 frontend tests on test/frontend-ui and relevant PRs.
+- `.github/workflows/frontend-tests.yml`: runs all 53 frontend tests **and a production Vite build smoke check** on test/frontend-ui and relevant PRs.
 - `tests/KNOWN_ISSUES.md`: pending defects or failures specific to the frontend testing branch.
 
 ## Login test cases
@@ -116,3 +116,11 @@ GitHub Actions installs dependencies reproducibly with `npm ci` from the committ
 - `Register.jsx` performs two calls, register and then automatic login. FE-R12 documents the case where registration succeeds but automatic login fails; the current page displays an error. Reconciliation/UX for partial success may need team requirements, but this is **not** a confirmed defect.
 - Donate-button behavior and sample donation figures are **unfinished features**, so these tests inspect presence/labeling only—not live donation functionality or count accuracy.
 - Future layers: actual Chromium/Firefox/WebKit browser checks, real backend integration, wishlist flow, accessibility, responsive layout, and donation payment simulation. Do not mark these as passing or failed until implemented and executed.
+
+
+## Synchronization and build verification — 2026-12-03
+
+- As development continued, `Frontend/src/App.jsx`, `Frontend/src/components/Header.jsx`, and the newer `Frontend/src/pages/Wishlists.jsx` diverged from the testing branch. Their current source content was copied to `test/frontend-ui` **without changing the development branch**.
+- GitHub Actions now runs `npm run build` after all 53 tests. The [post-sync CI run 47169161428](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47169161428) passed **53/53 tests** and built the current frontend successfully.
+- This smoke build validates route imports and bundling; it does NOT verify the new wishlist page's filtering, search behavior, images or navigation in an actual browser. Those remain future cases.
+- Testing-only dependencies are tracked in this branch's own `package.json`/`package-lock.json` so the developers' install is not altered.
