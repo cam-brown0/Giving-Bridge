@@ -29,8 +29,8 @@ jobs:
           node-version: '22'
 
       - name: Install dependencies from committed lockfile
-        # npm ci refuses mismatches between package.json and package-lock.json
-        # so every contributor and future CI run gets the same test versions.
+        # Coverage provider is pinned and committed in package-lock.json.
+        # Reproducible installation: no temporary lockfile generation.
         run: npm ci --no-audit --no-fund
 
       - name: Run all frontend tests and save execution log
@@ -40,7 +40,7 @@ jobs:
         run: |
           mkdir -p test-results
           set -o pipefail
-          npm test -- --reporter=verbose 2>&1 | tee test-results/frontend-vitest.log
+          npm run test:coverage -- --reporter=verbose 2>&1 | tee test-results/frontend-vitest.log
 
       - name: Build current frontend app
         # Unlike mocked component tests, this compiles the actual App routes
@@ -52,6 +52,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: frontend-component-and-api-results
-          path: test-results/frontend-vitest.log
+          path: |
+            test-results/frontend-vitest.log
+            test-results/coverage/
           if-no-files-found: warn
           retention-days: 90
