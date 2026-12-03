@@ -1,10 +1,10 @@
 # BetterWill — Testing Document and Specification: Test Plan
 
-> Working testing-only plan, Version 0.3 (November 30, 2026). This GitHub-editable text version was adapted from the BetterWill Word draft, Version 0.2; tables are rendered as Markdown. The original Word document remains available in the conversation.
+> Working testing-only plan, Version 0.4 (December 3, 2026). This GitHub-editable text version was adapted from the BetterWill Word draft, Version 0.2; tables are rendered as Markdown. The original Word document remains available in the conversation.
 
 **Project:** BetterWill — Charity Wishlist Application
 **Test scope:** automated backend tests, planned frontend/integration testing, regression testing, defect reporting, and test evidence.
-**Status:** Draft — Vitest/React Testing Library selected and login tests verified; browser coverage, remaining testing schedule, and final approval still under review.
+**Status:** Draft — 53 frontend component/API tests verified, backend 28-test regression retained; browser/integration coverage and final release acceptance remain under review.
 
 
 ## Introduction
@@ -35,7 +35,7 @@ This is a testing-only plan. It covers the test activities the QA contributor wi
 ## Items Tested
 
 
-The backend suite on `test/api-auth` consists of 28 automated tests; the verified latest run recorded **25 passed / 3 failed**. A separate frontend login/component suite on `test/frontend-ui` now contains **16 tests, all passed** in [GitHub Actions run 46497779403](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46497779403), using Vitest 5.1.2, React Testing Library and `npm ci`. These two results are separate test executions and do not imply the complete application is ready.
+The backend suite on `test/api-auth` consists of 28 automated tests; the verified latest run recorded **25 passed / 3 failed**. A separate frontend component/API suite on `test/frontend-ui` now contains **53 tests, all passed** in [GitHub Actions run 47167989984](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47167989984), using Vitest 5.1.2, React Testing Library and `npm ci`. These two results are separate test executions and do not imply the complete application is ready.
 
 | Feature / test group | Representative test IDs or examples | Current state |
 | --- | --- | --- |
@@ -80,7 +80,7 @@ BE-022: public self-registration with the org_admin role was deliberately exclud
 
 Wishlist creation, edits, deletion, partial donations, payment simulations, financial ledgers, and administrative reporting endpoints that have not yet been implemented and integrated.
 
-Registration/dashboard component testing, complete frontend coverage, and real-browser end-to-end tests remain pending. The first 16 login/token tests are implemented and CI-verified with Vitest/React Testing Library; only later browser framework and coverage are still undecided.
+Registration, dashboard, login, token-storage and API-client component/unit tests are implemented and CI-verified (53 PASS). Real-browser validation, responsive design, accessibility, end-to-end flows, live backend integration, and wishlist/donation behaviors remain pending.
 
 Live payments, real financial accounts, production user records, and external production integrations. The project plan calls for simulated transactions only.
 
@@ -96,7 +96,7 @@ Database integration — Test selected API operations against disposable MySQL t
 
 Continuous integration — GitHub Actions installs Python dependencies, provisions MySQL, discovers tests under tests/, and uploads a JUnit XML results artifact even when a test fails. A failing assertion produces a failed CI check.
 
-Current frontend testing — Selected Vitest 5.1.2 with React Testing Library for login components, using mocked API responses and jsdom. First 16 tests passed in GitHub Actions. Expand to registration and dashboard while development continues; Playwright remains an unselected option for end-to-end browser scenarios.
+Current frontend testing — Vitest 5.1.2, React Testing Library and jsdom now test login, registration, dashboard and token utilities with mocked API calls. The actual API helper is tested with a mocked fetch boundary. All 53 tests passed in GitHub Actions. Real-browser and live-backend integration tools remain to be selected.
 
 Regression testing — Rerun existing tests when backend behavior changes; expand the suite as features become testable. New changes must not silently break previously working functionality.
 
@@ -155,7 +155,7 @@ The work is divided by feature readiness rather than fixed dates. This avoids as
 | 2. Backend baseline | Run original and extended auth suite in GitHub Actions; identify reproducible defects. | Completed; failing cases recorded |
 | 3. Security / DB expansion | Add BE-023–027, BE-034, BE-037; run full 28-test suite and preserve JUnit results. | Completed; 25 pass / 3 fail |
 | 4. Defect correction and retest | Coordinate fixes with developers; rerun exact failed tests and full regression suite. | Pending |
-| 5. Frontend component tests | Vitest/React Testing Library implemented; 16 login/token tests passing in frontend GitHub Actions. Extend tests to registration and dashboard later. | Login milestone complete; more coverage pending |
+| 5. Frontend component tests | 53 Vitest/React Testing Library/API-client tests implemented and CI-verified, covering login, registration, dashboard, token storage and request/error formatting. | Component/API milestone complete; browser/integration pending |
 | 6. End-to-end / integration | Validate cross-component donation and wishlist workflows after integration. | Not ready |
 | 7. Final QA report | Summarize coverage, unresolved risks, defect history, and release recommendation. | Pending |
 
@@ -171,7 +171,7 @@ The QA/testing contributor is responsible for designing and maintaining test cas
 
 Confirm the timing and priority of planned frontend, integration, and regression testing as additional features become available.
 
-Vitest and React Testing Library are selected for frontend components and login automation has begun; confirm future real-browser coverage (Playwright or alternative), and prioritize registration/dashboard follow-on tests.
+Vitest and React Testing Library component/API milestone complete (53 PASS). Confirm actual-browser coverage (Playwright or alternative), frontend-backend integration, accessibility and upcoming wishlist/donation functionality.
 
 Confirm the rules for org_admin registration and whether missing JWT expiration is a release-blocking security requirement.
 
@@ -187,7 +187,7 @@ Central test history: Tests branch — ISSUE_HISTORY.md, TEST_RUN_HISTORY.md, an
 
 Verified backend test evidence: GitHub Actions run 46204528627 (28 tests)
 
-Verified frontend login test evidence: GitHub Actions run 46497779403 (16 tests passed)
+Verified expanded frontend evidence: GitHub Actions run 47167989984 (53 tests passed); initial FE-R07 jsdom-specific failing run and retest are retained in TEST_RUN_HISTORY.md.
 
 Format basis: supplied five-page “Testing Document and Specification: Test Plan” sample (Pharmacy Team B, Version 3.0).
 
@@ -205,3 +205,11 @@ Format basis: supplied five-page “Testing Document and Specification: Test Pla
 ## Revision note — Version 0.3 (2026-11-30)
 
 Frontend login testing was implemented on the separate `test/frontend-ui` branch. Twelve login component tests and four token-storage tests passed in [run 46497779403](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46497779403). These tests do not require a live backend and do not replace planned registration, dashboard, browser, accessibility or end-to-end testing. Historical CI bootstrap errors and their resolution are preserved in the testing records.
+
+
+## Revision note — Version 0.4 (2026-12-03)
+
+- Added 37 thoroughly commented tests (FE-R01–R15, FE-D01–D10 and FE-API01–API12) on `test/frontend-ui`, retaining the 16 earlier FE-L/FE-A tests. **53 PASS / 0 FAIL** in [GitHub Actions 47167989984](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47167989984).
+- The three historical backend regressions are still unresolved; latest verified backend suite has 25 PASS / 3 FAIL out of 28 tests. No backend fixes were made during this milestone.
+- **Scope limitation:** jsdom does not fully reproduce native browser length constraint behavior; FE-R07 now checks `minlength=8` exists, but actual 7-character input blocking remains an unexecuted browser test. See permanent issue/run history for test-harness failures and resolution.
+- Next priorities are real-browser validation, explicit frontend/backend integration, database schema execution on disposable MySQL, and functionality tests as wishlist/donation features are completed. Unimplemented behavior must remain NOT RUN rather than FAIL.
