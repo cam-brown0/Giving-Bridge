@@ -1,7 +1,7 @@
 # Testing Snapshot Manifest
 
 **Initial snapshot:** 2026-11-28 (America/Chicago)  
-**Last archive refresh:** 2026-11-30 (America/Chicago)
+**Last archive refresh:** 2026-12-03 (America/Chicago)
 **Central branch:** `Tests`
 **Source project:** `cam-brown0/Giving-Bridge`
 
@@ -17,24 +17,27 @@ These are **copied snapshots for reference/history**, not a live synchronized br
 | `archive/backend-api/pytest.ini` | `test/api-auth/pytest.ini` | `7ad9b239bbe8ef698d801b957d1c9243286b996e` |
 | `archive/backend-api/workflows/api-tests.yml` | `test/api-auth/.github/workflows/api-tests.yml` | `31dc0aea6263698fae4ebdab3470070d3cd5d52b` |
 | `archive/backend-api/tests/KNOWN_ISSUES.md` | `test/api-auth/tests/KNOWN_ISSUES.md` | `a816839e8d1dcb744bb893f7d6fe4145d05ccfdd` |
-| `archive/frontend/KNOWN_ISSUES.md` | `Frontend/tests/KNOWN_ISSUES.md` | `9c384a418b7cad8e06fbf6ff1e0edd34020e703c` |
+| `archive/frontend/KNOWN_ISSUES.md` | `Frontend/tests/KNOWN_ISSUES.md` | `6900b1ba20362ae0adbfdddacbe18b739609e75d` |
 | `archive/database/KNOWN_ISSUES.md` | `Database/KNOWN_ISSUES.md` | `94da6c8837c860d85afaf60c34a6390954e20d1c` |
 
-## Frontend login suite — verified 2026-11-30
+## Frontend suite — verified 2026-11-30 and expanded 2026-12-03
 
-The following source files were copied byte-for-byte after the first verified 16-test pass and CI setup corrections. The `Frontend` implementation branch is unchanged. Confirmed [run 46497779403](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46497779403): 16 passed, 0 failed.
+The first 16 frontend test cases were verified on 2026-11-30. The suite was expanded to 53 passing cases on 2026-12-03. All archived source files match the current active test-branch blobs; changed docs and CI workflow snapshots were refreshed after the new [53-PASS run 47167989984](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47167989984). The `Frontend` implementation branch remains free of executable testing code.
 
 | Archived path on Tests | Original branch and path | Git blob SHA |
 |---|---|---|
 | `archive/frontend/src/tests/Login.test.jsx` | `test/frontend-ui/src/tests/Login.test.jsx` | `3ddd73716e4d3b6ea7fc5a2878220d59acce373d` |
 | `archive/frontend/src/tests/auth.test.js` | `test/frontend-ui/src/tests/auth.test.js` | `658989315a95f4482f5b48227beedc6942ca6c73` |
 | `archive/frontend/src/tests/setup.js` | `test/frontend-ui/src/tests/setup.js` | `e9915f557bc6c491c86e5e00ac91f0a0367b0060` |
-| `archive/frontend/tests/FRONTEND_TEST_GUIDE.md` | `test/frontend-ui/tests/FRONTEND_TEST_GUIDE.md` | `e28fce7c45137bb73e2537da0291d6ee2912a941` |
-| `archive/frontend/tests/KNOWN_ISSUES.md` | `test/frontend-ui/tests/KNOWN_ISSUES.md` | `45632b40d7b03ba80b634606281c7b0661e05e3b` |
+| `archive/frontend/tests/FRONTEND_TEST_GUIDE.md` | `test/frontend-ui/tests/FRONTEND_TEST_GUIDE.md` | `445cb3a8e11e95c9e748e57f1fa4248c3cc18730` |
+| `archive/frontend/tests/KNOWN_ISSUES.md` | `test/frontend-ui/tests/KNOWN_ISSUES.md` | `70c21ec2fef4163be40da6d55e5796d96e2f5622` |
 | `archive/frontend/vite.config.js` | `test/frontend-ui/vite.config.js` | `93fed6caa653d41a7cfc825a52f30968963f0c87` |
 | `archive/frontend/package.json` | `test/frontend-ui/package.json` | `1ea7ed4b3e1feabe7954510fdbcfdb6dff383356` |
 | `archive/frontend/package-lock.json` | `test/frontend-ui/package-lock.json` | `5f6cc2717ddcad7a903f18d9b189413c83a303c2` |
-| `archive/frontend/workflows/frontend-tests.yml` | `test/frontend-ui/.github/workflows/frontend-tests.yml` | `905fa6e600189095095aac1f8a8d703954b776f4` |
+| `archive/frontend/workflows/frontend-tests.yml` | `test/frontend-ui/.github/workflows/frontend-tests.yml` | `5db8b009f6171fe41ab5ffa1e2dc408df6a7a8e0` |
+| `archive/frontend/src/tests/Register.test.jsx` | `test/frontend-ui/src/tests/Register.test.jsx` | `d39365f7d37fbaf3bf0c7f7133acaf1edd114b21` |
+| `archive/frontend/src/tests/Dashboard.test.jsx` | `test/frontend-ui/src/tests/Dashboard.test.jsx` | `38096dd8a312790b9fc72ccf2e4c82b67e7f8cce` |
+| `archive/frontend/src/tests/api.test.js` | `test/frontend-ui/src/tests/api.test.js` | `ebdd6c55732f5eabfb05608d3eefa1ecb4251c84` |
 
 ## Development-branch cleanup snapshots — 2026-11-30
 
