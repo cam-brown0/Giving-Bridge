@@ -2,11 +2,11 @@
 
 **Application:** BetterWill  
 **Document:** Test Reports and Test Case Specifications  
-**Version:** 1.0 — living document  
-**Last reviewed:** 2026-11-30 (America/Chicago)  
+**Version:** 1.3 — living document  
+**Last reviewed:** 2026-12-03 (America/Chicago)  
 **Maintained on:** GitHub `Tests` branch  
 **Current test branches:** `test/api-auth` (backend) and `test/frontend-ui` (frontend)  
-**Status:** Active — automated backend regression testing and frontend login/component testing
+**Status:** Active — 28 backend tests (25 pass / 3 fail) and 53 frontend component/API tests (53 pass / 0 fail)
 
 > **Live issue dashboard:** [ACTIVE_ISSUES.md](ACTIVE_ISSUES.md) lists only currently open findings by branch; this test report preserves historical test results.
 
@@ -18,7 +18,7 @@ BetterWill is a charity wishlist and donation application. This document records
 
 The attached example uses the structure of a **Test Plan**. This document retains its formal headings where useful, but adapts them to a **Test Report**: individual test specifications, execution results, incident reports, and a procedure for future revisions are included.
 
-**Scope:** testing work only; not a project-development status report. An unimplemented feature is marked **Not Tested**, not automatically **Failed**. The frontend login/unit suite is now independently executed; its **16 passed / 0 failed** results are reported separately from backend's **25 passed / 3 failed**. These are not one combined end-to-end run.
+**Scope:** testing work only; not a project-development status report. An unimplemented feature is marked **Not Tested**, not automatically **Failed**. The expanded frontend component/API suite is independently verified with **53 passed / 0 failed** (RUN-010), separately from the backend's **25 passed / 3 failed** (RUN-008). These are not one combined end-to-end run.
 
 ## Terminology
 
@@ -39,7 +39,7 @@ The attached example uses the structure of a **Test Plan**. This document retain
 
 ## Items Tested
 
-Backend CI evidence covers: user registration; input validation; unique email handling; login; password hashing and salting; bearer-token handling; current-user isolation; role persistence; and healthy DB connectivity. The new frontend suite covers login form controls, native validation, simulated successful/failed requests, retry/loading/navigation, and token storage using Vitest/React Testing Library.
+Backend CI evidence covers registration, authentication, JWT handling, security assertions and database health. Frontend CI covers login and registration form controls, token storage, dashboard access/logout and the real API helper's fetch formatting/error handling via mocked network boundaries. Native browser constraint behavior is **not** fully verified in jsdom.
 
 **Latest verified backend execution:** [GitHub Actions run 46500625916](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46500625916) on **2026-11-30 at 13:56 CST** (19:56 UTC), commit `bb18f25d073595a8362b483d4a3fd3a086ab0a82`. Following removal of generated Python caches from the test branch, all **28 tests still executed: 25 PASS, 3 FAIL, 1 warning** in **9.47 seconds**. This confirms no new regressions from the branch cleanup; the three previously identified failures remain.
 
@@ -48,7 +48,7 @@ Backend CI evidence covers: user registration; input validation; unique email ha
 ## Items Not Tested / Deferred
 
 - **BE-022 — role `org_admin` self-registration:** intentionally excluded from the next testing batch by decision; the separate `SEC-AUTH-001` concern remains under investigation until role-approval requirements are defined.
-- **Frontend beyond login:** registration and dashboard components, live backend integration, responsive layout, accessibility auditing, real-browser navigation, and end-to-end behavior are not yet covered by executed tests. Login unit/component tests ARE now covered.
+- **Frontend beyond current component scope:** real-browser validation/visual rendering, live backend integration, accessibility, responsive layout, full wishlist/donation functionality and end-to-end flows remain NOT TESTED. Registration, dashboard and API-client unit tests are now executed and passed.
 - **Donation and wishlist workflows:** creation, editing, funding, totals, permissions, checkout and payment-related behavior await implemented endpoints and agreed acceptance criteria.
 - **Further backend checks:** database-outage health checks, concurrent duplicate signups, migrations, rate limiting, and performance/load tests are not part of this 28-test execution.
 - **Database schema branch checks:** static issues tracked separately are not treated as verified runtime test failures here.
@@ -82,8 +82,10 @@ Backend CI evidence covers: user registration; input validation; unique email ha
 | RUN-004 | 2026-11-28 18:03 | GitHub Actions + disposable MySQL 8.4 | 28 | 25 | 3 | [Verified run](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46204528627); 1 warning |
 | RUN-005 | 2026-11-28 18:05 | GitHub Actions + disposable MySQL 8.4 | 28 | 25 | 3 | [Prior verified run](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46204672156); 1 warning; 8.69 s |
 | RUN-008 | 2026-11-30 13:56 | GitHub Actions + disposable MySQL 8.4, after cache cleanup | 28 | 25 | 3 | [Latest verified backend run](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46500625916); 1 warning; 9.47 s |
+| RUN-009 | 2026-12-03 11:54 | GitHub Actions Node 22 / Vitest / jsdom; initial complete frontend suite | 53 | 52 | 1 | [Run 47167732997](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47167732997); FE-R07 jsdom minlength mismatch, not confirmed product bug |
+| RUN-010 | 2026-12-03 11:55 | GitHub Actions Node 22 / Vitest / jsdom, corrected component-only FE-R07 | 53 | 53 | 0 | [Latest verified frontend run](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47167989984); 5 files, 3.80s |
 
-The **backend** results below represent **RUN-008**, which reproduced RUN-005's same per-case outcomes. The separate frontend results in the following section are from the verified frontend CI run dated 2026-11-30; do not combine the separate job outcomes into a single run.
+The **backend** results below represent **RUN-008**, which reproduced RUN-005's same per-case outcomes. The frontend sections below include the original login milestone and **RUN-010** on 2026-12-03; backend and frontend counts are separate CI jobs, not one integrated run.
 
 ## Test Case Specifications and Current Results
 
@@ -176,6 +178,57 @@ All 28 backend cases have a unique ID for reports. The first 21 legacy tests rec
 
 **Earlier CI setup attempts:** [Run 46497100723](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46497100723) could not collect tests with Vitest 4.0 + Vite 8. Intermediate [run 46497249242](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46497249242) and [run 46497445386](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46497445386) had npm dependency-resolution errors before tests executed. These are *resolved test infrastructure incidents*, not application failures. Refer to `TEST_RUN_HISTORY.md` for the historical record.
 
+## Frontend Registration, Dashboard and API Client — 37 Added Cases
+
+**Added:** 2026-12-03; **affected implementation branch:** `Frontend`; **test branch:** `test/frontend-ui`.  
+**Verified execution:** [RUN-010, GitHub Actions 47167989984](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47167989984), commit `0815e6a7393cf2b230d33e57f40082b4d42fc44b`. **37 new PASS / 0 FAIL**, combined with the existing 16 PASS for **53 frontend tests, 5 files, 0 failures**.
+
+**Files:** [Register.test.jsx](https://github.com/cam-brown0/Giving-Bridge/blob/test/frontend-ui/src/tests/Register.test.jsx) · [Dashboard.test.jsx](https://github.com/cam-brown0/Giving-Bridge/blob/test/frontend-ui/src/tests/Dashboard.test.jsx) · [api.test.js](https://github.com/cam-brown0/Giving-Bridge/blob/test/frontend-ui/src/tests/api.test.js).
+
+| Case ID | Steps / input | Expected assertion scope | RUN-010 observed | Status |
+|---|---|---|---|---|
+| **FE-R01** | Registration shows four labeled required fields and login navigation | All fields required, navigation present | Assertions matched | **PASS** |
+| **FE-R02** | First name missing | Native required field blocks submission | Assertions matched | **PASS** |
+| **FE-R03** | Last name missing | Native required field blocks submission | Assertions matched | **PASS** |
+| **FE-R04** | Email missing | Native required field blocks submission | Assertions matched | **PASS** |
+| **FE-R05** | Malformed email | Native email-type constraint blocks submission | Assertions matched | **PASS** |
+| **FE-R06** | Password missing | Native required field blocks submission | Assertions matched | **PASS** |
+| **FE-R07** | Seven-character input / minimum declaration | Password input declares minlength=8 (browser blocking NOT tested) | Assertions matched | **PASS** |
+| **FE-R08** | Exactly eight-character password | Mocked registration+login completes | Assertions matched | **PASS** |
+| **FE-R09** | Normal registration | Donor role, correct API call order, token saved, dashboard route | Assertions matched | **PASS** |
+| **FE-R10** | Duplicate email 409 | Show error; do not request login or store token | Assertions matched | **PASS** |
+| **FE-R11** | Simulated API network failure | Show error; no token stored | Assertions matched | **PASS** |
+| **FE-R12** | Registration succeeds but auto-login fails | Show login-stage error; no token or dashboard | Assertions matched | **PASS** |
+| **FE-R13** | In-progress registration | Disable repeated submission until response | Assertions matched | **PASS** |
+| **FE-R14** | Retry after initial registration failure | Clear error and continue successful registration | Assertions matched | **PASS** |
+| **FE-R15** | Existing-user login link | Navigate to login without contacting API | Assertions matched | **PASS** |
+| **FE-D01** | Open dashboard with no token | Redirect to login, no API call | Assertions matched | **PASS** |
+| **FE-D02** | Dashboard with token | Request /users/me once with exact token | Assertions matched | **PASS** |
+| **FE-D03** | Pending profile request | Loading state, then profile after response | Assertions matched | **PASS** |
+| **FE-D04** | Successful profile response | Show current user's first name and email | Assertions matched | **PASS** |
+| **FE-D05** | Expired or rejected token | Clear token and redirect to login | Assertions matched | **PASS** |
+| **FE-D06** | Simulated network outage | Clear token and redirect to login | Assertions matched | **PASS** |
+| **FE-D07** | Logout | Clear saved token, remove dashboard, navigate to login | Assertions matched | **PASS** |
+| **FE-D08** | Prototype donation statistics | Explicitly labeled Sample data; button present (not functional test) | Assertions matched | **PASS** |
+| **FE-D09** | HTML-like text in user name | Render as text without creating injected elements | Assertions matched | **PASS** |
+| **FE-D10** | Subsequent user profile after remount | No stale account data from earlier mount | Assertions matched | **PASS** |
+| **FE-API01** | GET request with defaults | Correct URL, GET method and no body/headers | Assertions matched | **PASS** |
+| **FE-API02** | POST JSON request | Content-Type and serialized body correct | Assertions matched | **PASS** |
+| **FE-API03** | Authenticated GET request | Correct Bearer Authorization header | Assertions matched | **PASS** |
+| **FE-API04** | Authenticated POST request | Both JSON and bearer headers set | Assertions matched | **PASS** |
+| **FE-API05** | Successful JSON response | Return parsed payload unchanged | Assertions matched | **PASS** |
+| **FE-API06** | 401 with string detail | Expose expected error message and status | Assertions matched | **PASS** |
+| **FE-API07** | 422 with multiple validation messages | Join readable field-specific errors | Assertions matched | **PASS** |
+| **FE-API08** | Error without detail | Generic error includes HTTP status | Assertions matched | **PASS** |
+| **FE-API09** | Fetch failure | Show user-friendly connection error | Assertions matched | **PASS** |
+| **FE-API10** | Successful empty body | Return null without parse crash | Assertions matched | **PASS** |
+| **FE-API11** | Non-JSON HTTP failure | Fallback error and status preserved | Assertions matched | **PASS** |
+| **FE-API12** | Validation error without location | Show message without runtime exception | Assertions matched | **PASS** |
+
+**Important qualifications:** UI tests are jsdom component tests with mocked `api()` and token helpers; API utility tests execute `api.js` but mock `fetch`. **No real browser, running backend, cross-service integration, donation checkout or live user data was tested.** FE-R07 checks only the declared `minlength=8`; real-browser enforcement is pending.
+
+**Prior failed harness runs:** See [RUN-009](TEST_RUN_HISTORY.md) (52 pass / 1 failed FE-R07 using an unsupported jsdom native-`minlength` expectation) and interim incremental CI runs linked there. The corrected test limits its assertion to component markup; **the earlier test failure is preserved** and is not presented as evidence of a product defect. FE-001 remains open pending browser verification. No new frontend product defect was confirmed.
+
 ## Incident and Defect Reports
 
 ### BUG-AUTH-001 — Registration accepts whitespace-only first name
@@ -226,8 +279,9 @@ All 28 backend cases have a unique ID for reports. The first 21 legacy tests rec
 | Historical bugs and status changes | Active | [ISSUE_HISTORY.md](ISSUE_HISTORY.md), append-only defect lifecycle |
 | Branch-local known issues | Active | `Backend/tests/KNOWN_ISSUES.md`, `test/api-auth/tests/KNOWN_ISSUES.md`, etc. |
 | Archived copies of test code | Active | [archive/backend-api](archive/backend-api/) |
-| Frontend login tests | Implemented and verified: 16 PASS | `test/frontend-ui/src/tests/` and GitHub Actions run 46497779403 |
-| Other frontend tests | Not yet executed | Registration, dashboard, and browser end-to-end coverage planned |
+| Frontend login/token tests | Implemented and verified: 16 PASS | `test/frontend-ui/src/tests/` and GitHub Actions run 47167989984 |
+| Frontend registration/dashboard/API tests | Implemented and verified: 37 PASS | `test/frontend-ui/src/tests/` and GitHub Actions run 47167989984 |
+| Browser / frontend-backend integration tests | NOT RUN | Browser validation, live API, accessibility and donation flows still pending |
 
 ## Testing Tasks and Maintenance Procedure
 
@@ -264,5 +318,6 @@ All 28 backend cases have a unique ID for reports. The first 21 legacy tests rec
 | 1.0 | 2026-11-30 | Established BetterWill living test report; cataloged all 28 backend tests, verified RUN-003 through RUN-005, and documented three failed test cases and their evidence |
 | 1.1 | 2026-11-30 | Added 16 verified frontend login/token-storage test cases; kept frontend and backend CI outcomes separate and preserved setup incident history |
 | 1.2 | 2026-11-30 | Verified post-cleanup backend RUN-008 with same 25 PASS / 3 FAIL; documented relocation of tests from the Backend development branch |
+| 1.3 | 2026-12-03 | Added 37 verified registration/dashboard/API tests, updated frontend to 53/53 PASS, preserved FE-R07 jsdom test-harness failure in RUN-009, and identified remaining browser/integration gaps |
 
 **Maintenance rule:** This Markdown document is the editable **source of truth** on the `Tests` branch. Older outcomes remain preserved in `TEST_RUN_HISTORY.md` and `ISSUE_HISTORY.md`; do not replace historical failures with only the newest status.
