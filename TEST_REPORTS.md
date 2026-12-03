@@ -2,7 +2,7 @@
 
 **Application:** BetterWill  
 **Document:** Test Reports and Test Case Specifications  
-**Version:** 1.4 — living document  
+**Version:** 1.5 — living document  
 **Last reviewed:** 2026-12-03 (America/Chicago)  
 **Maintained on:** GitHub `Tests` branch  
 **Current test branches:** `test/api-auth` (backend) and `test/frontend-ui` (frontend)  
@@ -72,6 +72,17 @@ Backend CI evidence covers registration, authentication, JWT handling, security 
 - **Fixed / CLOSED:** record fix commit, developer/approver if known, date, successful retest and regression outcome before changing a finding to verified fixed.
 - **Suite status:** a single failing assertion makes the GitHub Actions test job fail; individual passing tests remain recorded as passed. Release approval criteria are **not yet defined**.
 
+## Source Code Coverage — Measured December 3, 2026
+
+**Full details and exact per-file gaps:** [CODE_COVERAGE_REPORT.md](CODE_COVERAGE_REPORT.md).
+
+| Source | Statement / line coverage | Branch coverage | Function coverage | Evidence |
+|---|---:|---:|---:|---|
+| Backend Python `app/` | **152/166 statements = 91.57%**; coverage.py combined metric 91.01% | **10/12 = 83.33%** | Not measured | [RUN-013](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47174030579) |
+| Frontend JS/JSX `src/` | **76/101 instrumented lines = 75.24%** | **42/48 = 87.50%** | **21/39 = 53.84%** | [RUN-014](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47174370528) |
+
+Backend functional results remain **25 PASS / 3 FAIL**; frontend component/API suite has **53 PASS / 0 FAIL** with a successful production Vite build. High statement coverage does not imply correct behavior. The biggest actual gaps are frontend reusable UI components (13.33% line coverage), `Wishlists.jsx` (0%), and backend `get_db`, `require_role`, duplicate-signup rollback and malformed-hash handling. SQL schema/migrations, actual browsers, CSS/assets and real frontend/backend transactions are outside these code-coverage metrics.
+
 ## Test Execution Summary
 
 | Run | When (CST) | Environment | Tests | Passed | Failed | Notes / evidence |
@@ -86,6 +97,8 @@ Backend CI evidence covers registration, authentication, JWT handling, security 
 | RUN-010 | 2026-12-03 11:55 | GitHub Actions Node 22 / Vitest / jsdom, corrected component-only FE-R07 | 53 | 53 | 0 | [Prior verified frontend run](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47167989984); 5 files, 3.80s |
 | RUN-011 | 2026-12-03 11:56 | GitHub Actions Node 22 / Vitest / jsdom after test-doc edits | 53 | 53 | 0 | [Prior verified frontend run](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47168200132); 5 files, 5.32s |
 | RUN-012 | 2026-12-03 12:02 | GitHub Actions Node 22 / Vitest / jsdom with synced App, Header and Wishlists | 53 | 53 | 0 | [Latest verified frontend run](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47169321287); 5 files; Vite production build also PASS |
+| RUN-013 | 2026-12-03 12:28 | GitHub Actions Python 3.13 / disposable MySQL 8.4, pytest-cov | 28 | 25 | 3 | [Backend coverage](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47174030579); 91.57% statements, 83.33% branches |
+| RUN-014 | 2026-12-03 12:29 | GitHub Actions Node 22 / Vitest V8; locked npm dependencies | 53 | 53 | 0 | [Frontend coverage](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47174370528); 75.24% lines, 87.50% branches; build PASS |
 
 The **backend** results below represent **RUN-008**, which reproduced RUN-005's same per-case outcomes. The frontend sections below include the original login milestone and **RUN-010** on 2026-12-03; backend and frontend counts are separate CI jobs, not one integrated run.
 
@@ -324,5 +337,6 @@ All 28 backend cases have a unique ID for reports. The first 21 legacy tests rec
 | 1.2 | 2026-11-30 | Verified post-cleanup backend RUN-008 with same 25 PASS / 3 FAIL; documented relocation of tests from the Backend development branch |
 | 1.3 | 2026-12-03 | Added 37 verified registration/dashboard/API tests, updated frontend to 53/53 PASS, preserved FE-R07 jsdom test-harness failure in RUN-009, and identified remaining browser/integration gaps |
 | 1.4 | 2026-12-03 | Verified RUN-012 after synchronizing the current frontend App/Header/Wishlists and adding a production Vite build CI smoke check; 53/53 frontend tests and build pass |
+| 1.5 | 2026-12-03 | Added verified RUN-013 and RUN-014 Python and frontend V8 statement/line/branch/function coverage metrics and linked comprehensive coverage gap analysis |
 
 **Maintenance rule:** This Markdown document is the editable **source of truth** on the `Tests` branch. Older outcomes remain preserved in `TEST_RUN_HISTORY.md` and `ISSUE_HISTORY.md`; do not replace historical failures with only the newest status.
