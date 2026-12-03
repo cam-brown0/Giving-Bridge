@@ -1,7 +1,7 @@
 # BetterWill — Active Issues
 
 **Branch:** `Tests`  
-**Last reviewed:** 2026-11-30 (America/Chicago)  
+**Last reviewed:** 2026-12-03 (America/Chicago)  
 **Purpose:** One concise, branch-organized list of **currently unresolved** testing findings. This is a living snapshot, not the permanent defect history.
 
 > **Important:** The items below are open *testing findings* recorded in repository documents. They are **not GitHub Issues tickets**; the repository's issue tracker currently has no open issues. Some items are confirmed test failures, while others are still source-review findings or investigations. Do not treat all entries as verified defects.
@@ -42,7 +42,7 @@ The `test/api-auth` branch contains the executable tests reproducing the backend
 |---|---|---|---|---|---|
 | **FE-001** | Login page references `/donation-box.png`, but that image is absent from the branch's `public/` files | **OPEN — source finding, browser verification pending** | Review of `src/pages/Login.jsx` and frontend asset list | 2026-11-28 | Run frontend, confirm failed image request, correct path/add asset, then retest |
 
-No frontend browser/automated test failure has been claimed for this issue. The new [frontend login component suite](https://github.com/cam-brown0/Giving-Bridge/tree/test/frontend-ui/src/tests) has **16 passing mocked/component tests** in [CI run 46497779403](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46497779403), but jsdom does not verify whether this image loads in a real browser. **FE-001 remains OPEN pending browser verification.**
+No frontend browser/automated test failure has been claimed for this issue. The expanded [frontend component/API suite](https://github.com/cam-brown0/Giving-Bridge/tree/test/frontend-ui/src/tests) has **53 passing tests** in [CI run 47167989984](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47167989984), but jsdom does not verify image loading. **FE-001 remains OPEN pending browser verification.** The FE-R07 jsdom password-minlength mismatch was a resolved test-harness issue, not a confirmed application defect, and is preserved in [ISSUE_HISTORY.md](ISSUE_HISTORY.md); do not add it to this open-product-issues dashboard.
 
 ## Database — 2 open findings
 
