@@ -1,4 +1,4 @@
-name: Frontend login unit tests
+name: Frontend component and API unit tests
 
 on:
   push:
@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   login-tests:
-    name: React login and token tests (Vitest)
+    name: React registration, dashboard, login, token and API tests (Vitest)
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
@@ -34,7 +34,8 @@ jobs:
         run: npm ci --no-audit --no-fund
 
       - name: Run all frontend tests and save execution log
-        # The test uses jsdom and mocks network responses; it does not
+        # UI tests run in jsdom; the API-client tests mock only fetch.
+        # Neither type of test needs a production backend; this job does not
         # require any unfinished backend or a production database.
         run: |
           mkdir -p test-results
@@ -45,7 +46,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: frontend-login-test-results
+          name: frontend-component-and-api-results
           path: test-results/frontend-vitest.log
           if-no-files-found: warn
           retention-days: 90
