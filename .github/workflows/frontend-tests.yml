@@ -29,21 +29,9 @@ jobs:
           node-version: '22'
 
       - name: Install dependencies from committed lockfile
-        # npm ci refuses mismatches between package.json and package-lock.json
-        # so every contributor and future CI run gets the same test versions.
-        run: |
-          # One-time lockfile update for pinned @vitest/coverage-v8.
-          # This installs only inside the GitHub Actions checkout.
-          npm install --no-audit --no-fund
-          node <<'NODE'
-          const fs = require('node:fs');
-          const data = fs.readFileSync('package-lock.json', 'utf8');
-          console.log('LOCK_EXPORT_START');
-          for (let i = 0; i < data.length; i += 1800) {
-            console.log('LOCK_PART:' + i + ':' + JSON.stringify(data.slice(i, i + 1800)));
-          }
-          console.log('LOCK_EXPORT_END');
-          NODE
+        # Coverage provider is pinned and committed in package-lock.json.
+        # Reproducible installation: no temporary lockfile generation.
+        run: npm ci --no-audit --no-fund
 
       - name: Run all frontend tests and save execution log
         # UI tests run in jsdom; the API-client tests mock only fetch.
