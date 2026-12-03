@@ -15,5 +15,15 @@ export default defineConfig({
     // Keep each test file's fake API / token mocks independent.
     clearMocks: true,
     restoreMocks: true,
+    coverage: {
+      // Report across ALL maintained React/JS source modules, including
+      // unimported pages. Exclude tests themselves to avoid inflated numbers.
+      provider: 'v8',
+      all: true,
+      include: ['src/**/*.{js,jsx}'],
+      exclude: ['src/tests/**', '**/*.test.{js,jsx}', '**/*.spec.{js,jsx}'],
+      reporter: ['text', 'json', 'json-summary', 'lcov'],
+      reportsDirectory: './test-results/coverage',
+    },
   },
 })
