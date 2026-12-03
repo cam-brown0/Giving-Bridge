@@ -59,7 +59,14 @@ jobs:
         # Pytest returns nonzero when any test fails, which marks CI as failed.
         run: |
           mkdir -p test-results
-          python -m pytest -v -ra --junitxml=test-results/backend-api-results.xml tests/
+          # Measure ALL app modules, including code that no test imports.
+          # Collect both statement/line and branch coverage; keep reports
+          # even when existing functional assertions fail.
+          python -m pytest -v -ra --cov=app --cov-branch \
+            --cov-report=term-missing \
+            --cov-report=json:test-results/backend-coverage.json \
+            --cov-report=xml:test-results/backend-coverage.xml \
+            --junitxml=test-results/backend-api-results.xml tests/
 
       - name: Preserve test results even when pytest fails
         # Keep an artifact for every run so past failures remain inspectable
@@ -68,6 +75,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: backend-api-pytest-results
-          path: test-results/backend-api-results.xml
+          path: |
+            test-results/backend-api-results.xml
+            test-results/backend-coverage.json
+            test-results/backend-coverage.xml
           if-no-files-found: warn
           retention-days: 90
