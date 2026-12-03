@@ -2,7 +2,7 @@
 
 **Application:** BetterWill  
 **Document:** Test Reports and Test Case Specifications  
-**Version:** 1.3 — living document  
+**Version:** 1.4 — living document  
 **Last reviewed:** 2026-12-03 (America/Chicago)  
 **Maintained on:** GitHub `Tests` branch  
 **Current test branches:** `test/api-auth` (backend) and `test/frontend-ui` (frontend)  
@@ -84,7 +84,8 @@ Backend CI evidence covers registration, authentication, JWT handling, security 
 | RUN-008 | 2026-11-30 13:56 | GitHub Actions + disposable MySQL 8.4, after cache cleanup | 28 | 25 | 3 | [Latest verified backend run](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46500625916); 1 warning; 9.47 s |
 | RUN-009 | 2026-12-03 11:54 | GitHub Actions Node 22 / Vitest / jsdom; initial complete frontend suite | 53 | 52 | 1 | [Run 47167732997](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47167732997); FE-R07 jsdom minlength mismatch, not confirmed product bug |
 | RUN-010 | 2026-12-03 11:55 | GitHub Actions Node 22 / Vitest / jsdom, corrected component-only FE-R07 | 53 | 53 | 0 | [Prior verified frontend run](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47167989984); 5 files, 3.80s |
-| RUN-011 | 2026-12-03 11:56 | GitHub Actions Node 22 / Vitest / jsdom after test-doc edits | 53 | 53 | 0 | [Latest verified frontend run](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47168200132); 5 files, 5.32s |
+| RUN-011 | 2026-12-03 11:56 | GitHub Actions Node 22 / Vitest / jsdom after test-doc edits | 53 | 53 | 0 | [Prior verified frontend run](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47168200132); 5 files, 5.32s |
+| RUN-012 | 2026-12-03 12:02 | GitHub Actions Node 22 / Vitest / jsdom with synced App, Header and Wishlists | 53 | 53 | 0 | [Latest verified frontend run](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47169321287); 5 files; Vite production build also PASS |
 
 The **backend** results below represent **RUN-008**, which reproduced RUN-005's same per-case outcomes. The frontend sections below include the original login milestone and **RUN-010** on 2026-12-03; backend and frontend counts are separate CI jobs, not one integrated run.
 
@@ -226,6 +227,8 @@ All 28 backend cases have a unique ID for reports. The first 21 legacy tests rec
 | **FE-API11** | Non-JSON HTTP failure | Fallback error and status preserved | Assertions matched | **PASS** |
 | **FE-API12** | Validation error without location | Show message without runtime exception | Assertions matched | **PASS** |
 
+**Latest verification update:** [RUN-012 / 47169321287](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47169321287) again passed all 53 tests **and** built the current frontend successfully after synchronizing `App.jsx`, `Header.jsx`, and `Wishlists.jsx` from `Frontend` into `test/frontend-ui`. This confirms route/import bundling, **not** real-browser wishlist functionality.
+
 **Important qualifications:** UI tests are jsdom component tests with mocked `api()` and token helpers; API utility tests execute `api.js` but mock `fetch`. **No real browser, running backend, cross-service integration, donation checkout or live user data was tested.** FE-R07 checks only the declared `minlength=8`; real-browser enforcement is pending.
 
 **Prior failed harness runs:** See [RUN-009](TEST_RUN_HISTORY.md) (52 pass / 1 failed FE-R07 using an unsupported jsdom native-`minlength` expectation) and interim incremental CI runs linked there. The corrected test limits its assertion to component markup; **the earlier test failure is preserved** and is not presented as evidence of a product defect. FE-001 remains open pending browser verification. No new frontend product defect was confirmed.
@@ -320,5 +323,6 @@ All 28 backend cases have a unique ID for reports. The first 21 legacy tests rec
 | 1.1 | 2026-11-30 | Added 16 verified frontend login/token-storage test cases; kept frontend and backend CI outcomes separate and preserved setup incident history |
 | 1.2 | 2026-11-30 | Verified post-cleanup backend RUN-008 with same 25 PASS / 3 FAIL; documented relocation of tests from the Backend development branch |
 | 1.3 | 2026-12-03 | Added 37 verified registration/dashboard/API tests, updated frontend to 53/53 PASS, preserved FE-R07 jsdom test-harness failure in RUN-009, and identified remaining browser/integration gaps |
+| 1.4 | 2026-12-03 | Verified RUN-012 after synchronizing the current frontend App/Header/Wishlists and adding a production Vite build CI smoke check; 53/53 frontend tests and build pass |
 
 **Maintenance rule:** This Markdown document is the editable **source of truth** on the `Tests` branch. Older outcomes remain preserved in `TEST_RUN_HISTORY.md` and `ISSUE_HISTORY.md`; do not replace historical failures with only the newest status.
