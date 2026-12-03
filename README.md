@@ -10,7 +10,7 @@ This is the **`Tests` branch** for **BetterWill** (technical GitHub repository: 
 | Document / folder | Purpose |
 |---|---|
 | **[BRANCH_TESTING_STRUCTURE.md](BRANCH_TESTING_STRUCTURE.md)** | **Which branches hold test code vs only known issues, exact cleanup commits, and preservation rules** |
-| **[TEST_PLAN.md](TEST_PLAN.md)** | **BetterWill Testing Document and Specification: Test Plan (v0.3), editable project plan** |
+| **[TEST_PLAN.md](TEST_PLAN.md)** | **BetterWill Testing Document and Specification: Test Plan (v0.4), editable project plan** |
 | **[TEST_REPORTS.md](TEST_REPORTS.md)** | **Living master report: all test case specifications, latest results, failures, and actions** |
 | **[ACTIVE_ISSUES.md](ACTIVE_ISSUES.md)** | **Current unresolved issues only, organized by affected branch; remove issues here when verified fixed** |
 | [ISSUE_HISTORY.md](ISSUE_HISTORY.md) | Permanent issue/bug register: first date, discovery method, status, evidence, and later fixes/retests |
@@ -20,8 +20,8 @@ This is the **`Tests` branch** for **BetterWill** (technical GitHub repository: 
 | [archive/backend-original/](archive/backend-original/) | Preserved original Backend `conftest.py` and a map of relocated test sources |
 | [archive/known-issues/](archive/known-issues/) | Snapshots of Backend and main development-branch known-issue files |
 | [archive/backend-api/](archive/backend-api/) | Copy of 10 original, 11 expanded, and 7 security/database pytest cases, fixtures, pytest configuration, CI workflow, and local open issues |
-| [archive/frontend/src/tests/](archive/frontend/src/tests/) | Verified copies of 12 login UI and 4 token-storage frontend tests |
-| [archive/frontend/tests/FRONTEND_TEST_GUIDE.md](archive/frontend/tests/FRONTEND_TEST_GUIDE.md) | Frontend login test IDs and how to run tests |
+| [archive/frontend/src/tests/](archive/frontend/src/tests/) | Exact snapshots of 53 frontend tests: login, registration, dashboard, tokens, API client |
+| [archive/frontend/tests/FRONTEND_TEST_GUIDE.md](archive/frontend/tests/FRONTEND_TEST_GUIDE.md) | All 53 frontend test IDs, expectations, run instructions, and limitations |
 | [archive/frontend/KNOWN_ISSUES.md](archive/frontend/KNOWN_ISSUES.md) | Snapshot of current frontend source-review findings |
 | [archive/database/KNOWN_ISSUES.md](archive/database/KNOWN_ISSUES.md) | Snapshot of current database DDL issues |
 
@@ -30,7 +30,7 @@ This is the **`Tests` branch** for **BetterWill** (technical GitHub repository: 
 - [Backend](https://github.com/cam-brown0/Giving-Bridge/tree/Backend/tests): **only `tests/KNOWN_ISSUES.md`** remains as testing-related material. Executable tests and pytest configuration were moved/preserved on `test/api-auth`; tracked `.pyc` caches were removed.
 - [test/api-auth](https://github.com/cam-brown0/Giving-Bridge/tree/test/api-auth/tests): executable expanded pytest suite and GitHub Actions configuration.
 - [Frontend](https://github.com/cam-brown0/Giving-Bridge/tree/Frontend/tests): live developer branch (unchanged by tests), including source-review issues.
-- [test/frontend-ui](https://github.com/cam-brown0/Giving-Bridge/tree/test/frontend-ui): independent frontend login testing branch with Vitest/React Testing Library, 16 passing tests and GitHub Actions.
+- [test/frontend-ui](https://github.com/cam-brown0/Giving-Bridge/tree/test/frontend-ui): independent frontend component/API testing branch with Vitest/React Testing Library, 53 passing tests and GitHub Actions.
 - [Database](https://github.com/cam-brown0/Giving-Bridge/tree/Database): SQL and branch-specific `KNOWN_ISSUES.md`.
 
 - [main](https://github.com/cam-brown0/Giving-Bridge/blob/main/KNOWN_ISSUES.md): **`KNOWN_ISSUES.md` only**, recording open main-specific source findings, with no test code.
@@ -43,6 +43,8 @@ The `Docs` and `scripts` branches currently have no test suites or identified te
 - [Backend test-branch cleanup](https://github.com/cam-brown0/Giving-Bridge/commit/bb18f25d073595a8362b483d4a3fd3a086ab0a82): removed the 18 inherited cache files from `test/api-auth` but **kept all 28 executable backend tests and the workflow**.
 - Original `conftest.py` remains preserved in [archive/backend-original/tests/conftest.py](archive/backend-original/tests/conftest.py); matching copies of original `test_auth.py` and `pytest.ini` remain in the active test branch and archive. Full file map: [BRANCH_TESTING_STRUCTURE.md](BRANCH_TESTING_STRUCTURE.md).
 
+**FE-R07 jsdom testing boundary:** Early runs expected native HTML `minlength` to be enforced by jsdom and failed; the unit case now only verifies the attribute declaration. All failing runs and the correction are preserved in [TEST_RUN_HISTORY.md](TEST_RUN_HISTORY.md) and [ISSUE_HISTORY.md](ISSUE_HISTORY.md). A real browser check is still required; no application defect has been established.
+
 ## Rules for maintaining history
 
 1. Each new bug gets a stable ID, first-discovered date, discovery method, expected vs actual, affected branch, status, and reproduction/evidence link.
@@ -54,7 +56,7 @@ The `Docs` and `scripts` branches currently have no test suites or identified te
 
 ## Current baseline
 
-- **Verified frontend login suite:** 16 tests (FE-L01–FE-L12 and FE-A01–FE-A04) **all passed** with Node.js 22, Vitest 5.1.2 and committed npm lockfile in [run 46497779403](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46497779403). Login component/API mocks only; other frontend components still pending.
+- **Latest frontend suite:** 53 tests (FE-L01–L12, FE-A01–A04, FE-R01–R15, FE-D01–D10, FE-API01–API12), **53 PASS / 0 FAIL** in [RUN-010 / GitHub Actions 47167989984](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47167989984) on 2026-12-03. This remains unit/component/API-helper testing with mocked boundaries; real-browser, end-to-end and cross-service integration remain pending.
 
 - Original backend suite: 10 tests.
 - Expanded backend suite: +11 earlier tests and +7 new security/database tests, **28 tests in total**.
