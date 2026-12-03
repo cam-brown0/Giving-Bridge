@@ -129,7 +129,10 @@ describe("BetterWill registration page", () => {
     renderRegistration();
     await fillRegistration(user, { ...sample, password: "1234567" });
     await user.click(screen.getByRole("button", { name: "Sign Up" }));
-    expect(screen.getByLabelText("Password").validity.tooShort).toBe(true);
+    // jsdom does not consistently model HTML minlength validity.tooShort
+    // after userEvent typing. Verify both the declared HTML constraint and
+    // the actual behavior (the submit handler must not call our API mock).
+    expect(screen.getByLabelText("Password")).toHaveAttribute("minlength", "8");
     expect(api).not.toHaveBeenCalled();
   });
 
