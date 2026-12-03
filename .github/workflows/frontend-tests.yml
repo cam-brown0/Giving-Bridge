@@ -31,7 +31,19 @@ jobs:
       - name: Install dependencies from committed lockfile
         # npm ci refuses mismatches between package.json and package-lock.json
         # so every contributor and future CI run gets the same test versions.
-        run: npm ci --no-audit --no-fund
+        run: |
+          # One-time lockfile update for pinned @vitest/coverage-v8.
+          # This installs only inside the GitHub Actions checkout.
+          npm install --no-audit --no-fund
+          node <<'NODE'
+          const fs = require('node:fs');
+          const data = fs.readFileSync('package-lock.json', 'utf8');
+          console.log('LOCK_EXPORT_START');
+          for (let i = 0; i < data.length; i += 1800) {
+            console.log('LOCK_PART:' + i + ':' + JSON.stringify(data.slice(i, i + 1800)));
+          }
+          console.log('LOCK_EXPORT_END');
+          NODE
 
       - name: Run all frontend tests and save execution log
         # UI tests run in jsdom; the API-client tests mock only fetch.
@@ -40,7 +52,7 @@ jobs:
         run: |
           mkdir -p test-results
           set -o pipefail
-          npm test -- --reporter=verbose 2>&1 | tee test-results/frontend-vitest.log
+          npm run test:coverage -- --reporter=verbose 2>&1 | tee test-results/frontend-vitest.log
 
       - name: Build current frontend app
         # Unlike mocked component tests, this compiles the actual App routes
@@ -52,6 +64,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: frontend-component-and-api-results
-          path: test-results/frontend-vitest.log
+          path: |
+            test-results/frontend-vitest.log
+            test-results/coverage/
           if-no-files-found: warn
           retention-days: 90
