@@ -14,6 +14,8 @@ Use test-run IDs to link results back to `ISSUE_HISTORY.md`.
 | RUN-006 | 2026-11-30 13:39 CST | Frontend login and token storage: 12 component + 4 utility tests | GitHub Actions Node.js 22 / Vitest 5.1.2 / React Testing Library / jsdom (bootstrap install) | **16 passed, 0 failed, 2 test files** | **Verified in GitHub Actions; bootstrap installation** | [Run 46497569599](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46497569599); commit `d0d686cf50806aaeee0d31f679d6b5664364b7fe` |
 | RUN-007 | 2026-11-30 13:40 CST | Frontend login and token-storage regression against committed dependency lockfile | GitHub Actions Node.js 22 / Vitest 5.1.2 / jsdom; **npm ci** | **16 passed, 0 failed, 2 test files** | **Verified CI success using reproducible npm lockfile** | [Run 46497779403](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46497779403); commit `5a7d524892ab2fc5aa9308c4a3fa33a43de4640a` |
 | RUN-008 | 2026-11-30 13:56 CST | **Post-cleanup** backend API regression (28 tests; inherited Python caches removed) | GitHub Actions Python 3.13 + disposable MySQL 8.4 | **25 passed, 3 failed, 1 warning; 9.47s** | **Verified from GitHub Actions job log** | [Run 46500625916](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46500625916); commit `bb18f25d073595a8362b483d4a3fd3a086ab0a82` |
+| RUN-009 | 2026-12-03 11:54 CST | Expanded 53-case frontend component/API suite, initial real execution | GitHub Actions Node.js 22 / Vitest 5.1.2 / jsdom / npm ci | **52 passed, 1 failed (FE-R07), 5 test files** | **Verified from GitHub Actions log; failure was jsdom's incomplete native minlength simulation** | [Run 47167732997](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47167732997); commit `6d2ca7a6aace356e9df2aedc8a5d38df4a6cc7fb` |
+| RUN-010 | 2026-12-03 11:55 CST | 53-case frontend component/API regression after correcting FE-R07's test scope | GitHub Actions Node.js 22 / Vitest 5.1.2 / jsdom / npm ci | **53 passed, 0 failed, 5 test files; 3.80s** | **Verified from GitHub Actions job log** | [Run 47167989984](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47167989984); commit `0815e6a7393cf2b230d33e57f40082b4d42fc44b` |
 
 ## Details of RUN-002
 
@@ -107,3 +109,23 @@ The following workflow attempts are retained because the testing history must in
 - **Change verified:** Removed tracked `__pycache__` files and added ignore rules to the test branch. The development `Backend` branch separately now retains only `tests/KNOWN_ISSUES.md`; exact cleanup commits are in [BRANCH_TESTING_STRUCTURE.md](BRANCH_TESTING_STRUCTURE.md).
 - **Result:** **28 collected, 25 passed, 3 failed, 1 warning in 9.47 seconds**. The three failures are unchanged: BUG-AUTH-001 (whitespace-only first name: HTTP 201 vs 422), BUG-AUTH-002 (whitespace-only last name: HTTP 201 vs 422), SEC-AUTH-002 (JWT missing `exp`: HTTP 200 vs proposed 401).
 - **Interpretation:** No new failures introduced by the cleanup. The test job remains red due to the three previously recorded, unresolved assertions. Do not count test runner status as a new issue.
+
+## RUN-009 — First full expanded frontend milestone (FE-R07 test-harness mismatch)
+
+- **Date:** 2026-12-03 ~11:54 CST; **branch:** `test/frontend-ui`.
+- **Evidence:** [GitHub Actions run 47167732997](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47167732997), source commit `6d2ca7a6aace356e9df2aedc8a5d38df4a6cc7fb`.
+- **Executed:** 53 tests in 5 files; **52 passed, 1 failed**. All login, token-storage, dashboard, and API-client tests passed. Registration FE-R07 failed.
+- **Expected vs actual within jsdom:** The initial FE-R07 test expected HTML input with `minLength=8` to block a seven-character password on submit. The HTML attribute existed, but jsdom did not set `validity.tooShort` and dispatched the mocked registration API requests. This is a mismatch between a native-browser expectation and jsdom's simulated constraint validation, **not a confirmed browser/application defect**.
+- **Earlier incremental CI attempts, preserved:** [Run 47167576310](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47167576310), **30 pass / 1 fail** out of 31 (registration added); [run 47167649569](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47167649569), **40 pass / 1 fail** out of 41 (dashboard added); [run 47167712664](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47167712664), **52 pass / 1 fail** out of 53 (API added). All had the same FE-R07 test-harness assertion failure, not independent product bugs.
+- **Follow-up experiment:** [Run 47167864752](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47167864752), 52 pass / 1 fail: verified the `minlength=8` attribute, but jsdom nevertheless invoked the API, confirming native length blocking cannot be proven in this simulated environment.
+- **Disposition:** The component test was scoped to verifying the declared boundary, and a real-browser 7-character submission test was deferred. No application source was modified.
+
+## RUN-010 — Verified complete frontend component/API suite
+
+- **Date:** 2026-12-03 ~11:55 CST; **branch:** `test/frontend-ui`; **commit:** `0815e6a7393cf2b230d33e57f40082b4d42fc44b`.
+- **Evidence:** [GitHub Actions run 47167989984](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47167989984), [Vitest job](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47167989984/job/144473259654).
+- **Environment:** Node.js 22; `npm ci`; Vitest 5.1.2, React Testing Library and jsdom; UI API calls are mocked, API helper tests mock only `fetch`.
+- **Result:** **53 PASS / 0 FAIL**, 5 test files, approximately 3.80 seconds.
+- **Per area:** 12 login component tests (FE-L01–L12); 4 token-storage utility tests (FE-A01–A04); 15 registration tests (FE-R01–R15); 10 dashboard tests (FE-D01–D10); 12 API-client tests (FE-API01–API12).
+- **Code scope:** No edits to the `Frontend` application components. No backend/database service or real browser was exercised.
+- **Open coverage:** Real-browser form validation/asset checks, accessibility, responsive layout, live frontend/backend integration and unfinished wishlist/donation workflows. These gaps are not test failures.
