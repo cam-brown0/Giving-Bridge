@@ -1,6 +1,6 @@
 # BetterWill — Testing Document and Specification: Test Plan
 
-> Working testing-only plan, Version 0.4 (December 3, 2026). This GitHub-editable text version was adapted from the BetterWill Word draft, Version 0.2; tables are rendered as Markdown. The original Word document remains available in the conversation.
+> Working testing-only plan, Version 0.5 (December 3, 2026). This GitHub-editable text version was adapted from the BetterWill Word draft, Version 0.2; tables are rendered as Markdown. The original Word document remains available in the conversation.
 
 **Project:** BetterWill — Charity Wishlist Application
 **Test scope:** automated backend tests, planned frontend/integration testing, regression testing, defect reporting, and test evidence.
@@ -213,3 +213,12 @@ Frontend login testing was implemented on the separate `test/frontend-ui` branch
 - The three historical backend regressions are still unresolved; latest verified backend suite has 25 PASS / 3 FAIL out of 28 tests. No backend fixes were made during this milestone.
 - **Scope limitation:** jsdom does not fully reproduce native browser length constraint behavior; FE-R07 now checks `minlength=8` exists, but actual 7-character input blocking remains an unexecuted browser test. See permanent issue/run history for test-harness failures and resolution.
 - Next priorities are real-browser validation, explicit frontend/backend integration, database schema execution on disposable MySQL, and functionality tests as wishlist/donation features are completed. Unimplemented behavior must remain NOT RUN rather than FAIL.
+
+
+## Revision note — Version 0.5 (2026-12-03)
+
+**Code coverage now measured directly in CI:** `test/api-auth` runs `pytest-cov` on all `app/` Python code and records **152/166 executed statements (91.57%)** and **10/12 branches (83.33%)**. The existing backend suite remains **25 PASS / 3 FAIL**. `test/frontend-ui` runs Vitest V8 coverage on all application JS/JSX files, recording **76/101 instrumented lines (75.24%)**, **42/48 branches (87.50%)**, and **21/39 functions (53.84%)**, with all **53 tests passing** and the Vite production build succeeding.
+
+**New coverage-based priorities:** (1) test current wishlist filters and cards (0%); (2) add home, header, App routes and reusable UI component smoke/behavior tests (components only 13.33% lines); (3) exercise backend `require_role`, original `get_db` lifecycle, `IntegrityError` rollback and malformed password-hash handling; (4) run disposable MySQL DDL/migration validation; (5) real browser and frontend↔backend integration; (6) donation scenarios after implementation.
+
+**Interpretation:** High coverage is not evidence of complete software correctness. The coverage scope currently excludes raw SQL, Alembic migrations, CSS/assets, browser rendering, real network integration and unfinished features. The full per-file evidence and planned missing tests are in [CODE_COVERAGE_REPORT.md](CODE_COVERAGE_REPORT.md), with [RUN-013 and RUN-014](TEST_RUN_HISTORY.md) as immutable run records.
