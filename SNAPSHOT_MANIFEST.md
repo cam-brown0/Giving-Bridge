@@ -29,12 +29,12 @@ The first 16 frontend test cases were verified on 2026-11-30. The suite was expa
 | `archive/frontend/src/tests/Login.test.jsx` | `test/frontend-ui/src/tests/Login.test.jsx` | `3ddd73716e4d3b6ea7fc5a2878220d59acce373d` |
 | `archive/frontend/src/tests/auth.test.js` | `test/frontend-ui/src/tests/auth.test.js` | `658989315a95f4482f5b48227beedc6942ca6c73` |
 | `archive/frontend/src/tests/setup.js` | `test/frontend-ui/src/tests/setup.js` | `e9915f557bc6c491c86e5e00ac91f0a0367b0060` |
-| `archive/frontend/tests/FRONTEND_TEST_GUIDE.md` | `test/frontend-ui/tests/FRONTEND_TEST_GUIDE.md` | `445cb3a8e11e95c9e748e57f1fa4248c3cc18730` |
+| `archive/frontend/tests/FRONTEND_TEST_GUIDE.md` | `test/frontend-ui/tests/FRONTEND_TEST_GUIDE.md` | `2e02d2d60fdd87403418a544f03392569810b251` |
 | `archive/frontend/tests/KNOWN_ISSUES.md` | `test/frontend-ui/tests/KNOWN_ISSUES.md` | `70c21ec2fef4163be40da6d55e5796d96e2f5622` |
 | `archive/frontend/vite.config.js` | `test/frontend-ui/vite.config.js` | `93fed6caa653d41a7cfc825a52f30968963f0c87` |
 | `archive/frontend/package.json` | `test/frontend-ui/package.json` | `1ea7ed4b3e1feabe7954510fdbcfdb6dff383356` |
 | `archive/frontend/package-lock.json` | `test/frontend-ui/package-lock.json` | `5f6cc2717ddcad7a903f18d9b189413c83a303c2` |
-| `archive/frontend/workflows/frontend-tests.yml` | `test/frontend-ui/.github/workflows/frontend-tests.yml` | `5db8b009f6171fe41ab5ffa1e2dc408df6a7a8e0` |
+| `archive/frontend/workflows/frontend-tests.yml` | `test/frontend-ui/.github/workflows/frontend-tests.yml` | `749baa66234ff32288654e4f8c01f4a7f07796b0` |
 | `archive/frontend/src/tests/Register.test.jsx` | `test/frontend-ui/src/tests/Register.test.jsx` | `d39365f7d37fbaf3bf0c7f7133acaf1edd114b21` |
 | `archive/frontend/src/tests/Dashboard.test.jsx` | `test/frontend-ui/src/tests/Dashboard.test.jsx` | `38096dd8a312790b9fc72ccf2e4c82b67e7f8cce` |
 | `archive/frontend/src/tests/api.test.js` | `test/frontend-ui/src/tests/api.test.js` | `ebdd6c55732f5eabfb05608d3eefa1ecb4251c84` |
@@ -52,6 +52,18 @@ These preserve source content **before removal from development branches** and t
 **Already preserved as matching copies in the main archive:** original `Backend/tests/test_auth.py` (`67d51263a9e544cec9bc1756566c60a45ac996e5`) and original `Backend/pytest.ini` (`7ad9b239bbe8ef698d801b957d1c9243286b996e`). The current active enhanced `conftest.py` and all 28 backend cases remain on `test/api-auth`.
 
 **Cleanup history:** [BRANCH_TESTING_STRUCTURE.md](BRANCH_TESTING_STRUCTURE.md) includes the precise commits and file movements. Python `.pyc` cache files were intentionally discarded; they are not source code and are recreated automatically.
+
+## 2026-12-03 — Frontend development-source synchronization
+
+To keep the working test branch current during development, the following **application source files** were copied from `Frontend` to `test/frontend-ui`, where they can be exercised without changing their originals:
+
+| File synchronized from `Frontend` | Git blob SHA |
+|---|---|
+| `src/App.jsx` | `9cc71b88dba78003e0f474eba6c564011a11c66e` |
+| `src/components/Header.jsx` | `ab363f6f26fed2e71f039c280f3670e91451e339` |
+| `src/pages/Wishlists.jsx` | `b5986f77feea0c53e73be4f514a99a2cb71508d8` |
+
+These application files are **not extra archived QA source files** on `Tests`; they live on the runnable test branch. The [source-sync and production build verification](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47169321287) confirmed all **53 frontend tests passed** and `npm run build` succeeded. The new wishlist functionality itself is **not** functionally tested yet.
 
 ## Future snapshots
 
