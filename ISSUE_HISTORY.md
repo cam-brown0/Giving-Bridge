@@ -169,3 +169,21 @@ See [TEST_RUN_HISTORY.md](TEST_RUN_HISTORY.md) for historical totals and whether
 - **Existing issues still OPEN:** BUG-AUTH-001 and BUG-AUTH-002 still return HTTP 201 vs expected 422. SEC-AUTH-002 still returns 200 for a non-expiring JWT vs the proposed expected 401; acceptance of that security rule awaits team decision.
 - **Main branch issue documentation:** Created `main/KNOWN_ISSUES.md` to document MAIN-001 and MAIN-002 on their affected source branch; no tests were added to main.
 - **Organization policy:** [BRANCH_TESTING_STRUCTURE.md](BRANCH_TESTING_STRUCTURE.md) records the branch layout and preservation process.
+
+## 2026-12-03 — Frontend registration, dashboard, and API-client testing milestone
+
+- **New test coverage:** `test/frontend-ui` gained 15 registration cases (FE-R01–FE-R15), 10 dashboard/token-access cases (FE-D01–FE-D10), and 12 API-client/fetch cases (FE-API01–FE-API12). All include detailed inline test descriptions. No production frontend components were edited.
+- **Verified passing milestone:** [RUN-010 / GitHub Actions 47167989984](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47167989984), 2026-12-03 ~11:55 CST: **53 PASS / 0 FAIL**, including 37 new cases and all 16 earlier login/token cases.
+- **Unresolved product defects:** No new product defect confirmed by these unit/component tests. The previously open frontend FE-001 (missing login illustration) remains open until an actual browser confirms it. FE-002 and FE-003 remain unfinished donation functionality/sample counts, **not failed tests**.
+- **New untested requirement:** Native-browser enforcement of registration's eight-character password minimum remains unverified even though the HTML attribute is present. Future Playwright/real-browser case required; this is not an open bug without real-browser evidence.
+- **Partial-success scenario tested:** FE-R12 verifies registration succeeds but the automatic follow-up login fails; the current page displays an error and stores no token. Whether a dedicated recovery workflow is required remains a team product decision, **not a confirmed bug**.
+
+### TEST-INFRA-FE-003 — jsdom native minlength simulation mismatch (RESOLVED IN UNIT TEST)
+
+- **First discovery:** 2026-12-03 ~11:53 CST, [incremental run 47167576310](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47167576310): FE-R07 expected a seven-character password to be blocked by native HTML `minLength={8}`. In jsdom, the input reported `validity.tooShort=false`, contrary to actual-browser semantics assumed by the test. 30 tests passed and FE-R07 failed.
+- **Subsequent reproduction:** [run 47167649569](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47167649569) (40 PASS / 1 FAIL), [run 47167712664](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47167712664) (52 PASS / 1 FAIL), and [RUN-009 / 47167732997](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47167732997) (52 PASS / 1 FAIL). Same FE-R07 mismatch across expanding suites.
+- **Follow-up experiment:** [run 47167864752](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47167864752), 52 PASS / 1 FAIL; although `minlength=8` existed, jsdom dispatched the form submission and the API mock was called twice. This established the simulated environment cannot be used as evidence that the real browser accepts short passwords.
+- **Fix/decision:** 2026-12-03 test-only commit [0815e6a7](https://github.com/cam-brown0/Giving-Bridge/commit/0815e6a7393cf2b230d33e57f40082b4d42fc44b): narrowed FE-R07 to assert `minlength=8` is declared and seven-character input is represented, **without pretending a native browser was exercised**. No application code was changed.
+- **Retest:** [RUN-010 / 47167989984](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47167989984), **53 PASS / 0 FAIL**. **Status: CLOSED — harness/assumption defect only**; real-browser short-password submission remains NOT TESTED.
+- **Classification:** These CI failures were genuine test assertion failures but do not establish a BetterWill application defect. They are archived permanently here and in [TEST_RUN_HISTORY.md](TEST_RUN_HISTORY.md), not in the active product-issue dashboard.
+
