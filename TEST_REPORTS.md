@@ -83,7 +83,8 @@ Backend CI evidence covers registration, authentication, JWT handling, security 
 | RUN-005 | 2026-11-28 18:05 | GitHub Actions + disposable MySQL 8.4 | 28 | 25 | 3 | [Prior verified run](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46204672156); 1 warning; 8.69 s |
 | RUN-008 | 2026-11-30 13:56 | GitHub Actions + disposable MySQL 8.4, after cache cleanup | 28 | 25 | 3 | [Latest verified backend run](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46500625916); 1 warning; 9.47 s |
 | RUN-009 | 2026-12-03 11:54 | GitHub Actions Node 22 / Vitest / jsdom; initial complete frontend suite | 53 | 52 | 1 | [Run 47167732997](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47167732997); FE-R07 jsdom minlength mismatch, not confirmed product bug |
-| RUN-010 | 2026-12-03 11:55 | GitHub Actions Node 22 / Vitest / jsdom, corrected component-only FE-R07 | 53 | 53 | 0 | [Latest verified frontend run](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47167989984); 5 files, 3.80s |
+| RUN-010 | 2026-12-03 11:55 | GitHub Actions Node 22 / Vitest / jsdom, corrected component-only FE-R07 | 53 | 53 | 0 | [Prior verified frontend run](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47167989984); 5 files, 3.80s |
+| RUN-011 | 2026-12-03 11:56 | GitHub Actions Node 22 / Vitest / jsdom after test-doc edits | 53 | 53 | 0 | [Latest verified frontend run](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47168200132); 5 files, 5.32s |
 
 The **backend** results below represent **RUN-008**, which reproduced RUN-005's same per-case outcomes. The frontend sections below include the original login milestone and **RUN-010** on 2026-12-03; backend and frontend counts are separate CI jobs, not one integrated run.
 
@@ -181,7 +182,7 @@ All 28 backend cases have a unique ID for reports. The first 21 legacy tests rec
 ## Frontend Registration, Dashboard and API Client — 37 Added Cases
 
 **Added:** 2026-12-03; **affected implementation branch:** `Frontend`; **test branch:** `test/frontend-ui`.  
-**Verified execution:** [RUN-010, GitHub Actions 47167989984](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47167989984), commit `0815e6a7393cf2b230d33e57f40082b4d42fc44b`. **37 new PASS / 0 FAIL**, combined with the existing 16 PASS for **53 frontend tests, 5 files, 0 failures**.
+**Verified execution:** [RUN-010, GitHub Actions 47167989984](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47167989984), commit `0815e6a7393cf2b230d33e57f40082b4d42fc44b`; **latest independent rerun** [RUN-011 / 47168200132](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47168200132) on 2026-12-03 again confirmed **53/53 PASS** after documentation updates. **37 new PASS / 0 FAIL**, combined with the existing 16 PASS for **53 frontend tests, 5 files, 0 failures**.
 
 **Files:** [Register.test.jsx](https://github.com/cam-brown0/Giving-Bridge/blob/test/frontend-ui/src/tests/Register.test.jsx) · [Dashboard.test.jsx](https://github.com/cam-brown0/Giving-Bridge/blob/test/frontend-ui/src/tests/Dashboard.test.jsx) · [api.test.js](https://github.com/cam-brown0/Giving-Bridge/blob/test/frontend-ui/src/tests/api.test.js).
 
