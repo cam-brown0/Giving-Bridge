@@ -42,6 +42,11 @@ jobs:
           set -o pipefail
           npm test -- --reporter=verbose 2>&1 | tee test-results/frontend-vitest.log
 
+      - name: Build current frontend app
+        # Unlike mocked component tests, this compiles the actual App routes
+        # and imports so missing pages/modules break CI before integration.
+        run: npm run build
+
       - name: Upload results even if a test fails
         if: always()
         uses: actions/upload-artifact@v4
