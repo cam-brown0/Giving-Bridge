@@ -10,7 +10,7 @@ This is the **`Tests` branch** for **BetterWill** (technical GitHub repository: 
 | Document / folder | Purpose |
 |---|---|
 | **[BRANCH_TESTING_STRUCTURE.md](BRANCH_TESTING_STRUCTURE.md)** | **Which branches hold test code vs only known issues, exact cleanup commits, and preservation rules** |
-| **[TEST_PLAN.md](TEST_PLAN.md)** | **BetterWill Testing Document and Specification: Test Plan (v0.4), editable project plan** |
+| **[TEST_PLAN.md](TEST_PLAN.md)** | **BetterWill Testing Document and Specification: Test Plan (v0.5), editable project plan** |
 | **[CODE_COVERAGE_REPORT.md](CODE_COVERAGE_REPORT.md)** | **Measured Python/React line, branch and function coverage, per-file gaps and next test priorities (2026-12-03)** |
 | **[TEST_REPORTS.md](TEST_REPORTS.md)** | **Living master report: all test case specifications, latest results, failures, and actions** |
 | **[ACTIVE_ISSUES.md](ACTIVE_ISSUES.md)** | **Current unresolved issues only, organized by affected branch; remove issues here when verified fixed** |
@@ -20,6 +20,7 @@ This is the **`Tests` branch** for **BetterWill** (technical GitHub repository: 
 | [SNAPSHOT_MANIFEST.md](SNAPSHOT_MANIFEST.md) | Exact source branch/path/blob SHA for every archived file |
 | [archive/backend-original/](archive/backend-original/) | Preserved original Backend `conftest.py` and a map of relocated test sources |
 | [archive/known-issues/](archive/known-issues/) | Snapshots of Backend and main development-branch known-issue files |
+| [archive/backend-api/tests/COVERAGE_GUIDE.md](archive/backend-api/tests/COVERAGE_GUIDE.md) | Original/backend coverage CI instrumentation, measured lines/branches, missing paths |
 | [archive/backend-api/](archive/backend-api/) | Copy of 10 original, 11 expanded, and 7 security/database pytest cases, fixtures, pytest configuration, CI workflow, and local open issues |
 | [archive/frontend/src/tests/](archive/frontend/src/tests/) | Exact snapshots of 53 frontend tests: login, registration, dashboard, tokens, API client |
 | [archive/frontend/tests/FRONTEND_TEST_GUIDE.md](archive/frontend/tests/FRONTEND_TEST_GUIDE.md) | All 53 frontend test IDs, expectations, run instructions, and limitations |
