@@ -124,3 +124,57 @@ GitHub Actions installs dependencies reproducibly with `npm ci` from the committ
 - GitHub Actions now runs `npm run build` after all 53 tests. The [post-sync CI run 47169161428](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47169161428) passed **53/53 tests** and built the current frontend successfully.
 - This smoke build validates route imports and bundling; it does NOT verify the new wishlist page's filtering, search behavior, images or navigation in an actual browser. Those remain future cases.
 - Testing-only dependencies are tracked in this branch's own `package.json`/`package-lock.json` so the developers' install is not altered.
+
+## Measured frontend line, branch and function coverage — 2026-12-03
+
+**Verified measurement:** [GitHub Actions run 47174370528](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47174370528), commit `3475a33f5443ae9bc4429afa5f2088e883d76d3a`. The workflow now runs `npm run test:coverage` and `npm run build`, using a pinned `@vitest/coverage-v8@5.1.2` provider installed through **npm ci** and a committed lockfile. It archives text output, `coverage-final.json`, `coverage-summary.json`, LCOV, and the browsable HTML coverage report.
+
+| Metric (all `src/**/*.js` and `src/**/*.jsx`, excluding tests) | Actual |
+|---|---:|
+| Lines executed | **76 / 101 = 75.24%** |
+| Statements executed | **80 / 105 = 76.19%** |
+| Branches covered | **42 / 48 = 87.50%** |
+| Functions executed | **21 / 39 = 53.84%** |
+| Automated tests | **53 PASS / 0 FAIL** |
+| Production frontend build | **PASS** |
+
+| Area / file | Instrumented line coverage |
+|---|---:|
+| Pages as a group | **83.60%** |
+| `pages/Login.jsx` | 21/21 = 100% |
+| `pages/Register.jsx` | 16/16 = 100% |
+| `pages/Dashboard.jsx` | 14/14 = 100% |
+| `pages/Home.jsx` | 0/1 = 0% |
+| `pages/Wishlists.jsx` | 0/9 = 0% |
+| Reusable `components/` as a group | **13.33%** |
+| `components/FormInput.jsx` | 2/2 = 100% |
+| `components/Header.jsx` | 0/2 = 0% |
+| `components/Stats.jsx` | 0/3 = 0% |
+| `components/WishlistCard.jsx` | 0/2 = 0% |
+| `components/Hero.jsx`, `Footer.jsx`, `CTASection.jsx`, `LoginForm.jsx`, `StorySection.jsx`, `WishlistSection.jsx` | 0/1 each = 0% |
+| Root `src/` group | **92%** |
+| `api.js` | 17/17 = 100% |
+| `auth.js` | 6/6 = 100% |
+| `App.jsx` and `main.jsx` | 0/1 each = 0% |
+
+**Empty files:** `components/AuthCard.jsx` and `components/InputField.jsx` currently contain no executable lines, so their displayed 0% in the terminal table is **not an actionable missing-code percentage**. Confirm whether they are intentional placeholders before introducing tests.
+
+**Coverage does NOT equal behavioral correctness:** The 100%-executed registration component has not been checked for native `minlength` enforcement in a real browser, and its backend requests were mocked. The production build succeeds but does not execute/render routes in tests. JSX rendering may consolidate multiple physical source lines into one instrumented executable line. CSS, images, full browser interactions and database SQL are not included.
+
+### Highest-value frontend additions
+
+1. `Wishlists.jsx`: initial six organizations/cards; all categories; selection and reset to All; category correctness, image alt text, and category-specific empty state. **Search** and "View Wishlist" action are currently unfinished; define expected behavior before making these acceptance tests fail.
+2. `Header.jsx` and `App.jsx`: real route rendering, nav-link targets, active styles, login/register navigation and link accessibility. Routes like `/impact` and `/how-it-works` are linked but not implemented by `App.jsx`; investigate intended roadmap rather than automatically label as bugs.
+3. `Home.jsx`, `Hero`, `Stats`, `WishlistSection`, `WishlistCard`, `CTASection`, `StorySection`, `Footer`: render/smoke checks, card values/progress bars and content, and keyboard/accessible controls.
+4. Actual browser testing of registration's seven-character password input, login illustration image and navigation; use Playwright or comparable browser-based tooling.
+5. Real `Frontend`↔`Backend` API integration using disposable data, then donation scenarios once the application implements those features.
+
+### Reproduce and inspect
+
+```bash
+npm ci
+npm run test:coverage
+npm run build
+```
+
+Open `test-results/coverage/lcov-report/index.html` after test execution to see per-file highlighted lines. The CI artifact preserves the raw JSON/LCOV/HTML snapshot for the run. The central [coverage report](https://github.com/cam-brown0/Giving-Bridge/blob/Tests/CODE_COVERAGE_REPORT.md) retains an interpretable long-lived summary.
