@@ -187,3 +187,10 @@ See [TEST_RUN_HISTORY.md](TEST_RUN_HISTORY.md) for historical totals and whether
 - **Retest:** [RUN-010 / 47167989984](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47167989984), **53 PASS / 0 FAIL**. **Status: CLOSED — harness/assumption defect only**; real-browser short-password submission remains NOT TESTED.
 - **Classification:** These CI failures were genuine test assertion failures but do not establish a BetterWill application defect. They are archived permanently here and in [TEST_RUN_HISTORY.md](TEST_RUN_HISTORY.md), not in the active product-issue dashboard.
 
+
+## 2026-12-03 — Working frontend branch synchronization (no new defect)
+
+- **Discovery:** During final source-parity inspection, `test/frontend-ui` had an older `src/App.jsx` and `src/components/Header.jsx` and lacked the new `src/pages/Wishlists.jsx`. These were **branch drift from ongoing development**, not a detected runtime defect.
+- **Action:** Copied those three exact current `Frontend` implementation blobs into `test/frontend-ui` while preserving all test files and leaving `Frontend` untouched. See [SNAPSHOT_MANIFEST.md](SNAPSHOT_MANIFEST.md) for SHA evidence.
+- **Verification:** [RUN-012 / GitHub Actions 47169321287](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47169321287) at 2026-12-03 ~12:02 CST: **53 frontend tests passed / 0 failed** and `npm run build` succeeded. A preceding [run 47169161428](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47169161428) first verified the test+build combination.
+- **Status:** Development-source synchronization complete for those three files. New wishlist route behavior, its image loading and all actual browser/integration flows remain **NOT TESTED** and should be checked in future milestones, not counted as newly found product defects.
