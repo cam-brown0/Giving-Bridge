@@ -11,6 +11,7 @@ This is the **`Tests` branch** for **BetterWill** (technical GitHub repository: 
 |---|---|
 | **[BRANCH_TESTING_STRUCTURE.md](BRANCH_TESTING_STRUCTURE.md)** | **Which branches hold test code vs only known issues, exact cleanup commits, and preservation rules** |
 | **[TEST_PLAN.md](TEST_PLAN.md)** | **BetterWill Testing Document and Specification: Test Plan (v0.4), editable project plan** |
+| **[CODE_COVERAGE_REPORT.md](CODE_COVERAGE_REPORT.md)** | **Measured Python/React line, branch and function coverage, per-file gaps and next test priorities (2026-12-03)** |
 | **[TEST_REPORTS.md](TEST_REPORTS.md)** | **Living master report: all test case specifications, latest results, failures, and actions** |
 | **[ACTIVE_ISSUES.md](ACTIVE_ISSUES.md)** | **Current unresolved issues only, organized by affected branch; remove issues here when verified fixed** |
 | [ISSUE_HISTORY.md](ISSUE_HISTORY.md) | Permanent issue/bug register: first date, discovery method, status, evidence, and later fixes/retests |
@@ -57,6 +58,8 @@ The `Docs` and `scripts` branches currently have no test suites or identified te
 6. Run destructive test fixtures only on disposable test databases. Do not run archived files as a substitute for the active source branch.
 
 ## Current baseline
+
+- **Latest measured code coverage:** Backend **91.57% statements / 83.33% branches** (25/28 tests passed), frontend **75.24% lines / 87.50% branches / 53.84% functions** (53/53 tests passed). Source-accurate metrics and missing paths: [CODE_COVERAGE_REPORT.md](CODE_COVERAGE_REPORT.md). Backend SQL migration and real browser/E2E coverage is not included.
 
 - **Latest frontend suite:** 53 tests (FE-L01–L12, FE-A01–A04, FE-R01–R15, FE-D01–D10, FE-API01–API12), **53 PASS / 0 FAIL** and **production Vite build PASS** in [RUN-012 / GitHub Actions 47169321287](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47169321287) on 2026-12-03. The testing branch was synchronized with the current `Frontend` App/Header/Wishlists source. This remains unit/component/API-helper and build smoke testing; real-browser, end-to-end and cross-service integration remain pending.
 
