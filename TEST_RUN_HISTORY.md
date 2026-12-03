@@ -17,6 +17,7 @@ Use test-run IDs to link results back to `ISSUE_HISTORY.md`.
 | RUN-009 | 2026-12-03 11:54 CST | Expanded 53-case frontend component/API suite, initial real execution | GitHub Actions Node.js 22 / Vitest 5.1.2 / jsdom / npm ci | **52 passed, 1 failed (FE-R07), 5 test files** | **Verified from GitHub Actions log; failure was jsdom's incomplete native minlength simulation** | [Run 47167732997](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47167732997); commit `6d2ca7a6aace356e9df2aedc8a5d38df4a6cc7fb` |
 | RUN-010 | 2026-12-03 11:55 CST | 53-case frontend component/API regression after correcting FE-R07's test scope | GitHub Actions Node.js 22 / Vitest 5.1.2 / jsdom / npm ci | **53 passed, 0 failed, 5 test files; 3.80s** | **Verified from GitHub Actions job log** | [Run 47167989984](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47167989984); commit `0815e6a7393cf2b230d33e57f40082b4d42fc44b` |
 | RUN-011 | 2026-12-03 11:56 CST | 53-case frontend suite rerun after guide and issue documentation edits (no product/test logic changes) | GitHub Actions Node.js 22 / Vitest 5.1.2 / jsdom / npm ci | **53 passed, 0 failed, 5 test files; 5.32s** | **Verified from GitHub Actions job log** | [Run 47168200132](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47168200132); commit `12f8ec81523a50c8863d2a8fe2e8308f57f2141b` |
+| RUN-012 | 2026-12-03 12:02 CST | Expanded frontend suite after syncing current App/Header/Wishlists sources; includes Vite production build | GitHub Actions Node.js 22 / Vitest 5.1.2 / jsdom / npm ci / Vite 8.4.0 | **53 passed, 0 failed, 5 test files; production build passed** | **Verified from GitHub Actions job log** | [Run 47169321287](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47169321287); commit `05f6e325a5f50eee3895d999156ddf212afbc207` |
 
 ## Details of RUN-002
 
@@ -137,3 +138,13 @@ The following workflow attempts are retained because the testing history must in
 - **Evidence:** [GitHub Actions run 47168200132](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47168200132), [job 144474021222](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47168200132/job/144474021222).
 - **Result:** **53 PASS / 0 FAIL**, 5 files, 5.32s. The same 53 test cases passed after updating the guide and issue documentation.
 - **Scope:** no frontend implementation changes; same unit/component/API helper coverage and real-browser/integration limitations as RUN-010.
+
+## RUN-012 — Frontend source sync and build smoke verification
+
+- **Date/time:** 2026-12-03 ~12:02 CST; **branch:** `test/frontend-ui`; **commit:** `05f6e325a5f50eee3895d999156ddf212afbc207`.
+- **Evidence:** [GitHub Actions run 47169321287](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47169321287), [job 144477995170](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47169321287/job/144477995170).
+- **Scope and change:** Compared against current `Frontend` application source and synchronized updated `src/App.jsx`, `src/components/Header.jsx` and newly added `src/pages/Wishlists.jsx` into the separate testing branch. No development-branch code was changed.
+- **Test results:** **53 passed / 0 failed** in five test files; all previously passing frontend unit/component/API helper checks remained green.
+- **New smoke build:** `npm run build` succeeded using Vite 8.4.0, confirming current frontend routes/imports can be bundled in CI.
+- **CI progression:** [Run 47169161428](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47169161428) first passed both the 53 tests and production build after source sync. RUN-012 reverified the same after the guide was updated.
+- **Not tested:** Real browsers and server API integration; wishlist category search, images or navigation; donation transaction workflows; responsive/accessibility behavior. The build is not evidence those features operate correctly.
