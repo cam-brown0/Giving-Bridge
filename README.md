@@ -43,6 +43,8 @@ The `Docs` and `scripts` branches currently have no test suites or identified te
 - [Backend test-branch cleanup](https://github.com/cam-brown0/Giving-Bridge/commit/bb18f25d073595a8362b483d4a3fd3a086ab0a82): removed the 18 inherited cache files from `test/api-auth` but **kept all 28 executable backend tests and the workflow**.
 - Original `conftest.py` remains preserved in [archive/backend-original/tests/conftest.py](archive/backend-original/tests/conftest.py); matching copies of original `test_auth.py` and `pytest.ini` remain in the active test branch and archive. Full file map: [BRANCH_TESTING_STRUCTURE.md](BRANCH_TESTING_STRUCTURE.md).
 
+**Working-branch source synchronization:** The 2026-12-03 Frontend updates to `src/App.jsx`, `src/components/Header.jsx` and `src/pages/Wishlists.jsx` were copied to `test/frontend-ui` before the successful Vite build. No application code was changed on `Frontend` by our test work. Future changes still need re-synchronization.
+
 **FE-R07 jsdom testing boundary:** Early runs expected native HTML `minlength` to be enforced by jsdom and failed; the unit case now only verifies the attribute declaration. All failing runs and the correction are preserved in [TEST_RUN_HISTORY.md](TEST_RUN_HISTORY.md) and [ISSUE_HISTORY.md](ISSUE_HISTORY.md). A real browser check is still required; no application defect has been established.
 
 ## Rules for maintaining history
@@ -56,7 +58,7 @@ The `Docs` and `scripts` branches currently have no test suites or identified te
 
 ## Current baseline
 
-- **Latest frontend suite:** 53 tests (FE-L01–L12, FE-A01–A04, FE-R01–R15, FE-D01–D10, FE-API01–API12), **53 PASS / 0 FAIL** in [RUN-010 / GitHub Actions 47167989984](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47167989984) on 2026-12-03. This remains unit/component/API-helper testing with mocked boundaries; real-browser, end-to-end and cross-service integration remain pending.
+- **Latest frontend suite:** 53 tests (FE-L01–L12, FE-A01–A04, FE-R01–R15, FE-D01–D10, FE-API01–API12), **53 PASS / 0 FAIL** and **production Vite build PASS** in [RUN-012 / GitHub Actions 47169321287](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47169321287) on 2026-12-03. The testing branch was synchronized with the current `Frontend` App/Header/Wishlists source. This remains unit/component/API-helper and build smoke testing; real-browser, end-to-end and cross-service integration remain pending.
 
 - Original backend suite: 10 tests.
 - Expanded backend suite: +11 earlier tests and +7 new security/database tests, **28 tests in total**.
