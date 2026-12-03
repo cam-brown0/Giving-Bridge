@@ -18,6 +18,8 @@ Use test-run IDs to link results back to `ISSUE_HISTORY.md`.
 | RUN-010 | 2026-12-03 11:55 CST | 53-case frontend component/API regression after correcting FE-R07's test scope | GitHub Actions Node.js 22 / Vitest 5.1.2 / jsdom / npm ci | **53 passed, 0 failed, 5 test files; 3.80s** | **Verified from GitHub Actions job log** | [Run 47167989984](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47167989984); commit `0815e6a7393cf2b230d33e57f40082b4d42fc44b` |
 | RUN-011 | 2026-12-03 11:56 CST | 53-case frontend suite rerun after guide and issue documentation edits (no product/test logic changes) | GitHub Actions Node.js 22 / Vitest 5.1.2 / jsdom / npm ci | **53 passed, 0 failed, 5 test files; 5.32s** | **Verified from GitHub Actions job log** | [Run 47168200132](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47168200132); commit `12f8ec81523a50c8863d2a8fe2e8308f57f2141b` |
 | RUN-012 | 2026-12-03 12:02 CST | Expanded frontend suite after syncing current App/Header/Wishlists sources; includes Vite production build | GitHub Actions Node.js 22 / Vitest 5.1.2 / jsdom / npm ci / Vite 8.4.0 | **53 passed, 0 failed, 5 test files; production build passed** | **Verified from GitHub Actions job log** | [Run 47169321287](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47169321287); commit `05f6e325a5f50eee3895d999156ddf212afbc207` |
+| RUN-013 | 2026-12-03 12:28 CST | 28-case backend MySQL regression with first actual Python coverage measurement | GitHub Actions Python 3.13 / MySQL 8.4 / pytest-cov 7.1.0 | **25 PASS, 3 FAIL; 152/166 statements (91.57%), 10/12 branches (83.33%); combined 91.01%** | **Verified from pytest log plus JSON artifact; existing failures unchanged** | [Run 47174030579](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47174030579); commit `494b38f3410b6dcb608e9f40767a2cc3dff04ed1` |
+| RUN-014 | 2026-12-03 12:29 CST | 53-case frontend Vitest V8 line/branch/function coverage and build using committed npm lockfile | GitHub Actions Node.js 22 / Vitest 5.1.2 + coverage-v8 5.1.2 / npm ci | **53 PASS / 0 FAIL; 76/101 instrumented lines (75.24%), 42/48 branches (87.50%), 21/39 functions (53.84%); build PASS** | **Verified from job log and coverage-summary.json artifact** | [Run 47174370528](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47174370528); commit `3475a33f5443ae9bc4429afa5f2088e883d76d3a` |
 
 ## Details of RUN-002
 
@@ -148,3 +150,21 @@ The following workflow attempts are retained because the testing history must in
 - **New smoke build:** `npm run build` succeeded using Vite 8.4.0, confirming current frontend routes/imports can be bundled in CI.
 - **CI progression:** [Run 47169161428](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47169161428) first passed both the 53 tests and production build after source sync. RUN-012 reverified the same after the guide was updated.
 - **Not tested:** Real browsers and server API integration; wishlist category search, images or navigation; donation transaction workflows; responsive/accessibility behavior. The build is not evidence those features operate correctly.
+
+## RUN-013 — Measured backend code coverage
+
+- **Date/time:** 2026-12-03 ~12:28 CST; `test/api-auth`, commit `494b38f3410b6dcb608e9f40767a2cc3dff04ed1`.
+- **Evidence:** [GitHub Actions run 47174030579](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47174030579), backend artifact `backend-api-pytest-results` containing `backend-coverage.json`, `backend-coverage.xml`, and JUnit XML.
+- **Execution:** all 28 tests against disposable MySQL 8.4; **25 PASS / 3 FAIL**, same BE-020, BE-021, BE-026 failures from earlier runs.
+- **Coverage:** all Python `app/` modules, **152/166 statements (91.57%)**, **10/12 branches (83.33%)**, combined `coverage.py` score **91.01%**. Actual missing execution is focused on original `get_db`, `require_role`, duplicate-registration `IntegrityError`, malformed bcrypt hash.
+- **Interpretation:** Coverage reports generate even with failed assertions. A high executed-line percentage does not mean all test cases pass; database SQL/migrations are not in the scope. See [CODE_COVERAGE_REPORT.md](CODE_COVERAGE_REPORT.md).
+
+## RUN-014 — Measured frontend code coverage
+
+- **Date/time:** 2026-12-03 ~12:29 CST; `test/frontend-ui`, commit `3475a33f5443ae9bc4429afa5f2088e883d76d3a`.
+- **Evidence:** [GitHub Actions run 47174370528](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47174370528), `frontend-component-and-api-results` artifact with coverage summary/JSON/LCOV/HTML.
+- **Environment:** pinned `@vitest/coverage-v8==5.1.2`, committed npm lockfile, `npm ci`; all JS/JSX source under `src/` included, test files excluded.
+- **Results:** **53 PASS / 0 FAIL** in five test files and production Vite build success. **76/101 instrumented lines (75.24%)**, **80/105 statements (76.19%)**, **42/48 branches (87.50%)**, **21/39 functions (53.84%)**.
+- **Large remaining gaps:** `components/` only 13.33% lines, `pages/Wishlists.jsx`, `pages/Home.jsx`, `Header.jsx` and `App.jsx` are each 0% in the measured unit suite; real browser and live API integration untested.
+- **Interpretation:** Most login/registration/dashboard/API-helper instrumentation is 100%, but visual/behavioral correctness is not guaranteed by code coverage. See [CODE_COVERAGE_REPORT.md](CODE_COVERAGE_REPORT.md).
+
