@@ -1,8 +1,8 @@
 # Frontend Testing — Known Issues and Open Checks
 
-Last reviewed: 2026-11-30 (America/Chicago)
+Last reviewed: 2026-12-03 (America/Chicago)
 Branch: `Frontend`
-**Branch organization (2026-11-30):** The `Frontend` development branch stores only this file under `tests/`. The executable frontend tests live on [`test/frontend-ui`](https://github.com/cam-brown0/Giving-Bridge/tree/test/frontend-ui/src/tests); the completed first batch had **16 passing login/token-storage tests** in [GitHub Actions run 46497779403](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46497779403). The source branch remains open to application development. Source-only FE-001 still needs real-browser confirmation; do not call it a failed component test.
+**Branch organization (2026-11-30):** The `Frontend` development branch stores only this file under `tests/`. The executable frontend tests live on [`test/frontend-ui`](https://github.com/cam-brown0/Giving-Bridge/tree/test/frontend-ui/src/tests); the expanded suite has **53 passing login, token-storage, registration, dashboard and API tests** in [GitHub Actions run 47167989984](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47167989984). The source branch remains open to application development. Source-only FE-001 still needs real-browser confirmation; do not call it a failed component test.
 
 Location: `tests/KNOWN_ISSUES.md` (development branch only; actual tests are on `test/frontend-ui`).
 
@@ -13,7 +13,7 @@ Location: `tests/KNOWN_ISSUES.md` (development branch only; actual tests are on 
 | FE-001 | Login illustration path | Open — source verified, UI retest pending | 2026-11-28 | Source review of `src/pages/Login.jsx` and repository `public/` tree |
 | FE-002 | Donate button | Not ready — implementation incomplete | 2026-11-28 | Source review of `src/pages/Dashboard.jsx` |
 | FE-003 | Donation statistics | Not ready — mock data explicitly labeled | 2026-11-28 | Source review of `src/pages/Dashboard.jsx` |
-| FE-004 | Frontend automated tests | Coverage gap on development branch only; 16 login/token tests on test branch | 2026-11-28 | Review of `Frontend` file tree and `package.json` |
+| FE-004 | Frontend automated tests | Coverage gap on development branch only; 53 component/API tests on test branch | 2026-11-28 | Review of `Frontend` file tree and `package.json` |
 
 ## FE-001 — login illustration is missing
 
@@ -39,10 +39,18 @@ Location: `tests/KNOWN_ISSUES.md` (development branch only; actual tests are on 
 
 - **Source evidence:** No frontend test suite/test scripts appear in this development branch's current tree or `package.json`; the separate testing branch now has 16 passing tests.
 - **Status:** Coverage gap, not a failing test.
-- **Next:** The dedicated `test/frontend-ui` branch is now created and running Vitest/React Testing Library CI. Expand coverage to registration and dashboard; consider real-browser testing later.
+- **Next:** The dedicated `test/frontend-ui` branch now has 53 passing Vitest/React Testing Library/API-client tests. Add real-browser verification and integration testing next.
 
 ## Test workflow
 
 When tests are added, document failures here with: test ID, exact steps, expected/actual, severity, link to CI run, date found, owner, fix commit, retest evidence and status. Copy each finding and its follow-up events to the permanent `Tests` branch `ISSUE_HISTORY.md`. Keep historical failures even after resolution.
 
 No application code was changed by creating this file.
+
+## Testing milestone — 2026-12-03
+
+- [Frontend CI run 47167989984](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47167989984): **53 passed, 0 failed**; 37 new test cases cover registration, dashboard, and the API client.
+- No new application defect confirmed. FE-001 remains **OPEN, source verified / browser pending**.
+- The registration form declares an eight-character password minimum, but a real browser must verify short-password blocking; jsdom could not reliably simulate native `minlength` behavior. This is a pending browser test, not a confirmed bug.
+- FE-002 and FE-003 remain unfinished donation functionality/prototype data, **not test failures**.
+- The `Frontend` development branch still contains only this `KNOWN_ISSUES.md` as testing-related material; all executable tests and CI setup remain on `test/frontend-ui`.
