@@ -278,7 +278,7 @@ The initial **28 executed backend cases** have unique reporting IDs. The first 2
 
 **Important qualifications:** UI tests are jsdom component tests with mocked `api()` and token helpers; API utility tests execute `api.js` but mock `fetch`. **No real browser, running backend, cross-service integration, donation checkout or live user data was tested.** FE-R07 checks only the declared `minlength=8`; real-browser enforcement is pending.
 
-**Prior failed harness runs:** See [RUN-009](TEST_RUN_HISTORY.md) (52 pass / 1 failed FE-R07 using an unsupported jsdom native-`minlength` expectation) and interim incremental CI runs linked there. The corrected test limits its assertion to component markup; **the earlier test failure is preserved** and is not presented as evidence of a product defect. FE-001 remains open pending browser verification. No new frontend product defect was confirmed.
+**Prior failed harness runs:** See [RUN-009](TEST_RUN_HISTORY.md) (52 pass / 1 failed FE-R07 using an unsupported jsdom native-`minlength` expectation) and interim incremental CI runs linked there. The corrected test limits its assertion to component markup; **the earlier test failure is preserved** and is not presented as evidence of a product defect. **As of that December 3 test milestone**, no new frontend product defect had been confirmed. The December 7 audit subsequently identified source-level FE-005, FE-006 and FE-010, which have not yet been verified by completed tests. FE-001 still awaits browser asset verification.
 
 ## New test-case specifications — December 7, 2026
 
@@ -355,7 +355,7 @@ The initial **28 executed backend cases** have unique reporting IDs. The first 2
 
 ### BUG-AUTH-001 — Registration accepts whitespace-only first name
 
-- **First found:** 2026-11-28; expanded `test_auth_extended.py` negative-input case and code review. **Confirmed:** MySQL GitHub Actions RUN-003, RUN-004, RUN-005 and RUN-008.
+- **First found:** 2026-11-28; expanded `test_auth_extended.py` negative-input case and code review. **Confirmed again:** [December 3 run 47174847194](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47174847194), in addition to earlier RUN-003, RUN-004, RUN-005 and RUN-008.
 - **Reproduction:** POST `/auth/register` with otherwise valid details and `"first_name": "   "`.
 - **Expected:** HTTP 422 validation error, with no account created.
 - **Actual:** HTTP **201**, assertion `201 == 422` failed.
@@ -366,7 +366,7 @@ The initial **28 executed backend cases** have unique reporting IDs. The first 2
 
 ### BUG-AUTH-002 — Registration accepts whitespace-only last name
 
-- **First found:** 2026-11-28; expanded `test_auth_extended.py` negative-input case and code review. **Confirmed:** MySQL GitHub Actions RUN-003, RUN-004, RUN-005 and RUN-008.
+- **First found:** 2026-11-28; expanded `test_auth_extended.py` negative-input case and code review. **Confirmed again:** [December 3 run 47174847194](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47174847194), in addition to earlier RUN-003, RUN-004, RUN-005 and RUN-008.
 - **Reproduction:** POST `/auth/register` with otherwise valid details and `"last_name": "   "`.
 - **Expected:** HTTP 422; no account created.
 - **Actual:** HTTP **201**, assertion `201 == 422` failed.
@@ -377,7 +377,7 @@ The initial **28 executed backend cases** have unique reporting IDs. The first 2
 
 ### SEC-AUTH-002 — JWT without an expiration claim is accepted
 
-- **First identified:** 2026-11-28 by inspection of JWT decoding logic and addition of BE-026. **Confirmed test failure:** MySQL GitHub Actions RUN-004, RUN-005 and RUN-008.
+- **First identified:** 2026-11-28 by inspection of JWT decoding logic and addition of BE-026. **Confirmed test failure again:** [December 3 run 47174847194](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47174847194), following RUN-004, RUN-005 and RUN-008.
 - **Reproduction:** Register a test user, construct a correctly signed JWT with a valid `sub` but **no `exp`**, then GET `/users/me` with that token.
 - **Expected by proposed security policy:** HTTP **401** for a token lacking an expiration claim.
 - **Actual:** HTTP **200**, assertion `200 == 401` failed.
@@ -385,9 +385,37 @@ The initial **28 executed backend cases** have unique reporting IDs. The first 2
 - **Evidence:** [RUN-005](https://github.com/cam-brown0/Giving-Bridge/actions/runs/46204672156); `BE-026`.
 - **Next action:** Confirm that all accepted access tokens must contain `exp`; if adopted, enforce required JWT claims and rerun BE-026. Backend owner/fix date: **not assigned/recorded**.
 
-### Other findings tracked but not counted as failing tests
+### FE-005 — Case-sensitive Thank You module import (OPEN, source verified)
 
-`SEC-AUTH-001` (`org_admin` registration) is an **unexecuted investigation**, not BE-022. Frontend missing-asset or incomplete-feature findings and database schema review findings are recorded in [ISSUE_HISTORY.md](ISSUE_HISTORY.md); they are not counted in the backend pytest failure total.
+- **First reviewed:** 2026-12-07 against the current `Frontend` branch.
+- **Source:** `src/App.jsx` imports `./pages/ThankYou`, while the tracked module is `src/pages/Thankyou.jsx`. This case mismatch is relevant on Linux/case-sensitive systems.
+- **Expected:** Local import resolves with exact filename capitalization and the frontend builds.
+- **Test added:** `FE-RT01` on `test/frontend-ui`. **NOT RUN**; the latest workflow returned `startup_failure` before any job began. No claim is made that a December 7 build actually failed.
+- **Next:** Correct import casing on the development branch through normal review; verify Vite build and route test with a completed CI run.
+
+### FE-006 — Navigation links missing registered routes (OPEN, source verified)
+
+- **Source:** `src/components/Header.jsx` links to `/how-it-works` and `/impact`, but current `src/App.jsx` declares no matching route paths.
+- **Expected:** Links resolve to implemented destinations or approved redirects.
+- **Test added:** `FE-RT02` in `RouteContracts.test.js`, **NOT RUN** due to CI initialization blocker.
+- **Next:** Implement intended routes or adjust navigation and retest with an actual browser.
+
+### FE-010 — Shopping cart icon lacks accessible name (OPEN, source concern)
+
+- **Source:** `Header.jsx` renders an icon-only cart toggle without a descriptive accessible name.
+- **Expected:** Keyboard and assistive-technology users can identify its action.
+- **Current evidence:** Source inspection only; no axe/real-browser accessibility run yet.
+- **Next:** Add a meaningful accessible name, check keyboard focus/state and test with an accessibility tool.
+
+### Other findings and incomplete features — do not count as failing tests
+
+- **FE-001:** Missing login illustration asset is a source finding pending browser confirmation.
+- **FE-007, FE-008 and FE-009:** Checkout/payment settlement, wishlist search and settings save/persistence remain unfinished or awaiting acceptance criteria. The new UI tests do **not** establish that donations were charged or that user settings were persisted.
+- **Database:** DB-001/DB-002 are existing SQL-source findings; the new 5-case MySQL suite is **NOT RUN** because its CI job did not initialize. MAIN-001/MAIN-002 are tracked separately for the `main` branch.
+- **Backend role policy:** `SEC-AUTH-001` (`org_admin` self-registration) is an **unexecuted requirements investigation**, not BE-022.
+- **Automation blocker:** December 7 GitHub Actions `startup_failure` returned **zero jobs** for all three test branches' latest workflow attempts. There is **no test traceback** proving why initialization failed; investigate workflow registration/runner status rather than reporting a new application assertion failure.
+
+See [ACTIVE_ISSUES.md](ACTIVE_ISSUES.md) for all 12 open findings and [ISSUE_HISTORY.md](ISSUE_HISTORY.md) for the immutable discovery/follow-up history.
 
 ## Test Deliverables
 
