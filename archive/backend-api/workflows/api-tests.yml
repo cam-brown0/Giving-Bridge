@@ -81,3 +81,63 @@ jobs:
             test-results/backend-coverage.xml
           if-no-files-found: warn
           retention-days: 90
+
+  database-schema:
+    # The standalone database QA workflow is new to test/database and GitHub
+    # has not registered it yet. This existing active workflow can execute the
+    # exact current database test branch in an independent MySQL service.
+    name: Database Workbench DDL validation (isolated MySQL)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: isolated_ci_root_only
+          MYSQL_DATABASE: betterwill_qa
+          MYSQL_USER: qa_user
+          MYSQL_PASSWORD: qa_password
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -pisolated_ci_root_only"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    env:
+      QA_MYSQL_HOST: 127.0.0.1
+      QA_MYSQL_PORT: "3306"
+      QA_MYSQL_USER: qa_user
+      QA_MYSQL_PASSWORD: qa_password
+      QA_MYSQL_DATABASE: betterwill_qa
+
+    steps:
+      - name: Check out current dedicated database test branch
+        uses: actions/checkout@v4
+        with:
+          ref: test/database
+
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install isolated database QA dependencies
+        run: python -m pip install pytest==9.2.0 PyMySQL==1.2.3
+
+      - name: Execute current schema tests and capture failure details
+        run: |
+          mkdir -p test-results
+          set -o pipefail
+          python -m pytest -v -ra --junitxml=test-results/database-schema.xml tests/ 2>&1 | tee test-results/database-schema.log
+
+      - name: Archive the evidence even when SQL schema fails
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: database-schema-test-results
+          path: test-results/
+          if-no-files-found: warn
+          retention-days: 90
