@@ -10,8 +10,8 @@ This is the **`Tests` branch** for **BetterWill** (technical GitHub repository: 
 | Document / folder | Purpose |
 |---|---|
 | **[BRANCH_TESTING_STRUCTURE.md](BRANCH_TESTING_STRUCTURE.md)** | **Which branches hold test code vs only known issues, exact cleanup commits, and preservation rules** |
-| **[TEST_PLAN.md](TEST_PLAN.md)** | **BetterWill Testing Document and Specification: Test Plan (v0.5), editable project plan** |
-| **[CODE_COVERAGE_REPORT.md](CODE_COVERAGE_REPORT.md)** | **Measured Python/React line, branch and function coverage, per-file gaps and next test priorities (2026-12-03)** |
+| **[TEST_PLAN.md](TEST_PLAN.md)** | **BetterWill Testing Document and Specification: Test Plan (v0.6), editable project plan** |
+| **[CODE_COVERAGE_REPORT.md](CODE_COVERAGE_REPORT.md)** | **Measured December 3 Python/React coverage plus explicit warning that December 7 code remains unmeasured** |
 | **[TEST_REPORTS.md](TEST_REPORTS.md)** | **Living master report: all test case specifications, latest results, failures, and actions** |
 | **[ACTIVE_ISSUES.md](ACTIVE_ISSUES.md)** | **Current unresolved issues only, organized by affected branch; remove issues here when verified fixed** |
 | [ISSUE_HISTORY.md](ISSUE_HISTORY.md) | Permanent issue/bug register: first date, discovery method, status, evidence, and later fixes/retests |
@@ -82,3 +82,5 @@ The `Docs` and `scripts` branches currently have no test suites or identified te
 - BE-022 (org_admin registration) is excluded from the new batch.
 
 When frontend or backend tests change, archive their source and CI workflows here and refresh the manifest, while leaving application-development branches test-free.
+
+**CI status note (December 7):** Recent workflow attempts include `startup_failure` before test execution on [frontend](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47900957684), [backend](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47900943574), and [database](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47900654408). Startup failures cannot be interpreted as test case failures or successful coverage measurements. The last completed and verified baseline remains December 3; inspect [TEST_RUN_HISTORY.md](TEST_RUN_HISTORY.md) for the full status.
