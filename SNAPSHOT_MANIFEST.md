@@ -1,7 +1,7 @@
 # Testing Snapshot Manifest
 
 **Initial snapshot:** 2026-11-28 (America/Chicago)  
-**Last archive refresh:** 2026-12-03 (America/Chicago)
+**Last archive refresh:** 2026-12-07 (America/Chicago)
 **Central branch:** `Tests`
 **Source project:** `cam-brown0/Giving-Bridge`
 
@@ -15,11 +15,11 @@ These are **copied snapshots for reference/history**, not a live synchronized br
 | `archive/backend-api/tests/test_database.py` | `test/api-auth/tests/test_database.py` | `6b41642746a85961040381a2d4450248d41122de` |
 | `archive/backend-api/tests/conftest.py` | `test/api-auth/tests/conftest.py` | `f9da460da9224a6043f850cadeb66beeeb8a4677` |
 | `archive/backend-api/pytest.ini` | `test/api-auth/pytest.ini` | `7ad9b239bbe8ef698d801b957d1c9243286b996e` |
-| `archive/backend-api/workflows/api-tests.yml` | `test/api-auth/.github/workflows/api-tests.yml` | `e76272d072fff2d841890866995a6a06a5d56fc9` |
+| `archive/backend-api/workflows/api-tests.yml` | `test/api-auth/.github/workflows/api-tests.yml` | `190bb6d7aa81a8637e2115147fab4f5dd8163b7d` |
 | `archive/backend-api/requirements.txt` | `test/api-auth/requirements.txt` | `9802ee443a94f4141bfda7615b87e98403bfac7f` |
 | `archive/backend-api/tests/COVERAGE_GUIDE.md` | `test/api-auth/tests/COVERAGE_GUIDE.md` | `5676d78ad2de03d87c10043e57a43b165d5a4b43` |
 | `archive/backend-api/tests/KNOWN_ISSUES.md` | `test/api-auth/tests/KNOWN_ISSUES.md` | `a816839e8d1dcb744bb893f7d6fe4145d05ccfdd` |
-| `archive/frontend/KNOWN_ISSUES.md` | `Frontend/tests/KNOWN_ISSUES.md` | `6900b1ba20362ae0adbfdddacbe18b739609e75d` |
+| `archive/frontend/KNOWN_ISSUES.md` | `Frontend/tests/KNOWN_ISSUES.md` | `e40ce60cc3e45366ead3788fa2ce718358362c72` |
 | `archive/database/KNOWN_ISSUES.md` | `Database/KNOWN_ISSUES.md` | `94da6c8837c860d85afaf60c34a6390954e20d1c` |
 
 ## Frontend suite — verified 2026-11-30 and expanded 2026-12-03
@@ -74,6 +74,29 @@ These application files are **not extra archived QA source files** on `Tests`; t
 - Backend coverage instrumentation: `pytest-cov==7.1.0`, reports `backend-coverage.json` and `backend-coverage.xml`. The backend test branch's current requirements, workflow and coverage guide are archived above.
 - Frontend V8 coverage provider: `@vitest/coverage-v8==5.1.2`, pinned `package-lock.json`, `vite.config.js` and CI workflow are archived above. JSON/LCOV/HTML are attached to each run.
 - CI coverage artifacts are retained for 90 days. Exact measured percentages, source gap descriptions, and links are kept in `CODE_COVERAGE_REPORT.md` permanently; raw artifacts can be downloaded from the cited runs during retention.
+
+## December 7 — Full QA suite expansion and new Database testing branch
+
+The current working test source files have been archived using **matching Git blob IDs** across branches. Tests were committed but CI execution was still queued or startup-failed at verification time; these are **source snapshots, not passing-test evidence**.
+
+| Archived path on `Tests` | Source branch / path | Exact matching Git blob |
+|---|---|---|
+| `archive/frontend/src/tests/CartCheckout.test.jsx` | `test/frontend-ui/src/tests/CartCheckout.test.jsx` | `08a0103471d17981372c6a6d6c7e812cc5b85bb3` |
+| `archive/frontend/src/tests/WishlistNeed.test.jsx` | `test/frontend-ui/src/tests/WishlistNeed.test.jsx` | `c2797cfeacff1206fe8d3855efbfbbf549340ec6` |
+| `archive/frontend/src/tests/HeaderHomeSettings.test.jsx` | `test/frontend-ui/src/tests/HeaderHomeSettings.test.jsx` | `40b9b8fe92a64132d74adc7cc13e1fa1f7973b80` |
+| `archive/frontend/src/tests/RouteContracts.test.js` | `test/frontend-ui/src/tests/RouteContracts.test.js` | `491a5ebe1223749d47ca862b6b78fe68da26af38` |
+| `archive/backend-api/tests/test_coverage_paths.py` | `test/api-auth/tests/test_coverage_paths.py` | `7a7cd5c18e421645f3d0d4a4508157483e63ef7d` |
+| `archive/database/tests/test_schema.py` | `test/database/tests/test_schema.py` | `48e82217f9956e752478700402ce028967af8cf4` |
+| `archive/database/workflows/database-schema-tests.yml` | `test/database/.github/workflows/database-schema-tests.yml` | `121833b02889828387857a04af001a98bc7575c9` |
+| `archive/database/schema.sql` | `Database/schema.sql` | `012a14082b16852d38d04ed950c5e2f8fbaecce9` |
+
+**Frontend source synchronized onto testing branch only:** current App, Header, main, Home, Wishlists, NeedCard, NeedCarousel, CartContext, Checkout, Thankyou and Settings. The outdated WishlistCard and WishlistSection modules were removed from the **testing branch**, mirroring current `Frontend`. The development `Frontend` branch was not changed except for its permitted `tests/KNOWN_ISSUES.md`.
+
+**Backend source parity:** all `app/` and `alembic/` Python code was already identical across `Backend` and `test/api-auth` at the 2026-12-07 re-audit.
+
+**Database:** `test/database` uses the identical Workbench `schema.sql` from `Database`, plus five test cases. An independent MySQL test job was attached to the existing `test/api-auth` workflow for an additional execution route.
+
+**CI evidence caveat:** see [TEST_RUN_HISTORY.md](TEST_RUN_HISTORY.md) and [TEST_REPORTS.md](TEST_REPORTS.md) for queued/startup-failed attempts and 58 case specifications. Do not label these source copies "passed" until completed runs exist.
 
 ## Future snapshots
 
