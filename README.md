@@ -22,7 +22,9 @@ This is the **`Tests` branch** for **BetterWill** (technical GitHub repository: 
 | [archive/known-issues/](archive/known-issues/) | Snapshots of Backend and main development-branch known-issue files |
 | [archive/backend-api/tests/COVERAGE_GUIDE.md](archive/backend-api/tests/COVERAGE_GUIDE.md) | Original/backend coverage CI instrumentation, measured lines/branches, missing paths |
 | [archive/backend-api/](archive/backend-api/) | Copy of 10 original, 11 expanded, and 7 security/database pytest cases, fixtures, pytest configuration, CI workflow, and local open issues |
-| [archive/frontend/src/tests/](archive/frontend/src/tests/) | Exact snapshots of 53 frontend tests: login, registration, dashboard, tokens, API client |
+| [archive/frontend/src/tests/](archive/frontend/src/tests/) | Exact snapshots of 92 authored frontend tests; **39 new cases are not yet CI-verified** |
+| [archive/database/tests/test_schema.py](archive/database/tests/test_schema.py) | New 5-case source/real MySQL Workbench DDL test suite; current CI startup has not executed it |
+| [archive/backend-api/tests/test_coverage_paths.py](archive/backend-api/tests/test_coverage_paths.py) | 14 new backend access, DB session, hash, JWT, CORS and integrity tests |
 | [archive/frontend/tests/FRONTEND_TEST_GUIDE.md](archive/frontend/tests/FRONTEND_TEST_GUIDE.md) | All 53 frontend test IDs, expectations, run instructions, and limitations |
 | [archive/frontend/KNOWN_ISSUES.md](archive/frontend/KNOWN_ISSUES.md) | Snapshot of current frontend source-review findings |
 | [archive/database/KNOWN_ISSUES.md](archive/database/KNOWN_ISSUES.md) | Snapshot of current database DDL issues |
@@ -32,8 +34,9 @@ This is the **`Tests` branch** for **BetterWill** (technical GitHub repository: 
 - [Backend](https://github.com/cam-brown0/Giving-Bridge/tree/Backend/tests): **only `tests/KNOWN_ISSUES.md`** remains as testing-related material. Executable tests and pytest configuration were moved/preserved on `test/api-auth`; tracked `.pyc` caches were removed.
 - [test/api-auth](https://github.com/cam-brown0/Giving-Bridge/tree/test/api-auth/tests): executable expanded pytest suite and GitHub Actions configuration.
 - [Frontend](https://github.com/cam-brown0/Giving-Bridge/tree/Frontend/tests): live developer branch (unchanged by tests), including source-review issues.
-- [test/frontend-ui](https://github.com/cam-brown0/Giving-Bridge/tree/test/frontend-ui): independent frontend component/API testing branch with Vitest/React Testing Library, 53 passing tests and GitHub Actions.
+- [test/frontend-ui](https://github.com/cam-brown0/Giving-Bridge/tree/test/frontend-ui): independent React testing branch now holding **92 authored** cases; the **original 53** are the latest independently verified tests. New cart, needs, checkout, settings and route tests are awaiting CI execution.
 - [Database](https://github.com/cam-brown0/Giving-Bridge/tree/Database): SQL and branch-specific `KNOWN_ISSUES.md`.
+- [test/database](https://github.com/cam-brown0/Giving-Bridge/tree/test/database): dedicated new five-test schema suite and disposable MySQL workflow; **no completed verification yet**.
 
 - [main](https://github.com/cam-brown0/Giving-Bridge/blob/main/KNOWN_ISSUES.md): **`KNOWN_ISSUES.md` only**, recording open main-specific source findings, with no test code.
 
@@ -57,6 +60,14 @@ The `Docs` and `scripts` branches currently have no test suites or identified te
 4. Distinguish confirmed CI failures from previous isolated results and unexecuted source-review findings. Mark unfinished features `Not ready`, not `Failed`.
 5. After a fix, record the fix commit/PR, exact retest date, actual observed result, CI evidence, and status `Verified fixed`.
 6. Run destructive test fixtures only on disposable test databases. Do not run archived files as a substitute for the active source branch.
+
+## December 7 source audit and newly authored tests
+
+- **58 new tests committed:** 39 frontend, 14 backend and 5 database. Working total is **139 test definitions** (92 FE / 42 BE / 5 DB). **These new tests are NOT YET VERIFIED**; GitHub Actions reported queued and startup-failed attempts without job/test output. The prior verified 53-pass frontend and 25-pass/3-fail backend results date to December 3.
+- **New development:** CartContext, Checkout, Thankyou, Settings, NeedCard/NeedCarousel and revised wishlist/header/App/Home/main were discovered on `Frontend` and synchronized into `test/frontend-ui`. Backend code matched existing test branch.
+- **New findings:** case mismatch in `App.jsx` importing `ThankYou` vs tracked `Thankyou.jsx` (FE-005), dead Header routes (FE-006), cart icon accessible naming (FE-010). Checkout payment processing, wishlist search and Settings persistence are still incomplete features, not claimed tested successfully.
+- **Open pull request:** [PR #1](https://github.com/cam-brown0/Giving-Bridge/pull/1) from `test/api-auth` to `main` has merge conflicts; no action taken on that PR.
+- **Evidence:** [58 new cases with their verification status](TEST_REPORTS.md), [CI attempts](TEST_RUN_HISTORY.md), [source and issue history](ISSUE_HISTORY.md), and [outdated December 3 coverage baseline caveat](CODE_COVERAGE_REPORT.md).
 
 ## Current baseline
 
