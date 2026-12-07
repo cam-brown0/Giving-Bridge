@@ -168,3 +168,20 @@ The following workflow attempts are retained because the testing history must in
 - **Large remaining gaps:** `components/` only 13.33% lines, `pages/Wishlists.jsx`, `pages/Home.jsx`, `Header.jsx` and `App.jsx` are each 0% in the measured unit suite; real browser and live API integration untested.
 - **Interpretation:** Most login/registration/dashboard/API-helper instrumentation is 100%, but visual/behavioral correctness is not guaranteed by code coverage. See [CODE_COVERAGE_REPORT.md](CODE_COVERAGE_REPORT.md).
 
+
+## December 7, 2026 — Newly committed suites: CI execution not established
+
+These entries are **workflow attempts or queued requests**, **not new verified test runs**. No RUN-015 etc. identifier is assigned until a job log proves that test cases actually executed. The previous RUN-013/RUN-014 December 3 coverage results remain the most recent verified execution baselines.
+
+| Workflow attempt | Branch | GitHub Actions status observed | Interpretation |
+|---|---|---|---|
+| [47900419133](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47900419133) | `test/frontend-ui` | Queued, no jobs assigned at latest check | Partial frontend test expansion not executed |
+| [47900450810](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47900450810) | `test/frontend-ui` | Queued, no jobs assigned at latest check | More frontend tests not executed |
+| [47900756032](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47900756032) | `test/frontend-ui` | **startup_failure**, no jobs | Runner/workflow initialization failure, **not a unit-test result** |
+| [47900487601](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47900487601) | `test/api-auth` | Queued, no jobs assigned at latest check | New 14 backend cases not executed |
+| [47900654408](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47900654408) | `test/database` | **startup_failure**, no jobs | New 5 database tests NOT executed |
+
+The active backend workflow was also updated with a separate job that checks out the exact dedicated `test/database` branch and uses an independent MySQL 8.4 service. This gives the database suite an additional CI execution path without moving SQL tests or test dependencies to the development `Database` branch.
+
+**Do not record 92 frontend, 42 backend, or 5 schema cases as passing on the basis of their source files alone.** The current suite files contain those test definitions, but measured code coverage and results require an actual completed CI job. After CI becomes available, inspect logs, fix any test-harness errors, and append new numbered RUN entries including the commit, environment, passed/failed totals and coverage.
+
