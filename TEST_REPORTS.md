@@ -2,7 +2,7 @@
 
 **Application:** BetterWill  
 **Document:** Test Reports and Test Case Specifications  
-**Version:** 1.5 — living document  
+**Version:** 1.6 — living document  
 **Last reviewed:** 2026-12-03 (America/Chicago)  
 **Maintained on:** GitHub `Tests` branch  
 **Current test branches:** `test/api-auth` (backend) and `test/frontend-ui` (frontend)  
@@ -245,6 +245,77 @@ All 28 backend cases have a unique ID for reports. The first 21 legacy tests rec
 **Important qualifications:** UI tests are jsdom component tests with mocked `api()` and token helpers; API utility tests execute `api.js` but mock `fetch`. **No real browser, running backend, cross-service integration, donation checkout or live user data was tested.** FE-R07 checks only the declared `minlength=8`; real-browser enforcement is pending.
 
 **Prior failed harness runs:** See [RUN-009](TEST_RUN_HISTORY.md) (52 pass / 1 failed FE-R07 using an unsupported jsdom native-`minlength` expectation) and interim incremental CI runs linked there. The corrected test limits its assertion to component markup; **the earlier test failure is preserved** and is not presented as evidence of a product defect. FE-001 remains open pending browser verification. No new frontend product defect was confirmed.
+
+## New test-case specifications — December 7, 2026
+
+**GitHub changes:** 39 newly authored frontend cases on [`test/frontend-ui`](https://github.com/cam-brown0/Giving-Bridge/tree/test/frontend-ui/src/tests), 14 backend cases on [`test/api-auth`](https://github.com/cam-brown0/Giving-Bridge/blob/test/api-auth/tests/test_coverage_paths.py), and 5 schema checks on [`test/database`](https://github.com/cam-brown0/Giving-Bridge/blob/test/database/tests/test_schema.py). **58 new test cases total; 139 cases across the three working suites (92 frontend / 42 backend / 5 database).**
+
+**Execution status:** These new cases are **NOT VERIFIED** as passing or failing. At this point new frontend/backend GitHub Actions runs remained queued; a database workflow attempt ended in `startup_failure` without executing test code. These statuses are CI infrastructure observations, **not test results**. Source-verified route issues FE-005 and FE-006 are now covered by FE-RT01/RT02 and are expected to be exposed when the suite runs, but a failing test has not yet been observed. The latest previously verified results remain 53/53 frontend PASS and 25/28 backend PASS from December 3. The Workbench schema has malformed constraints visible in source; no new MySQL execution evidence is claimed yet.
+
+| Test ID | Test branch / source file | Procedure or condition | Status |
+|---|---|---|---|
+| **FE-C01** | `Frontend / CartCheckout.test.jsx` | starts with an empty cart | NOT VERIFIED |
+| **FE-C02** | `Frontend / CartCheckout.test.jsx` | adds a complete item with initial quantity one | NOT VERIFIED |
+| **FE-C03** | `Frontend / CartCheckout.test.jsx` | increases quantity instead of duplicating an existing name | NOT VERIFIED |
+| **FE-C04** | `Frontend / CartCheckout.test.jsx` | stores different items as separate entries | NOT VERIFIED |
+| **FE-C05** | `Frontend / CartCheckout.test.jsx` | removes only the selected item and retains the other | NOT VERIFIED |
+| **FE-C06** | `Frontend / CartCheckout.test.jsx` | removing a nonexistent item leaves the empty cart unchanged | NOT VERIFIED |
+| **FE-CK01** | `Frontend / CartCheckout.test.jsx` | shows empty-cart copy and hides payment fields | NOT VERIFIED |
+| **FE-CK02** | `Frontend / CartCheckout.test.jsx` | totals two separate need prices correctly | NOT VERIFIED |
+| **FE-CK03** | `Frontend / CartCheckout.test.jsx` | multiplies quantity into totals without duplicating display rows | NOT VERIFIED |
+| **FE-CK04** | `Frontend / CartCheckout.test.jsx` | shows card-input placeholders and navigates to success when clicked | NOT VERIFIED |
+| **FE-TY01** | `Frontend / CartCheckout.test.jsx` | lists saved items with recipient, impact and quantity | NOT VERIFIED |
+| **FE-TY02** | `Frontend / CartCheckout.test.jsx` | returns home from the thank-you page | NOT VERIFIED |
+| **FE-TY03** | `Frontend / CartCheckout.test.jsx` | displays existing confirmation UI with an empty cart | NOT VERIFIED |
+| **FE-W01** | `Frontend / WishlistNeed.test.jsx` | renders all four distinct need categories | NOT VERIFIED |
+| **FE-W02** | `Frontend / WishlistNeed.test.jsx` | renders all 22 published needs with one add button per card | NOT VERIFIED |
+| **FE-W03** | `Frontend / WishlistNeed.test.jsx` | displays representative needs from different category groups | NOT VERIFIED |
+| **FE-W04** | `Frontend / WishlistNeed.test.jsx` | gives need photos descriptive alternative text | NOT VERIFIED |
+| **FE-W05** | `Frontend / WishlistNeed.test.jsx` | exposes a search field but does not claim unimplemented filtering | NOT VERIFIED |
+| **FE-W06** | `Frontend / WishlistNeed.test.jsx` | adding the first need persists its correct details in the cart | NOT VERIFIED |
+| **FE-W07** | `Frontend / WishlistNeed.test.jsx` | repeated selection increments the existing need quantity | NOT VERIFIED |
+| **FE-W08** | `Frontend / WishlistNeed.test.jsx` | distinct needs remain distinct cart entries | NOT VERIFIED |
+| **FE-N01** | `Frontend / WishlistNeed.test.jsx` | displays a card's exact organization, impact, price and image alt | NOT VERIFIED |
+| **FE-N02** | `Frontend / WishlistNeed.test.jsx` | calculates a percentage bar from funded and goal | NOT VERIFIED |
+| **FE-N03** | `Frontend / WishlistNeed.test.jsx` | adds the displayed card to cart via its real context action | NOT VERIFIED |
+| **FE-N04** | `Frontend / WishlistNeed.test.jsx` | carousel renders supplied cards and handles an empty item list | NOT VERIFIED |
+| **FE-H01** | `Frontend / HeaderHomeSettings.test.jsx` | includes expected main navigation destinations | NOT VERIFIED |
+| **FE-H02** | `Frontend / HeaderHomeSettings.test.jsx` | opens and closes the empty cart panel | NOT VERIFIED |
+| **FE-H03** | `Frontend / HeaderHomeSettings.test.jsx` | displays a new cart line, price and calculated total | NOT VERIFIED |
+| **FE-H04** | `Frontend / HeaderHomeSettings.test.jsx` | aggregates repeated additions in the cart panel | NOT VERIFIED |
+| **FE-H05** | `Frontend / HeaderHomeSettings.test.jsx` | removes the item from the visible panel and resets the total | NOT VERIFIED |
+| **FE-HOME01** | `Frontend / HeaderHomeSettings.test.jsx` | renders current landing-page sections without throwing | NOT VERIFIED |
+| **FE-HOME02** | `Frontend / HeaderHomeSettings.test.jsx` | renders the current homepage with nonempty visible text | NOT VERIFIED |
+| **FE-S01** | `Frontend / HeaderHomeSettings.test.jsx` | renders current profile, password and preferences sections | NOT VERIFIED |
+| **FE-S02** | `Frontend / HeaderHomeSettings.test.jsx` | includes the current inputs and save/action buttons | NOT VERIFIED |
+| **FE-S03** | `Frontend / HeaderHomeSettings.test.jsx` | toggles the existing appearance switch's visual class | NOT VERIFIED |
+| **FE-S04** | `Frontend / HeaderHomeSettings.test.jsx` | renders nine selectable notification/interest checkboxes | NOT VERIFIED |
+| **FE-RT01** | `Frontend / RouteContracts.test.js` | uses resolvable case-exact local imports | NOT VERIFIED |
+| **FE-RT02** | `Frontend / RouteContracts.test.js` | does not link to nonexistent main application routes | NOT VERIFIED |
+| **FE-RT03** | `Frontend / RouteContracts.test.js` | registers current checkout, thank-you and settings routes | NOT VERIFIED |
+| **BE-038** | `Backend / test_coverage_paths.py` | require role accepts authorized donor | NOT VERIFIED |
+| **BE-039** | `Backend / test_coverage_paths.py` | require role denies unapproved role | NOT VERIFIED |
+| **BE-040** | `Backend / test_coverage_paths.py` | require role accepts either approved role | NOT VERIFIED |
+| **BE-041** | `Backend / test_coverage_paths.py` | original get db yields and closes session | NOT VERIFIED |
+| **BE-042** | `Backend / test_coverage_paths.py` | original get db closes session when consumer errors | NOT VERIFIED |
+| **BE-043** | `Backend / test_coverage_paths.py` | duplicate registration race rolls back and returns 409 | NOT VERIFIED |
+| **BE-044** | `Backend / test_coverage_paths.py` | malformed stored bcrypt hash is safely rejected | NOT VERIFIED |
+| **BE-045** | `Backend / test_coverage_paths.py` | valid bcrypt format must not accept wrong password | NOT VERIFIED |
+| **BE-046** | `Backend / test_coverage_paths.py` | jwt missing subject rejected even when correctly signed | NOT VERIFIED |
+| **BE-047** | `Backend / test_coverage_paths.py` | jwt nonnumeric subject rejected even with valid signature | NOT VERIFIED |
+| **BE-048** | `Backend / test_coverage_paths.py` | unknown subject is not an authenticated user | NOT VERIFIED |
+| **BE-049** | `Backend / test_coverage_paths.py` | foreign key prevents orphan role in disposable mysql | NOT VERIFIED |
+| **BE-050** | `Backend / test_coverage_paths.py` | frontend origin cors preflight accepts configured origin | NOT VERIFIED |
+| **BE-051** | `Backend / test_coverage_paths.py` | cors preflight does not authorize unapproved origin | NOT VERIFIED |
+| **DB-T01** | `Database / test_schema.py` | schema declares expected project tables | NOT VERIFIED |
+| **DB-T02** | `Database / test_schema.py` | no blank fk constraint or empty column list | NOT VERIFIED |
+| **DB-T03** | `Database / test_schema.py` | foreign key constraint identifiers are unique | NOT VERIFIED |
+| **DB-T04** | `Database / test_schema.py` | ddl builds from scratch on disposable mysql | NOT VERIFIED |
+| **DB-T05** | `Database / test_schema.py` | transaction amount and item price are declared numeric | NOT VERIFIED |
+
+**Scope:** React tests use real cart/checkout/wishlist/header/settings code in jsdom but no real payment or network service. Backend tests cover new security and database-session paths in disposable MySQL or controlled mocks. Database tests verify source contracts and attempt actual SQL import in disposable MySQL when CI can run.
+
+**Outstanding release behavior:** Real payment settlement/refunds, responsive/keyboard accessibility audits, actual browser routes, API integration, saved settings and live wishlist search remain not implemented or unverified. Navigating to `/thank-you` is **not evidence of a completed payment**. The existing open [PR #1](https://github.com/cam-brown0/Giving-Bridge/pull/1) is marked unmergeable with conflicts; do not merge it merely to run QA.
 
 ## Incident and Defect Reports
 
