@@ -13,6 +13,7 @@
 | [main](https://github.com/cam-brown0/Giving-Bridge/tree/main) | Integration/development | **Only `KNOWN_ISSUES.md`** for branch-specific open findings. No executable tests were added. |
 | [test/api-auth](https://github.com/cam-brown0/Giving-Bridge/tree/test/api-auth) | **Working backend testing branch** | Python pytest cases, `conftest.py`, `pytest.ini`, testing dependencies, GitHub Actions workflow, and known issues |
 | [test/frontend-ui](https://github.com/cam-brown0/Giving-Bridge/tree/test/frontend-ui) | **Working frontend testing branch** | Vitest and React Testing Library cases, test setup/config, lockfile, GitHub Actions workflow, and known issues |
+| [test/database](https://github.com/cam-brown0/Giving-Bridge/tree/test/database) | **Working database testing branch — new 2026-12-07** | Schema source, five pytest checks, standalone MySQL workflow; its new workflow currently has startup failures, so the existing active API-test workflow also checks out this branch for an isolated SQL validation job |
 | [Tests](https://github.com/cam-brown0/Giving-Bridge/tree/Tests) | **Central permanent QA archive** | Test plan, live test reports, run history, active issues, permanent issue history, source snapshots, this policy |
 
 Do not mistake a `test/*` **branch** for a directory inside its feature branch. Every working test branch is an independent Git branch with its own copy of the application code.
@@ -59,3 +60,13 @@ They document problems affecting each development branch, including confirmed fi
 7. **Close:** remove an issue from [ACTIVE_ISSUES.md](ACTIVE_ISSUES.md) **only after verified correction**. Keep historical failures permanently.
 
 **Important:** GitHub commits preserve previous file versions. The cleanup removed currently tracked cache files and test files from development branches, not their underlying Git history.
+
+
+## December 7 QA expansion
+
+- The working `test/frontend-ui` branch was synchronized to the updated `Frontend` implementation (new cart, needs, checkout, confirmation and settings code). The two obsolete old wishlist components were removed from the **testing branch only**, not changed on `Frontend`.
+- `test/frontend-ui` now defines 92 frontend tests (53 previously verified on December 3 plus 39 new cases). `test/api-auth` defines 42 backend tests (28 previous plus 14 new). `test/database` defines 5 new schema tests. **New tests remain NOT VERIFIED** while CI has queued and startup-failed runs.
+- The backend testing workflow now includes a separate isolated MySQL job checking out `test/database`. Its database fixture does not touch `Backend`, `Database` or any production/user databases.
+- Source-level findings FE-005 (case mismatch in ThankYou import), FE-006 (unregistered navigation links) and FE-010 (unnamed cart button) are documented in the frontend branch's permitted `tests/KNOWN_ISSUES.md` and central [ACTIVE_ISSUES.md](ACTIVE_ISSUES.md).
+- The `Frontend`, `Backend`, `Database` and `main` development branches still contain only their allowed known-issues file as QA-related material; test files, runners and new Workbench schema snapshots live on `test/*` and `Tests`.
+- The currently open [PR #1](https://github.com/cam-brown0/Giving-Bridge/pull/1) merges `test/api-auth` into `main` and is marked unmergeable due to conflicts. It was not merged or modified by this QA expansion.
