@@ -61,7 +61,9 @@ describe("Header and visible shopping cart", () => {
     await user.click(cartToggle());
     expect(screen.getByText("Winter Blanket")).toBeInTheDocument();
     expect(screen.getByText(/x1 · \$30 each/)).toBeInTheDocument();
-    expect(screen.getByText("$30")).toBeInTheDocument();
+    // $30 appears both as line total and grand total, so there are two
+    // legitimate matching text nodes; getByText() would be ambiguous.
+    expect(screen.getAllByText("$30")).toHaveLength(2);
     expect(screen.getByRole("link", { name: "Checkout" })).toHaveAttribute("href", "/checkout");
   });
   it("FE-H04 aggregates repeated additions in the cart panel", async () => {
