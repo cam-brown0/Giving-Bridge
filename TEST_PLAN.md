@@ -1,6 +1,6 @@
 # BetterWill — Testing Document and Specification: Test Plan
 
-> Working testing-only plan, Version 0.5 (December 3, 2026). This GitHub-editable text version was adapted from the BetterWill Word draft, Version 0.2; tables are rendered as Markdown. The original Word document remains available in the conversation.
+> Working testing-only plan, Version 0.6 (December 7, 2026). This GitHub-editable text version was adapted from the BetterWill Word draft, Version 0.2; tables are rendered as Markdown. The original Word document remains available in the conversation.
 
 **Project:** BetterWill — Charity Wishlist Application
 **Test scope:** automated backend tests, planned frontend/integration testing, regression testing, defect reporting, and test evidence.
@@ -222,3 +222,15 @@ Frontend login testing was implemented on the separate `test/frontend-ui` branch
 **New coverage-based priorities:** (1) test current wishlist filters and cards (0%); (2) add home, header, App routes and reusable UI component smoke/behavior tests (components only 13.33% lines); (3) exercise backend `require_role`, original `get_db` lifecycle, `IntegrityError` rollback and malformed password-hash handling; (4) run disposable MySQL DDL/migration validation; (5) real browser and frontend↔backend integration; (6) donation scenarios after implementation.
 
 **Interpretation:** High coverage is not evidence of complete software correctness. The coverage scope currently excludes raw SQL, Alembic migrations, CSS/assets, browser rendering, real network integration and unfinished features. The full per-file evidence and planned missing tests are in [CODE_COVERAGE_REPORT.md](CODE_COVERAGE_REPORT.md), with [RUN-013 and RUN-014](TEST_RUN_HISTORY.md) as immutable run records.
+
+## Revision note — Version 0.6 (2026-12-07)
+
+**New code reviewed:** Current `Frontend` has new cart/context, checkout, thank-you, settings and item-card/carousel functionality, as well as revised routes and homepage. The working frontend QA branch is now synchronized to these implementations while preserving existing test files. `Backend` application code remains matched to its test branch. The raw Workbench database schema is unchanged.
+
+**Test additions:** 39 frontend unit/UI/source-contract tests (cart, checkout display, thank-you page, 22 need items, header/cart panel, home, settings and App import/router contracts); 14 backend authorization, database generator/rollback, JWT, malformed hash, FK and CORS checks; 5 database schema/source/MySQL tests on new `test/database`. Total source test definitions: **92 frontend + 42 backend + 5 database = 139**, of which **58 were newly added**.
+
+**Verification limitation:** GitHub Actions has reported queued jobs and `startup_failure` without job execution for the new test commits, including [frontend run 47900957684](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47900957684), [backend run 47900943574](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47900943574) and [database run 47900654408](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47900654408). **No new test pass/fail totals or new coverage percentages can be claimed** until jobs actually execute. Keep December 3 verified results intact as the most recent evidence.
+
+**New source findings and release gaps:** FE-005 Thank You import casing, FE-006 unregistered Header links, FE-010 unnamed cart button; checkout provides UI navigation but no confirmed payment transaction; search and profile/settings save actions are still incomplete. An open [test/api-auth → main PR #1](https://github.com/cam-brown0/Giving-Bridge/pull/1) is currently unmergeable with conflicts; this is a separate integration issue, and no merge was attempted.
+
+**Next acceptance steps:** Execute CI when runners are available; address real import/router issues in development code with team approval; regenerate coverage after the current code runs; add true browser/accessibility and frontend↔backend integration tests only after the app builds; add payment-processing and persisted settings tests once those functions actually exist. Defect and run history must never be erased.
