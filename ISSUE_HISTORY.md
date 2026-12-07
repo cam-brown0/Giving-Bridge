@@ -194,3 +194,51 @@ See [TEST_RUN_HISTORY.md](TEST_RUN_HISTORY.md) for historical totals and whether
 - **Action:** Copied those three exact current `Frontend` implementation blobs into `test/frontend-ui` while preserving all test files and leaving `Frontend` untouched. See [SNAPSHOT_MANIFEST.md](SNAPSHOT_MANIFEST.md) for SHA evidence.
 - **Verification:** [RUN-012 / GitHub Actions 47169321287](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47169321287) at 2026-12-03 ~12:02 CST: **53 frontend tests passed / 0 failed** and `npm run build` succeeded. A preceding [run 47169161428](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47169161428) first verified the test+build combination.
 - **Status:** Development-source synchronization complete for those three files. New wishlist route behavior, its image loading and all actual browser/integration flows remain **NOT TESTED** and should be checked in future milestones, not counted as newly found product defects.
+
+## 2026-12-07 — New feature-code re-audit and 58-case test expansion
+
+### New frontend code discovered
+
+- `Frontend` moved beyond the prior wishlist prototype: current source includes `src/pages/CartContext.jsx`, `Checkout.jsx`, `Thankyou.jsx`, `Settings.jsx`, `src/components/NeedCard.jsx` and `NeedCarousel.jsx`, plus updated App, Header, Home, main and Wishlists. The backend application Python code remains identical on `Backend` and `test/api-auth` as of this inspection.
+- Synchronized 11 exact source files into `test/frontend-ui` while keeping the development `Frontend` branch unchanged; removed two obsolete testing-branch copies of old `WishlistCard.jsx` and `WishlistSection.jsx` no longer present on `Frontend`.
+- Created 39 frontend unit/component/source-contract cases, 14 backend API/authorization/error-path tests, and 5 database DDL/integrity checks. All **58 newly committed cases are NOT YET VERIFIED** by CI. Historical verified counts (53/53 FE PASS and 25/28 BE PASS on 2026-12-03) remain the last verified execution totals.
+- New working branch `test/database` holds source-based and disposable MySQL tests. The existing `test/api-auth` workflow includes an independent MySQL job checking out `test/database` because its brand-new standalone workflow has not yet provided a completed job.
+- GitHub Actions observed as `queued` on new backend/frontend attempts; the new database workflow [run 47900654408](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47900654408) and a frontend workflow [run 47900756032](https://github.com/cam-brown0/Giving-Bridge/actions/runs/47900756032) ended with **startup_failure**, with no executed test cases. These statuses are infrastructure execution blockers, not evidence of new application bugs.
+- An existing open [PR #1 — test/api-auth -> main](https://github.com/cam-brown0/Giving-Bridge/pull/1) is presently marked **mergeable=false / mergeable_state=dirty**. No merge or repair was attempted. Test branches should not be merged wholesale into development branches without reviewing intended QA changes and conflicts.
+
+### FE-005 — Case-sensitive Thank You page import (OPEN: source-confirmed)
+
+- **Discovered:** 2026-12-07, `Frontend`.
+- **Expected:** `App.jsx` imports a filename with identical casing.
+- **Actual source:** `src/App.jsx` imports `./pages/ThankYou`; tracked file is `src/pages/Thankyou.jsx`. This mismatch is material on case-sensitive Linux and is expected to prevent the Vite production import from resolving. No current December 7 build log is available yet.
+- **Test added:** FE-RT01 in `test/frontend-ui/src/tests/RouteContracts.test.js` checks exact-cased resolution without importing the broken App first.
+- **Next:** Developer aligns case in application branch, then test `npm run build` plus route contract and real-browser navigation. Do not mark fixed until verified.
+
+### FE-006 — Header links without registered routes (OPEN: source-confirmed)
+
+- **Discovered:** 2026-12-07, `Frontend`.
+- **Expected:** Each visible navigation destination resolves to an implemented route or an approved redirect.
+- **Actual source:** `Header.jsx` links to `/how-it-works` and `/impact`, while no matching `Route` is defined in `App.jsx`.
+- **Test added:** FE-RT02 checks link targets against declared App route paths, expected to expose the missing targets when tests execute.
+- **Next:** Implement pages or revise links, then real-browser route test.
+
+### FE-007 — Checkout and thank-you prototype lacks verified transaction (NOT READY)
+
+- **Discovered:** 2026-12-07 source review.
+- **Actual:** `Checkout.jsx` displays credit-card-looking inputs, calculates totals, and routes directly to `/thank-you` from a `type="button"` click. It does not call a payment processor, validate those inputs or persist a transaction in the current component. `Thankyou.jsx` also renders a confirmation heading if reached with an empty cart.
+- **Tests:** FE-CK01–04 and FE-TY01–03 cover existing UI/cart calculations and route rendering; **do not label these as a verified transaction or payment test**.
+- **Disposition:** Major unfinished feature / release acceptance blocker. No real payment credentials should be submitted or tested. Await payment-processing implementation and approval of requirements before end-to-end/negative payment tests.
+
+### FE-008 and FE-009 — Wishlist search and Settings persistence (NOT READY)
+
+- `Wishlists.jsx` exposes `Search needs...`, but no search/filter state or handler; FE-W05 tests only existence/input behavior.
+- `Settings.jsx` displays action buttons with no save/update handlers. FE-S01–04 check current section/input and local toggle behavior, not persistence.
+- **Next:** Add feature tests when respective teams implement the intended behavior. Do not count these as existing application regressions without approved requirements.
+
+### FE-010 — Shopping cart button accessibility (OPEN: source finding)
+
+- **Discovered:** 2026-12-07, `Header.jsx` icon button has no meaningful accessible name/aria-label; includes an icon and count.
+- **Test:** FE-H01–05 cover cart panel mechanics. They intentionally use a scoped selector because the current icon button cannot be selected by a descriptive accessible name.
+- **Next:** Correct accessible naming and run keyboard/screen-reader/axe checks. No completed browser audit yet.
+
+**Database follow-up:** New DB-T02/03 explicitly check the malformed empty Users FK and repeated named constraints already recorded as DB-001 and DB-002. DB-T04 will execute the actual Workbench schema in a disposable MySQL service when CI becomes available. No MySQL execution failure has been recorded for the new suite yet, and the developer `Database` branch was not modified.
